@@ -1,20 +1,22 @@
-# Tech Explainer Studio — Professional AI Production
+# Tech Explainer Studio — Blender AI Production
 
-A clean restart of the studio. The existing implementation and unfinished work remain on `main` in the original checkout.
+Blender is the selected professional animation and rendering engine. AI agents operate Blender through a local community Blender MCP integration and Blender's native Python API (`bpy`) and CLI. No custom animation engine, timeline editor, or competing-engine benchmark is planned.
 
-## Direction
+## Production workflow
 
-Use established professional animation and editing applications as the production engines. AI agents operate them through supported scripting, APIs, command-line tools or vetted MCP integrations. Do not build another custom animation engine or timeline editor.
+1. AI develops the technical explanation, storyboard and shot plan.
+2. AI creates editable Blender scenes, materials, lighting, cameras, typography and animations through MCP and Python.
+3. AI inspects viewport previews and rendered frames, corrects visual issues and verifies timing.
+4. Blender renders draft and final animations; narration, captions and audio are assembled using Blender's video editing facilities or FFmpeg where necessary.
+5. Human reviews the result before publication.
 
-## Candidates
+## Integration
 
-- Blender: 3D technical animation, Python and CLI.
-- Adobe After Effects: 2D motion graphics and compositing, scripting.
-- Cavalry: procedural 2D motion design; verify available automation interfaces.
-- DaVinci Resolve/Fusion: compositing, editing and finishing, scripting.
+Use Blender MCP (https://github.com/ahujasid/blender-mcp) for interactive scene control, with native Python scripts for reproducible automation and the Blender CLI for unattended rendering. Validate the selected MCP implementation and keep its connection local. Avoid installing or enabling unrelated external services.
 
-## Evaluation gates
+## Principles
 
-Produce the same short technical scene in each viable tool. Inspect actual motion and frames, measure render time and setup friction, verify licensing and agent control, and select the simplest professional production stack that meets the visual quality bar. No engine is selected before evidence is available.
-
-Keep source projects editable and local; use AI for research, storyboard, animation, inspection, revision and rendering. Human review remains the publication gate.
+- Professional visual quality, not generic diagram slides.
+- Editable `.blend` files and versioned production scripts.
+- Reusable scene assets, animation techniques and visual standards.
+- Preserve the prior implementation on `main`.
