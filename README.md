@@ -1,22 +1,23 @@
-# Tech Explainer Studio — Blender AI Production
+# Tech Explainer Studio — Active Blender Production
 
-Blender is the selected professional animation and rendering engine. AI agents operate Blender through a local community Blender MCP integration and Blender's native Python API (`bpy`) and CLI. No custom animation engine, timeline editor, or competing-engine benchmark is planned.
+**Canonical branch: professional-ai-production.** The old Remotion studio is archived on archive/legacy-remotion; do not use it for new production.
 
-## Production workflow
+## Locked stack
 
-1. AI develops the technical explanation, storyboard and shot plan.
-2. AI creates editable Blender scenes, materials, lighting, cameras, typography and animations through MCP and Python.
-3. AI inspects viewport previews and rendered frames, corrects visual issues and verifies timing.
-4. Blender renders draft and final animations; narration, captions and audio are assembled using Blender's video editing facilities or FFmpeg where necessary.
-5. Human reviews the result before publication.
+- Blender: sole animation, rendering and editing application.
+- Blender MCP: local AI scene control (community integration: https://github.com/ahujasid/blender-mcp).
+- Python (bpy) and Blender CLI: reproducible automation and unattended rendering.
+- Kokoro TTS: sole local narration engine. Do not use Chatterbox.
+- Blender Video Sequence Editor: import, cut, trim, split, arrange, mix and synchronize audio; export the final video with narration.
+- Codex / Claude Code: production agents.
 
-## Integration
+## Workflow
 
-Use Blender MCP (https://github.com/ahujasid/blender-mcp) for interactive scene control, with native Python scripts for reproducible automation and the Blender CLI for unattended rendering. Validate the selected MCP implementation and keep its connection local. Avoid installing or enabling unrelated external services.
+1. Develop accurate technical narration and shot plan.
+2. Generate narration with Kokoro using a consistent approved voice.
+3. Automatically import audio into Blender as editable sound strips; measure timing and align animation cues.
+4. Create editable Blender scenes, cameras, materials and animation using MCP/bpy.
+5. Review and refine motion, narration, audio edits and timing inside Blender.
+6. Render and export from Blender; human review before publication.
 
-## Principles
-
-- Professional visual quality, not generic diagram slides.
-- Editable `.blend` files and versioned production scripts.
-- Reusable scene assets, animation techniques and visual standards.
-- Preserve the prior implementation on `main`.
+No custom animation engine, timeline editor, competing-engine benchmark, or manual audio transfer. Keep the voice generator a lightweight supporting component. Setup and integration must be verified before claiming readiness.
