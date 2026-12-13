@@ -11,7 +11,7 @@ real problem with stakes, a mechanism you can see, and a lesson worth keeping.
 
 ## If narration is already approved
 
-Use it verbatim (see `docs/AUTHORING_GUIDE.md`). Do not polish it. If it contains a
+Use it verbatim (see `docs/NARRATION_GUIDE.md`). Do not polish it. If it contains a
 technical error, flag it and propose a fix; change nothing until the user agrees.
 
 ## The story contract
@@ -31,13 +31,14 @@ Every script, whatever the topic:
    the fact-check notes.
 6. **Payoff**, then optionally a one-line cliffhanger that sets up a next episode.
 
-## Writing for the voice and the captions
+## Writing for the voice
 
 - Short spoken sentences. About 2.5–3 words per second of screen time.
 - Every sentence must have something to *show*; if you cannot picture the shot, cut
   or rewrite the line.
-- Break into caption phrases of 3–8 words, and pick **one keyword per phrase** to
-  highlight. Write it as `{keyword}` in the script.
+- Break into beats of 3–8 words, one visual change each, and mark **one keyword per
+  beat** as `{keyword}` (it tells the storyboard what to light up; videos have no
+  burned-in captions by default).
 - Spell out what TTS mispronounces (say "T T L" if needed, note it).
 
 ## Originality

@@ -176,7 +176,7 @@ export async function produce(options: ProduceOptions, deps: ProduceDeps = defau
     } else {
       if (!(await deps.workerHealthy(options.workerUrl))) {
         fail('narrate', `The voice worker is not reachable at ${options.workerUrl}.`,
-          'Start it: cd tools/local-tts && HF_HOME="$PWD/.cache" .venv/bin/python -m uvicorn server:app --host 127.0.0.1 --port 8123  (see docs/LOCAL_TTS.md). Or pass --narration none for a silent video.')
+          'Start it: cd tools/local-tts && HF_HOME="$PWD/.cache" .venv/bin/python -m uvicorn server:app --host 127.0.0.1 --port 8123  (see tools/local-tts/README.md). Or pass --narration none for a silent video.')
       }
       const started = Date.now()
       log('[narrate] speaking changed phrases (unchanged ones come from the cache)...')

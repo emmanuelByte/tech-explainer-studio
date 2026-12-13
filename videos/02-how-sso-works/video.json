@@ -1,0 +1,2307 @@
+{
+  "id": "02-how-sso-works",
+  "title": "How single sign-on works",
+  "voice": {
+    "engine": "chatterbox",
+    "voice": "baseVoice"
+  },
+  "beats": [
+    {
+      "id": "lastday",
+      "say": "Friday. Sarah's last day at Lumen. IT opens the offboarding list.",
+      "seconds": 4
+    },
+    {
+      "id": "apps",
+      "say": "Ten apps to clean up. Slack. Google Workspace. Zoom. Jira.",
+      "seconds": 4,
+      "speak": "Ten apps to clean up. Slack. Google Workspace. Zoom. Jee-ra."
+    },
+    {
+      "id": "more",
+      "say": "Notion. Figma. Salesforce. Workday. DocuSign. AWS.",
+      "seconds": 4,
+      "speak": "Notion. Figma. Salesforce. Workday. Doc-you-sign. A W S."
+    },
+    {
+      "id": "tedious",
+      "say": "Ten admin panels. Ten logins. Ten deletions.",
+      "seconds": 3
+    },
+    {
+      "id": "missed",
+      "say": "They close nine. Salesforce stays open.",
+      "seconds": 3
+    },
+    {
+      "id": "leak",
+      "say": "Three months later, her account can still export every customer.",
+      "seconds": 4
+    },
+    {
+      "id": "rewind",
+      "say": "It started on her first day.",
+      "seconds": 2
+    },
+    {
+      "id": "logins",
+      "say": "Ten apps. Ten accounts. Ten passwords.",
+      "seconds": 3
+    },
+    {
+      "id": "sticky",
+      "say": "By Wednesday, they were on a sticky note. Or worse, one password everywhere.",
+      "seconds": 5
+    },
+    {
+      "id": "breach",
+      "say": "One breach, and every app is open.",
+      "seconds": 3
+    },
+    {
+      "id": "turn",
+      "say": "Too many doors. Too many keys. What if there was one front door?",
+      "seconds": 5
+    },
+    {
+      "id": "idp",
+      "say": "That's single sign-on. One trusted login service, the identity provider, stands in front of every app.",
+      "seconds": 6
+    },
+    {
+      "id": "redirect",
+      "say": "Sarah opens Slack. Slack doesn't ask for a password. It sends her to the front door.",
+      "seconds": 5
+    },
+    {
+      "id": "once",
+      "say": "She signs in there, once, with a code from her phone.",
+      "seconds": 4
+    },
+    {
+      "id": "pass",
+      "say": "The provider hands Slack a signed pass. Slack checks the seal. Her password never touches Slack.",
+      "seconds": 6
+    },
+    {
+      "id": "knows",
+      "say": "Then Jira, Salesforce, Figma. The provider already knows her.",
+      "seconds": 4,
+      "speak": "Then Jee-ra, Salesforce, Figma. The provider already knows her."
+    },
+    {
+      "id": "tom",
+      "say": "Monday. Tom joins sales. IT creates one account and adds him to the Sales group.",
+      "seconds": 5
+    },
+    {
+      "id": "coffee",
+      "say": "Slack, Google Workspace and Salesforce are ready before his coffee.",
+      "seconds": 4
+    },
+    {
+      "id": "teams",
+      "say": "Engineering gets Jira and AWS. Finance gets Workday. Every team, one front door.",
+      "seconds": 5,
+      "speak": "Engineering gets Jee-ra and A W S. Finance gets Workday. Every team, one front door."
+    },
+    {
+      "id": "again",
+      "say": "Friday again. This time, IT disables one account.",
+      "seconds": 3
+    },
+    {
+      "id": "closed",
+      "say": "All ten apps stop letting her in. Salesforce too.",
+      "seconds": 3
+    },
+    {
+      "id": "catch",
+      "say": "One catch: sessions already open last until their pass expires. So keep passes short.",
+      "seconds": 5
+    },
+    {
+      "id": "close",
+      "say": "One door. One key. One switch for the whole company. That's SSO.",
+      "seconds": 4,
+      "speak": "One door. One key. One switch for the whole company. That's S S O.",
+      "hold": 6
+    }
+  ],
+  "actors": {
+    "t_slack": {
+      "use": "appTile",
+      "at": [
+        132,
+        1350
+      ],
+      "props": {
+        "name": "Slack",
+        "logo": "",
+        "lock": 0,
+        "tone": "teal"
+      }
+    },
+    "t_google": {
+      "use": "appTile",
+      "at": [
+        336,
+        1350
+      ],
+      "props": {
+        "name": "Google Workspace",
+        "logo": "logo-google",
+        "lock": 0,
+        "tone": "teal"
+      }
+    },
+    "t_zoom": {
+      "use": "appTile",
+      "at": [
+        540,
+        1350
+      ],
+      "props": {
+        "name": "Zoom",
+        "logo": "logo-zoom",
+        "lock": 0,
+        "tone": "teal"
+      }
+    },
+    "t_jira": {
+      "use": "appTile",
+      "at": [
+        744,
+        1350
+      ],
+      "props": {
+        "name": "Jira",
+        "logo": "logo-jira",
+        "lock": 0,
+        "tone": "teal"
+      }
+    },
+    "t_notion": {
+      "use": "appTile",
+      "at": [
+        948,
+        1350
+      ],
+      "props": {
+        "name": "Notion",
+        "logo": "logo-notion",
+        "lock": 0,
+        "tone": "teal"
+      }
+    },
+    "t_figma": {
+      "use": "appTile",
+      "at": [
+        132,
+        1630
+      ],
+      "props": {
+        "name": "Figma",
+        "logo": "logo-figma",
+        "lock": 0,
+        "tone": "teal"
+      }
+    },
+    "t_sf": {
+      "use": "appTile",
+      "at": [
+        336,
+        1630
+      ],
+      "props": {
+        "name": "Salesforce",
+        "logo": "",
+        "lock": 0,
+        "tone": "teal"
+      }
+    },
+    "t_workday": {
+      "use": "appTile",
+      "at": [
+        540,
+        1630
+      ],
+      "props": {
+        "name": "Workday",
+        "logo": "",
+        "lock": 0,
+        "tone": "teal"
+      }
+    },
+    "t_docusign": {
+      "use": "appTile",
+      "at": [
+        744,
+        1630
+      ],
+      "props": {
+        "name": "DocuSign",
+        "logo": "",
+        "lock": 0,
+        "tone": "teal"
+      }
+    },
+    "t_aws": {
+      "use": "appTile",
+      "at": [
+        948,
+        1630
+      ],
+      "props": {
+        "name": "AWS",
+        "logo": "",
+        "lock": 0,
+        "tone": "teal"
+      }
+    },
+    "sarah": {
+      "use": "personCard",
+      "at": [
+        250,
+        330
+      ],
+      "props": {
+        "name": "Sarah",
+        "initials": "SA",
+        "role": "Design · Lumen",
+        "state": "leaving",
+        "tint": "violet"
+      }
+    },
+    "cal": {
+      "use": "calendar",
+      "at": [
+        900,
+        330
+      ],
+      "props": {
+        "month": "DEC",
+        "day": "13",
+        "weekday": "FRIDAY"
+      }
+    },
+    "offboard": {
+      "use": "panel",
+      "at": [
+        540,
+        790
+      ],
+      "props": {
+        "title": "IT · offboard Sarah",
+        "icon": "client-group",
+        "tint": "amber",
+        "rows": [
+          "Slack",
+          "Google Workspace",
+          "Zoom",
+          "Jira",
+          "Notion",
+          "Figma",
+          "Salesforce",
+          "Workday",
+          "DocuSign",
+          "AWS"
+        ],
+        "checked": 0,
+        "width": 560
+      }
+    },
+    "count": {
+      "use": "bigNumber",
+      "at": [
+        540,
+        1838
+      ],
+      "props": {
+        "value": 0,
+        "label": "deletions",
+        "color": "amber",
+        "size": 76
+      }
+    },
+    "adm0": {
+      "use": "card",
+      "at": [
+        560,
+        700
+      ],
+      "z": 1,
+      "props": {
+        "title": "Slack · admin",
+        "lines": [
+          "sarah@lumen.co",
+          "[ Remove member ]"
+        ],
+        "accent": "amber",
+        "width": 460
+      }
+    },
+    "adm1": {
+      "use": "card",
+      "at": [
+        600,
+        760
+      ],
+      "z": 1,
+      "props": {
+        "title": "Zoom · admin",
+        "lines": [
+          "sarah@lumen.co",
+          "[ Delete user ]"
+        ],
+        "accent": "amber",
+        "width": 460
+      }
+    },
+    "adm2": {
+      "use": "card",
+      "at": [
+        640,
+        820
+      ],
+      "z": 1,
+      "props": {
+        "title": "Jira · admin",
+        "lines": [
+          "sarah@lumen.co",
+          "[ Deactivate ]"
+        ],
+        "accent": "amber",
+        "width": 460
+      }
+    },
+    "laptop": {
+      "use": "icon",
+      "at": [
+        540,
+        760
+      ],
+      "props": {
+        "name": "laptop",
+        "tint": "red",
+        "label": "Sarah's laptop",
+        "size": 240
+      }
+    },
+    "login0": {
+      "use": "card",
+      "at": [
+        340,
+        560
+      ],
+      "props": {
+        "title": "Slack sign-in",
+        "lines": [
+          "sarah@lumen.co",
+          "••••••••"
+        ],
+        "accent": "blue",
+        "width": 420
+      }
+    },
+    "login1": {
+      "use": "card",
+      "at": [
+        380,
+        600
+      ],
+      "props": {
+        "title": "Google Workspace sign-in",
+        "lines": [
+          "sarah@lumen.co",
+          "••••••••"
+        ],
+        "accent": "blue",
+        "width": 420
+      }
+    },
+    "login2": {
+      "use": "card",
+      "at": [
+        420,
+        640
+      ],
+      "props": {
+        "title": "Zoom sign-in",
+        "lines": [
+          "sarah@lumen.co",
+          "••••••••"
+        ],
+        "accent": "blue",
+        "width": 420
+      }
+    },
+    "login3": {
+      "use": "card",
+      "at": [
+        460,
+        680
+      ],
+      "props": {
+        "title": "Jira sign-in",
+        "lines": [
+          "sarah@lumen.co",
+          "••••••••"
+        ],
+        "accent": "blue",
+        "width": 420
+      }
+    },
+    "login4": {
+      "use": "card",
+      "at": [
+        500,
+        720
+      ],
+      "props": {
+        "title": "Notion sign-in",
+        "lines": [
+          "sarah@lumen.co",
+          "••••••••"
+        ],
+        "accent": "blue",
+        "width": 420
+      }
+    },
+    "login5": {
+      "use": "card",
+      "at": [
+        540,
+        760
+      ],
+      "props": {
+        "title": "Figma sign-in",
+        "lines": [
+          "sarah@lumen.co",
+          "••••••••"
+        ],
+        "accent": "blue",
+        "width": 420
+      }
+    },
+    "login6": {
+      "use": "card",
+      "at": [
+        580,
+        800
+      ],
+      "props": {
+        "title": "Salesforce sign-in",
+        "lines": [
+          "sarah@lumen.co",
+          "••••••••"
+        ],
+        "accent": "blue",
+        "width": 420
+      }
+    },
+    "login7": {
+      "use": "card",
+      "at": [
+        620,
+        840
+      ],
+      "props": {
+        "title": "Workday sign-in",
+        "lines": [
+          "sarah@lumen.co",
+          "••••••••"
+        ],
+        "accent": "blue",
+        "width": 420
+      }
+    },
+    "login8": {
+      "use": "card",
+      "at": [
+        660,
+        880
+      ],
+      "props": {
+        "title": "DocuSign sign-in",
+        "lines": [
+          "sarah@lumen.co",
+          "••••••••"
+        ],
+        "accent": "blue",
+        "width": 420
+      }
+    },
+    "login9": {
+      "use": "card",
+      "at": [
+        700,
+        920
+      ],
+      "props": {
+        "title": "AWS sign-in",
+        "lines": [
+          "sarah@lumen.co",
+          "••••••••"
+        ],
+        "accent": "blue",
+        "width": 420
+      }
+    },
+    "sticky": {
+      "use": "stickyNote",
+      "at": [
+        810,
+        640
+      ],
+      "z": 1,
+      "props": {
+        "lines": [
+          "slack  Sarah!23",
+          "zoom   Sarah!23",
+          "jira   Sarah!24",
+          "aws    Sarah!23"
+        ],
+        "tint": "amber",
+        "rotate": -5
+      }
+    },
+    "key": {
+      "use": "icon",
+      "at": [
+        540,
+        1110
+      ],
+      "props": {
+        "name": "key",
+        "tint": "amber",
+        "size": 180
+      }
+    },
+    "door": {
+      "use": "frontDoor",
+      "at": [
+        575,
+        920
+      ],
+      "props": {
+        "label": "Identity provider",
+        "sub": "",
+        "glow": "teal"
+      }
+    },
+    "phone": {
+      "use": "phone",
+      "at": [
+        205,
+        770
+      ],
+      "scale": 0.62,
+      "z": 1,
+      "props": {
+        "app": "Slack",
+        "name": "Sarah",
+        "handle": "#general",
+        "initials": "SA",
+        "loaded": 0,
+        "email": "sarah@lumen.co",
+        "loginTitle": "Lumen sign-in",
+        "posts": [
+          [
+            "#general",
+            "Morning, team!"
+          ],
+          [
+            "#design",
+            "New mockups are up"
+          ],
+          [
+            "#random",
+            "Lunch at 12?"
+          ]
+        ]
+      }
+    },
+    "slackCheck": {
+      "use": "panel",
+      "at": [
+        830,
+        620
+      ],
+      "props": {
+        "title": "Slack checks",
+        "icon": "",
+        "rows": [
+          "signed by IdP",
+          "meant for Slack",
+          "not expired"
+        ],
+        "checked": 0,
+        "width": 380
+      }
+    },
+    "tom": {
+      "use": "personCard",
+      "at": [
+        250,
+        610
+      ],
+      "props": {
+        "name": "Tom",
+        "initials": "TO",
+        "role": "Sales · Lumen",
+        "state": "new",
+        "tint": "blue"
+      }
+    },
+    "coffee": {
+      "use": "icon",
+      "at": [
+        540,
+        600
+      ],
+      "props": {
+        "name": "coffee",
+        "tint": "amber",
+        "size": 130
+      }
+    },
+    "sales": {
+      "use": "pill",
+      "at": [
+        870,
+        540
+      ],
+      "props": {
+        "text": "Sales",
+        "icon": "",
+        "tone": "blue"
+      }
+    },
+    "eng": {
+      "use": "pill",
+      "at": [
+        870,
+        630
+      ],
+      "props": {
+        "text": "Engineering",
+        "icon": "",
+        "tone": "violet"
+      }
+    },
+    "fin": {
+      "use": "pill",
+      "at": [
+        870,
+        720
+      ],
+      "props": {
+        "text": "Finance",
+        "icon": "",
+        "tone": "amber"
+      }
+    },
+    "oldPass": {
+      "use": "tokenCard",
+      "at": [
+        790,
+        530
+      ],
+      "props": {
+        "kind": "OPEN SESSION · SLACK",
+        "fields": [
+          "user: sarah",
+          "pass: 15 min"
+        ],
+        "accent": "violet",
+        "state": "active",
+        "width": 420
+      }
+    },
+    "life": {
+      "use": "lifetimeBar",
+      "at": [
+        790,
+        690
+      ],
+      "props": {
+        "label": "pass lifetime",
+        "total": 900,
+        "remaining": 900,
+        "width": 420
+      }
+    }
+  },
+  "links": {
+    "k_slack": {
+      "from": "key",
+      "to": "t_slack",
+      "color": "amber",
+      "dashed": true
+    },
+    "d_slack": {
+      "from": "door",
+      "to": "t_slack",
+      "color": "teal"
+    },
+    "k_google": {
+      "from": "key",
+      "to": "t_google",
+      "color": "amber",
+      "dashed": true
+    },
+    "d_google": {
+      "from": "door",
+      "to": "t_google",
+      "color": "teal"
+    },
+    "k_zoom": {
+      "from": "key",
+      "to": "t_zoom",
+      "color": "amber",
+      "dashed": true
+    },
+    "d_zoom": {
+      "from": "door",
+      "to": "t_zoom",
+      "color": "teal"
+    },
+    "k_jira": {
+      "from": "key",
+      "to": "t_jira",
+      "color": "amber",
+      "dashed": true
+    },
+    "d_jira": {
+      "from": "door",
+      "to": "t_jira",
+      "color": "teal"
+    },
+    "k_notion": {
+      "from": "key",
+      "to": "t_notion",
+      "color": "amber",
+      "dashed": true
+    },
+    "d_notion": {
+      "from": "door",
+      "to": "t_notion",
+      "color": "teal"
+    },
+    "k_figma": {
+      "from": "key",
+      "to": "t_figma",
+      "color": "amber",
+      "dashed": true
+    },
+    "d_figma": {
+      "from": "door",
+      "to": "t_figma",
+      "color": "teal"
+    },
+    "k_sf": {
+      "from": "key",
+      "to": "t_sf",
+      "color": "amber",
+      "dashed": true
+    },
+    "d_sf": {
+      "from": "door",
+      "to": "t_sf",
+      "color": "teal"
+    },
+    "k_workday": {
+      "from": "key",
+      "to": "t_workday",
+      "color": "amber",
+      "dashed": true
+    },
+    "d_workday": {
+      "from": "door",
+      "to": "t_workday",
+      "color": "teal"
+    },
+    "k_docusign": {
+      "from": "key",
+      "to": "t_docusign",
+      "color": "amber",
+      "dashed": true
+    },
+    "d_docusign": {
+      "from": "door",
+      "to": "t_docusign",
+      "color": "teal"
+    },
+    "k_aws": {
+      "from": "key",
+      "to": "t_aws",
+      "color": "amber",
+      "dashed": true
+    },
+    "d_aws": {
+      "from": "door",
+      "to": "t_aws",
+      "color": "teal"
+    },
+    "laptopLink": {
+      "from": "t_sf",
+      "to": "laptop",
+      "color": "red",
+      "dashed": true
+    },
+    "phoneDoor": {
+      "from": "phone",
+      "to": "door",
+      "color": "blue",
+      "dashed": true
+    },
+    "sarahDoor": {
+      "from": "sarah",
+      "to": "door",
+      "color": "violet"
+    },
+    "tomDoor": {
+      "from": "tom",
+      "to": "door",
+      "color": "blue"
+    },
+    "salesDoor": {
+      "from": "sales",
+      "to": "door",
+      "color": "blue"
+    },
+    "engDoor": {
+      "from": "eng",
+      "to": "door",
+      "color": "violet"
+    },
+    "finDoor": {
+      "from": "fin",
+      "to": "door",
+      "color": "amber"
+    }
+  },
+  "timeline": [
+    {
+      "at": "lastday",
+      "do": "write",
+      "text": "friday",
+      "pos": [
+        540,
+        185
+      ],
+      "color": "amber",
+      "size": 50,
+      "rotate": -2,
+      "until": "rewind"
+    },
+    {
+      "at": "lastday",
+      "do": "enter",
+      "target": "sarah"
+    },
+    {
+      "at": "lastday+0.3",
+      "do": "enter",
+      "target": "cal"
+    },
+    {
+      "at": "lastday+0.6",
+      "do": "enter",
+      "targets": [
+        "t_slack",
+        "t_google",
+        "t_zoom",
+        "t_jira",
+        "t_notion",
+        "t_figma",
+        "t_sf",
+        "t_workday",
+        "t_docusign",
+        "t_aws"
+      ],
+      "stagger": 0.06
+    },
+    {
+      "at": "lastday/offboarding",
+      "do": "enter",
+      "target": "offboard"
+    },
+    {
+      "at": "apps/Slack",
+      "do": "set",
+      "target": "offboard",
+      "props": {
+        "checked": 1
+      },
+      "over": 0.15
+    },
+    {
+      "at": "apps/Slack",
+      "do": "pulse",
+      "target": "t_slack",
+      "amount": 0.1
+    },
+    {
+      "at": "apps/Slack+0.15",
+      "do": "set",
+      "target": "t_slack",
+      "props": {
+        "lock": 1,
+        "tone": "grey"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "apps/Google",
+      "do": "set",
+      "target": "offboard",
+      "props": {
+        "checked": 2
+      },
+      "over": 0.15
+    },
+    {
+      "at": "apps/Google",
+      "do": "pulse",
+      "target": "t_google",
+      "amount": 0.1
+    },
+    {
+      "at": "apps/Google+0.15",
+      "do": "set",
+      "target": "t_google",
+      "props": {
+        "lock": 1,
+        "tone": "grey"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "apps/Zoom",
+      "do": "set",
+      "target": "offboard",
+      "props": {
+        "checked": 3
+      },
+      "over": 0.15
+    },
+    {
+      "at": "apps/Zoom",
+      "do": "pulse",
+      "target": "t_zoom",
+      "amount": 0.1
+    },
+    {
+      "at": "apps/Zoom+0.15",
+      "do": "set",
+      "target": "t_zoom",
+      "props": {
+        "lock": 1,
+        "tone": "grey"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "apps/Jira",
+      "do": "set",
+      "target": "offboard",
+      "props": {
+        "checked": 4
+      },
+      "over": 0.15
+    },
+    {
+      "at": "apps/Jira",
+      "do": "pulse",
+      "target": "t_jira",
+      "amount": 0.1
+    },
+    {
+      "at": "apps/Jira+0.15",
+      "do": "set",
+      "target": "t_jira",
+      "props": {
+        "lock": 1,
+        "tone": "grey"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "more/Notion",
+      "do": "set",
+      "target": "offboard",
+      "props": {
+        "checked": 5
+      },
+      "over": 0.15
+    },
+    {
+      "at": "more/Notion",
+      "do": "pulse",
+      "target": "t_notion",
+      "amount": 0.1
+    },
+    {
+      "at": "more/Notion+0.15",
+      "do": "set",
+      "target": "t_notion",
+      "props": {
+        "lock": 1,
+        "tone": "grey"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "more/Figma",
+      "do": "set",
+      "target": "offboard",
+      "props": {
+        "checked": 6
+      },
+      "over": 0.15
+    },
+    {
+      "at": "more/Figma",
+      "do": "pulse",
+      "target": "t_figma",
+      "amount": 0.1
+    },
+    {
+      "at": "more/Figma+0.15",
+      "do": "set",
+      "target": "t_figma",
+      "props": {
+        "lock": 1,
+        "tone": "grey"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "more/Salesforce",
+      "do": "set",
+      "target": "offboard",
+      "props": {
+        "checked": 7
+      },
+      "over": 0.15
+    },
+    {
+      "at": "more/Salesforce",
+      "do": "pulse",
+      "target": "t_sf",
+      "amount": 0.1
+    },
+    {
+      "at": "more/Workday",
+      "do": "set",
+      "target": "offboard",
+      "props": {
+        "checked": 8
+      },
+      "over": 0.15
+    },
+    {
+      "at": "more/Workday",
+      "do": "pulse",
+      "target": "t_workday",
+      "amount": 0.1
+    },
+    {
+      "at": "more/Workday+0.15",
+      "do": "set",
+      "target": "t_workday",
+      "props": {
+        "lock": 1,
+        "tone": "grey"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "more/DocuSign",
+      "do": "set",
+      "target": "offboard",
+      "props": {
+        "checked": 9
+      },
+      "over": 0.15
+    },
+    {
+      "at": "more/DocuSign",
+      "do": "pulse",
+      "target": "t_docusign",
+      "amount": 0.1
+    },
+    {
+      "at": "more/DocuSign+0.15",
+      "do": "set",
+      "target": "t_docusign",
+      "props": {
+        "lock": 1,
+        "tone": "grey"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "more/AWS",
+      "do": "set",
+      "target": "offboard",
+      "props": {
+        "checked": 10
+      },
+      "over": 0.15
+    },
+    {
+      "at": "more/AWS",
+      "do": "pulse",
+      "target": "t_aws",
+      "amount": 0.1
+    },
+    {
+      "at": "more/AWS+0.15",
+      "do": "set",
+      "target": "t_aws",
+      "props": {
+        "lock": 1,
+        "tone": "grey"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "tedious",
+      "do": "enter",
+      "target": "count"
+    },
+    {
+      "at": "tedious",
+      "do": "set",
+      "target": "count",
+      "props": {
+        "value": 10
+      },
+      "over": 2.4,
+      "easing": "linear"
+    },
+    {
+      "at": "tedious/panels",
+      "do": "enter",
+      "target": "adm0",
+      "style": "pop"
+    },
+    {
+      "at": "tedious/panels+0.9",
+      "do": "exit",
+      "target": "adm0",
+      "over": 0.25
+    },
+    {
+      "at": "tedious/logins",
+      "do": "enter",
+      "target": "adm1",
+      "style": "pop"
+    },
+    {
+      "at": "tedious/logins+0.9",
+      "do": "exit",
+      "target": "adm1",
+      "over": 0.25
+    },
+    {
+      "at": "tedious/deletions",
+      "do": "enter",
+      "target": "adm2",
+      "style": "pop"
+    },
+    {
+      "at": "tedious:end",
+      "do": "exit",
+      "target": "adm2",
+      "over": 0.25
+    },
+    {
+      "at": "missed",
+      "do": "pulse",
+      "target": "offboard",
+      "amount": 0.03
+    },
+    {
+      "at": "missed/Salesforce",
+      "do": "set",
+      "target": "offboard",
+      "props": {
+        "failed": 6
+      }
+    },
+    {
+      "at": "missed/Salesforce",
+      "do": "set",
+      "target": "t_sf",
+      "props": {
+        "tone": "red",
+        "glow": "red"
+      }
+    },
+    {
+      "at": "missed/Salesforce",
+      "do": "pulse",
+      "target": "t_sf",
+      "amount": 0.14
+    },
+    {
+      "at": "missed/Salesforce+0.3",
+      "do": "badge",
+      "target": "t_sf",
+      "text": "still open",
+      "color": "red",
+      "offset": [
+        0,
+        -128
+      ],
+      "until": "rewind"
+    },
+    {
+      "at": "leak",
+      "do": "exit",
+      "target": "offboard"
+    },
+    {
+      "at": "leak",
+      "do": "exit",
+      "target": "count"
+    },
+    {
+      "at": "leak",
+      "do": "set",
+      "target": "cal",
+      "props": {
+        "month": "MAR",
+        "day": "14",
+        "weekday": "3 MONTHS LATER"
+      }
+    },
+    {
+      "at": "leak",
+      "do": "pulse",
+      "target": "cal",
+      "amount": 0.12
+    },
+    {
+      "at": "leak+0.2",
+      "do": "set",
+      "target": "sarah",
+      "props": {
+        "state": "left"
+      }
+    },
+    {
+      "at": "leak+0.4",
+      "do": "enter",
+      "target": "laptop"
+    },
+    {
+      "at": "leak/export",
+      "do": "stream",
+      "link": "laptopLink",
+      "label": "customers.csv",
+      "color": "red",
+      "every": 0.45,
+      "until": "leak:end-0.6",
+      "over": 0.9
+    },
+    {
+      "at": "rewind",
+      "do": "fx",
+      "kind": "rewind",
+      "for": 1.2
+    },
+    {
+      "at": "rewind",
+      "do": "write",
+      "text": "day one",
+      "pos": [
+        540,
+        185
+      ],
+      "color": "blue",
+      "size": 50,
+      "rotate": -2,
+      "until": "turn"
+    },
+    {
+      "at": "rewind",
+      "do": "exit",
+      "target": "laptop",
+      "over": 0.2
+    },
+    {
+      "at": "rewind+0.1",
+      "do": "set",
+      "target": "cal",
+      "props": {
+        "month": "JUN",
+        "day": "3",
+        "weekday": "DAY ONE",
+        "tint": "blue"
+      }
+    },
+    {
+      "at": "rewind+0.1",
+      "do": "set",
+      "target": "sarah",
+      "props": {
+        "state": "new"
+      }
+    },
+    {
+      "at": "rewind+0.2",
+      "do": "set",
+      "targets": [
+        "t_slack",
+        "t_google",
+        "t_zoom",
+        "t_jira",
+        "t_notion",
+        "t_figma",
+        "t_sf",
+        "t_workday",
+        "t_docusign",
+        "t_aws"
+      ],
+      "props": {
+        "lock": 0,
+        "tone": "teal",
+        "glow": ""
+      },
+      "stagger": 0.04
+    },
+    {
+      "at": "logins",
+      "do": "enter",
+      "targets": [
+        "login0",
+        "login1",
+        "login2",
+        "login3",
+        "login4",
+        "login5",
+        "login6",
+        "login7",
+        "login8",
+        "login9"
+      ],
+      "stagger": 0.2
+    },
+    {
+      "at": "logins/passwords",
+      "do": "set",
+      "target": "count",
+      "props": {
+        "value": 10,
+        "label": "passwords",
+        "color": "red"
+      }
+    },
+    {
+      "at": "logins/passwords",
+      "do": "enter",
+      "target": "count"
+    },
+    {
+      "at": "sticky",
+      "do": "exit",
+      "targets": [
+        "login0",
+        "login1",
+        "login2",
+        "login3",
+        "login4",
+        "login5",
+        "login6",
+        "login7",
+        "login8",
+        "login9"
+      ],
+      "stagger": 0.03
+    },
+    {
+      "at": "sticky/sticky",
+      "do": "enter",
+      "target": "sticky"
+    },
+    {
+      "at": "sticky/worse",
+      "do": "enter",
+      "target": "key"
+    },
+    {
+      "at": "sticky/everywhere",
+      "do": "send",
+      "links": [
+        "k_slack",
+        "k_google",
+        "k_zoom",
+        "k_jira",
+        "k_notion",
+        "k_figma",
+        "k_sf",
+        "k_workday",
+        "k_docusign",
+        "k_aws"
+      ],
+      "label": "Sarah!23",
+      "color": "amber",
+      "stagger": 0.05,
+      "over": 0.7,
+      "scale": 0.7
+    },
+    {
+      "at": "breach",
+      "do": "set",
+      "target": "key",
+      "props": {
+        "tint": "red"
+      }
+    },
+    {
+      "at": "breach",
+      "do": "badge",
+      "target": "key",
+      "text": "leaked",
+      "color": "red",
+      "until": "turn"
+    },
+    {
+      "at": "breach/every",
+      "do": "send",
+      "links": [
+        "k_slack",
+        "k_google",
+        "k_zoom",
+        "k_jira",
+        "k_notion",
+        "k_figma",
+        "k_sf",
+        "k_workday",
+        "k_docusign",
+        "k_aws"
+      ],
+      "label": "attacker",
+      "color": "red",
+      "stagger": 0.04,
+      "over": 0.6,
+      "scale": 0.7
+    },
+    {
+      "at": "breach/every+0.6",
+      "do": "set",
+      "targets": [
+        "t_slack",
+        "t_google",
+        "t_zoom",
+        "t_jira",
+        "t_notion",
+        "t_figma",
+        "t_sf",
+        "t_workday",
+        "t_docusign",
+        "t_aws"
+      ],
+      "props": {
+        "tone": "red",
+        "glow": "red"
+      },
+      "stagger": 0.04
+    },
+    {
+      "at": "turn",
+      "do": "exit",
+      "target": "sticky"
+    },
+    {
+      "at": "turn",
+      "do": "exit",
+      "target": "key"
+    },
+    {
+      "at": "turn+0.2",
+      "do": "set",
+      "targets": [
+        "t_slack",
+        "t_google",
+        "t_zoom",
+        "t_jira",
+        "t_notion",
+        "t_figma",
+        "t_sf",
+        "t_workday",
+        "t_docusign",
+        "t_aws"
+      ],
+      "props": {
+        "tone": "teal",
+        "glow": "",
+        "dim": 1
+      },
+      "stagger": 0.03,
+      "over": 0.5
+    },
+    {
+      "at": "turn/front",
+      "do": "write",
+      "text": "one front door",
+      "pos": [
+        540,
+        185
+      ],
+      "color": "teal",
+      "size": 50,
+      "rotate": -2,
+      "until": "tom"
+    },
+    {
+      "at": "turn/front",
+      "do": "enter",
+      "target": "door"
+    },
+    {
+      "at": "idp/identity",
+      "do": "pulse",
+      "target": "door",
+      "amount": 0.08
+    },
+    {
+      "at": "idp/identity",
+      "do": "draw",
+      "links": [
+        "d_slack",
+        "d_google",
+        "d_zoom",
+        "d_jira",
+        "d_notion",
+        "d_figma",
+        "d_sf",
+        "d_workday",
+        "d_docusign",
+        "d_aws"
+      ],
+      "stagger": 0.09
+    },
+    {
+      "at": "idp/identity",
+      "do": "set",
+      "targets": [
+        "t_slack",
+        "t_google",
+        "t_zoom",
+        "t_jira",
+        "t_notion",
+        "t_figma",
+        "t_sf",
+        "t_workday",
+        "t_docusign",
+        "t_aws"
+      ],
+      "props": {
+        "dim": 0
+      },
+      "stagger": 0.09,
+      "over": 0.4
+    },
+    {
+      "at": "idp/every",
+      "do": "pulse",
+      "target": "door",
+      "amount": 0.06
+    },
+    {
+      "at": "redirect",
+      "do": "set",
+      "target": "sarah",
+      "props": {
+        "state": "active"
+      }
+    },
+    {
+      "at": "redirect",
+      "do": "enter",
+      "target": "phone"
+    },
+    {
+      "at": "redirect/Slack",
+      "do": "pulse",
+      "target": "t_slack",
+      "amount": 0.1
+    },
+    {
+      "at": "redirect/sends",
+      "do": "send",
+      "link": "d_slack",
+      "label": "→ front door",
+      "color": "blue",
+      "reverse": true,
+      "over": 0.8
+    },
+    {
+      "at": "redirect/sends+0.6",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "login": 1,
+        "notice": "Slack sent you here to sign in",
+        "noticeTone": "blue"
+      },
+      "over": 0.4
+    },
+    {
+      "at": "once/once",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "code": 1
+      },
+      "over": 0.35
+    },
+    {
+      "at": "once/code",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "codeTyped": 6
+      },
+      "over": 1.1,
+      "easing": "linear"
+    },
+    {
+      "at": "once:end-0.7",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "codeDone": true
+      }
+    },
+    {
+      "at": "once:end-0.7",
+      "do": "set",
+      "target": "door",
+      "props": {
+        "status": "Sarah · signed in ✓"
+      }
+    },
+    {
+      "at": "once:end-0.7",
+      "do": "pulse",
+      "target": "door",
+      "amount": 0.06
+    },
+    {
+      "at": "pass",
+      "do": "enter",
+      "target": "slackCheck"
+    },
+    {
+      "at": "pass/signed",
+      "do": "send",
+      "link": "d_slack",
+      "label": "signed pass ✓",
+      "color": "teal",
+      "over": 0.9
+    },
+    {
+      "at": "pass/checks",
+      "do": "set",
+      "target": "slackCheck",
+      "props": {
+        "checked": 3,
+        "status": "✓ in",
+        "tone": "teal"
+      },
+      "over": 0.9
+    },
+    {
+      "at": "pass/checks+0.9",
+      "do": "set",
+      "target": "t_slack",
+      "props": {
+        "glow": "teal"
+      }
+    },
+    {
+      "at": "pass/checks+0.9",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "login": 0,
+        "code": 0,
+        "loaded": 1
+      },
+      "over": 0.4
+    },
+    {
+      "at": "pass/password",
+      "do": "badge",
+      "target": "t_slack",
+      "text": "✗ no password here",
+      "color": "blue",
+      "until": "knows+1"
+    },
+    {
+      "at": "knows/Jira",
+      "do": "send",
+      "link": "d_jira",
+      "label": "pass ✓",
+      "color": "teal",
+      "over": 0.5,
+      "scale": 0.8
+    },
+    {
+      "at": "knows/Jira+0.5",
+      "do": "set",
+      "target": "t_jira",
+      "props": {
+        "glow": "teal"
+      }
+    },
+    {
+      "at": "knows/Jira+0.5",
+      "do": "pulse",
+      "target": "t_jira",
+      "amount": 0.1
+    },
+    {
+      "at": "knows/Salesforce",
+      "do": "send",
+      "link": "d_sf",
+      "label": "pass ✓",
+      "color": "teal",
+      "over": 0.5,
+      "scale": 0.8
+    },
+    {
+      "at": "knows/Salesforce+0.5",
+      "do": "set",
+      "target": "t_sf",
+      "props": {
+        "glow": "teal"
+      }
+    },
+    {
+      "at": "knows/Salesforce+0.5",
+      "do": "pulse",
+      "target": "t_sf",
+      "amount": 0.1
+    },
+    {
+      "at": "knows/Figma",
+      "do": "send",
+      "link": "d_figma",
+      "label": "pass ✓",
+      "color": "teal",
+      "over": 0.5,
+      "scale": 0.8
+    },
+    {
+      "at": "knows/Figma+0.5",
+      "do": "set",
+      "target": "t_figma",
+      "props": {
+        "glow": "teal"
+      }
+    },
+    {
+      "at": "knows/Figma+0.5",
+      "do": "pulse",
+      "target": "t_figma",
+      "amount": 0.1
+    },
+    {
+      "at": "knows/already",
+      "do": "set",
+      "target": "count",
+      "props": {
+        "value": 1,
+        "label": "password",
+        "color": "teal"
+      },
+      "over": 0.8
+    },
+    {
+      "at": "knows/already+0.8",
+      "do": "pulse",
+      "target": "count",
+      "amount": 0.15
+    },
+    {
+      "at": "tom",
+      "do": "write",
+      "text": "monday",
+      "pos": [
+        540,
+        185
+      ],
+      "color": "blue",
+      "size": 50,
+      "rotate": -2,
+      "until": "again"
+    },
+    {
+      "at": "tom",
+      "do": "exit",
+      "target": "phone"
+    },
+    {
+      "at": "tom",
+      "do": "exit",
+      "target": "slackCheck"
+    },
+    {
+      "at": "tom",
+      "do": "set",
+      "targets": [
+        "t_slack",
+        "t_google",
+        "t_zoom",
+        "t_jira",
+        "t_notion",
+        "t_figma",
+        "t_sf",
+        "t_workday",
+        "t_docusign",
+        "t_aws"
+      ],
+      "props": {
+        "glow": ""
+      },
+      "stagger": 0.02
+    },
+    {
+      "at": "tom",
+      "do": "set",
+      "target": "door",
+      "props": {
+        "status": ""
+      }
+    },
+    {
+      "at": "tom",
+      "do": "set",
+      "target": "cal",
+      "props": {
+        "month": "DEC",
+        "day": "9",
+        "weekday": "MONDAY",
+        "tint": "red"
+      }
+    },
+    {
+      "at": "tom",
+      "do": "pulse",
+      "target": "cal",
+      "amount": 0.12
+    },
+    {
+      "at": "tom",
+      "do": "move",
+      "target": "sarah",
+      "to": [
+        250,
+        470
+      ],
+      "over": 0.8
+    },
+    {
+      "at": "tom+0.4",
+      "do": "draw",
+      "link": "sarahDoor"
+    },
+    {
+      "at": "tom/Tom",
+      "do": "enter",
+      "target": "tom"
+    },
+    {
+      "at": "tom/account",
+      "do": "draw",
+      "link": "tomDoor"
+    },
+    {
+      "at": "tom/account",
+      "do": "pulse",
+      "target": "door",
+      "amount": 0.05
+    },
+    {
+      "at": "tom/Sales#2",
+      "do": "enter",
+      "target": "sales"
+    },
+    {
+      "at": "tom/Sales#2",
+      "do": "draw",
+      "link": "salesDoor"
+    },
+    {
+      "at": "tom/Sales#2",
+      "do": "set",
+      "target": "tom",
+      "props": {
+        "group": "Sales"
+      }
+    },
+    {
+      "at": "coffee/Slack",
+      "do": "send",
+      "link": "d_slack",
+      "label": "Tom ✓",
+      "color": "blue",
+      "over": 0.5,
+      "scale": 0.8
+    },
+    {
+      "at": "coffee/Slack+0.5",
+      "do": "set",
+      "target": "t_slack",
+      "props": {
+        "glow": "blue"
+      }
+    },
+    {
+      "at": "coffee/Google",
+      "do": "send",
+      "link": "d_google",
+      "label": "Tom ✓",
+      "color": "blue",
+      "over": 0.5,
+      "scale": 0.8
+    },
+    {
+      "at": "coffee/Google+0.5",
+      "do": "set",
+      "target": "t_google",
+      "props": {
+        "glow": "blue"
+      }
+    },
+    {
+      "at": "coffee/Salesforce",
+      "do": "send",
+      "link": "d_sf",
+      "label": "Tom ✓",
+      "color": "blue",
+      "over": 0.5,
+      "scale": 0.8
+    },
+    {
+      "at": "coffee/Salesforce+0.5",
+      "do": "set",
+      "target": "t_sf",
+      "props": {
+        "glow": "blue"
+      }
+    },
+    {
+      "at": "coffee/coffee",
+      "do": "enter",
+      "target": "coffee"
+    },
+    {
+      "at": "teams/Engineering",
+      "do": "enter",
+      "target": "eng"
+    },
+    {
+      "at": "teams/Engineering",
+      "do": "draw",
+      "link": "engDoor"
+    },
+    {
+      "at": "teams/Jira",
+      "do": "highlight",
+      "links": [
+        "d_jira",
+        "d_aws"
+      ],
+      "color": "violet",
+      "until": "again",
+      "stagger": 0.25
+    },
+    {
+      "at": "teams/Jira",
+      "do": "set",
+      "targets": [
+        "t_jira",
+        "t_aws"
+      ],
+      "props": {
+        "glow": "violet"
+      },
+      "stagger": 0.25
+    },
+    {
+      "at": "teams/Finance",
+      "do": "enter",
+      "target": "fin"
+    },
+    {
+      "at": "teams/Finance",
+      "do": "draw",
+      "link": "finDoor"
+    },
+    {
+      "at": "teams/Workday",
+      "do": "highlight",
+      "link": "d_workday",
+      "color": "amber",
+      "until": "again"
+    },
+    {
+      "at": "teams/Workday",
+      "do": "set",
+      "target": "t_workday",
+      "props": {
+        "glow": "amber"
+      }
+    },
+    {
+      "at": "teams/Every",
+      "do": "pulse",
+      "target": "door",
+      "amount": 0.08
+    },
+    {
+      "at": "again",
+      "do": "write",
+      "text": "friday again",
+      "pos": [
+        540,
+        185
+      ],
+      "color": "amber",
+      "size": 50,
+      "rotate": -2,
+      "until": "close"
+    },
+    {
+      "at": "again",
+      "do": "set",
+      "targets": [
+        "t_slack",
+        "t_google",
+        "t_zoom",
+        "t_jira",
+        "t_notion",
+        "t_figma",
+        "t_sf",
+        "t_workday",
+        "t_docusign",
+        "t_aws"
+      ],
+      "props": {
+        "glow": ""
+      },
+      "stagger": 0.02
+    },
+    {
+      "at": "again",
+      "do": "exit",
+      "target": "coffee"
+    },
+    {
+      "at": "again",
+      "do": "set",
+      "target": "cal",
+      "props": {
+        "day": "13",
+        "weekday": "FRIDAY"
+      }
+    },
+    {
+      "at": "again",
+      "do": "pulse",
+      "target": "cal",
+      "amount": 0.12
+    },
+    {
+      "at": "again/disables",
+      "do": "set",
+      "target": "sarah",
+      "props": {
+        "state": "disabled"
+      }
+    },
+    {
+      "at": "again/disables",
+      "do": "pulse",
+      "target": "sarah",
+      "amount": 0.06
+    },
+    {
+      "at": "again/disables",
+      "do": "highlight",
+      "link": "sarahDoor",
+      "color": "red",
+      "until": "end"
+    },
+    {
+      "at": "again/disables+0.2",
+      "do": "badge",
+      "target": "door",
+      "text": "⏻ 1 switch",
+      "color": "red",
+      "offset": [
+        0,
+        -200
+      ],
+      "until": "closed:end"
+    },
+    {
+      "at": "closed/ten",
+      "do": "set",
+      "targets": [
+        "t_slack",
+        "t_google",
+        "t_zoom",
+        "t_jira",
+        "t_notion",
+        "t_figma",
+        "t_workday",
+        "t_docusign",
+        "t_aws"
+      ],
+      "props": {
+        "lock": 1,
+        "tone": "grey"
+      },
+      "stagger": 0.06,
+      "over": 0.25
+    },
+    {
+      "at": "closed/Salesforce",
+      "do": "set",
+      "target": "t_sf",
+      "props": {
+        "lock": 1,
+        "tone": "grey"
+      },
+      "over": 0.25
+    },
+    {
+      "at": "closed/Salesforce",
+      "do": "pulse",
+      "target": "t_sf",
+      "amount": 0.14
+    },
+    {
+      "at": "closed/too",
+      "do": "badge",
+      "target": "t_sf",
+      "text": "closed too",
+      "color": "teal",
+      "until": "catch+1"
+    },
+    {
+      "at": "catch",
+      "do": "exit",
+      "targets": [
+        "sales",
+        "eng",
+        "fin"
+      ],
+      "stagger": 0.05
+    },
+    {
+      "at": "catch+0.3",
+      "do": "enter",
+      "target": "oldPass"
+    },
+    {
+      "at": "catch+0.5",
+      "do": "enter",
+      "target": "life"
+    },
+    {
+      "at": "catch/last",
+      "do": "set",
+      "target": "life",
+      "props": {
+        "remaining": 0
+      },
+      "over": 2.4,
+      "easing": "linear"
+    },
+    {
+      "at": "catch/last+2.4",
+      "do": "set",
+      "target": "oldPass",
+      "props": {
+        "state": "expired"
+      }
+    },
+    {
+      "at": "catch/short",
+      "do": "write",
+      "text": "keep passes short",
+      "pos": [
+        790,
+        820
+      ],
+      "color": "amber",
+      "size": 44,
+      "rotate": -3,
+      "until": "close"
+    },
+    {
+      "at": "catch:end-0.2",
+      "do": "exit",
+      "target": "oldPass"
+    },
+    {
+      "at": "catch:end-0.2",
+      "do": "exit",
+      "target": "life"
+    },
+    {
+      "at": "close",
+      "do": "highlight",
+      "links": [
+        "d_slack",
+        "d_google",
+        "d_zoom",
+        "d_jira",
+        "d_notion",
+        "d_figma",
+        "d_sf",
+        "d_workday",
+        "d_docusign",
+        "d_aws"
+      ],
+      "color": "teal",
+      "until": "end",
+      "stagger": 0.03
+    },
+    {
+      "at": "close/door",
+      "do": "pulse",
+      "target": "door",
+      "amount": 0.08
+    },
+    {
+      "at": "close/switch",
+      "do": "pulse",
+      "target": "sarah",
+      "amount": 0.05
+    },
+    {
+      "at": "close/That's",
+      "do": "write",
+      "text": "That's SSO",
+      "pos": [
+        730,
+        540
+      ],
+      "color": "teal",
+      "size": 72,
+      "rotate": -2
+    }
+  ]
+}

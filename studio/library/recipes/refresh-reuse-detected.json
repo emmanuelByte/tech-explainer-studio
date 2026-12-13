@@ -1,0 +1,20 @@
+{
+  "name": "refresh-reuse-detected",
+  "description": "Refresh-token rotation catching a replay: an old (already used) refresh token reaches the authorization server, the server flags REUSE, the whole token family is revoked and the client's refresh token shows REVOKED. About 2 s.",
+  "params": {
+    "link": "link from the attacker to the authorization server",
+    "auth": "the authorization server panel",
+    "family": "kvTable listing the token family",
+    "revokedRows": "array of family row indexes to strike, e.g. [0, 1]",
+    "card": "the client's current refresh tokenCard",
+    "token": "chip text for the replayed token, e.g. rt_1 (old)",
+    "failedRow": "auth checklist row that fails (e.g. the 'not reused' check)"
+  },
+  "actions": [
+    { "do": "send", "at": 0, "link": "$link", "label": "$token", "color": "red", "over": 0.9 },
+    { "do": "set", "at": 0.9, "target": "$auth", "props": { "checked": "$failedRow", "failed": "$failedRow", "status": "REUSE", "tone": "red" } },
+    { "do": "pulse", "at": 0.9, "target": "$auth", "amount": 0.06 },
+    { "do": "set", "at": 1.1, "target": "$family", "props": { "struck": "$revokedRows", "lit": 0, "litTone": "red" } },
+    { "do": "set", "at": 1.3, "target": "$card", "props": { "state": "revoked" } }
+  ]
+}

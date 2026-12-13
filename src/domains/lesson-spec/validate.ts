@@ -1,7 +1,8 @@
 import { THEME_IDS } from './theme'
 import { TECHNICAL_COMPONENT_KINDS } from '../../types'
+import { APP_UI_ROOM, layoutAppUi } from './appUi'
 import { narrationCueProblems, parseNarration } from './narration'
-import { BULLET_LIMITS, CARD_LIMITS, COMPARISON_LIMITS, SEQUENCE_LIMITS, SPEC_DEFAULTS, TITLE_LIMITS, type LessonSpec, type SpecIssue } from './types'
+import { BULLET_LIMITS, CARD_LIMITS, COMPARISON_LIMITS, SEQUENCE_LIMITS, SPEC_DEFAULTS, STAGE_ACTION_KINDS, STAGE_ACTOR_KINDS, STAGE_SLOTS, TITLE_LIMITS, UI_ELEMENT_KINDS, type LessonSpec, type SpecIssue, type SpecUiElement } from './types'
 
 const KINDS = new Set<string>(TECHNICAL_COMPONENT_KINDS)
 const ID_PATTERN = /^[a-z0-9][a-z0-9_-]*$/
@@ -9,6 +10,7 @@ const DATABASE_INDEX_DIAGRAM_MODES = new Set([
   'million-rows', 'sequential-scan', 'index-intro', 'btree-anatomy',
   'btree-traversal', 'comparison', 'write-amplification', 'planner', 'takeaway',
 ])
+const STAGE_TONES = new Set(['neutral', 'positive', 'attention', 'danger', 'request', 'renewal'])
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value)
@@ -50,14 +52,67 @@ export function validateLessonSpec(input: unknown): SpecIssue[] {
       add(`${key}.seconds`, `A number from ${TITLE_LIMITS.seconds[0]} to ${TITLE_LIMITS.seconds[1]}.`)
     }
   }
+  if (input.titleTag !== undefined && typeof input.titleTag !== 'boolean') add('titleTag', 'Must be true or false.')
   if (typeof input.title === 'string' && input.title.length > TITLE_LIMITS.title) add('title', `Text of ${TITLE_LIMITS.title} characters or fewer.`)
 
   const ids = new Map<string, 'node' | 'edge'>()
+  const actorIds = new Set<string>()
+  const actors = Array.isArray(input.actors) ? input.actors : null
+  const actorById = new Map<string, Record<string, unknown>>()
+  if (input.actors !== undefined && !actors) add('actors', 'Must be an array.')
+  if (actors && actors.length > 6) add('actors', 'Use at most 6 persistent actors so the stage remains legible.')
+  const occupiedSlots = new Set<string>()
+  actors?.forEach((actor, index) => {
+    const path = `actors[${index}]`
+    if (!isRecord(actor)) return add(path, 'Must be an object.')
+    if (typeof actor.id !== 'string' || !ID_PATTERN.test(actor.id)) add(`${path}.id`, 'Required lowercase slug.')
+    else if (actorIds.has(actor.id)) add(`${path}.id`, `Duplicate actor id "${actor.id}".`)
+    else { actorIds.add(actor.id); actorById.set(actor.id, actor) }
+    if (typeof actor.kind !== 'string' || !(STAGE_ACTOR_KINDS as readonly string[]).includes(actor.kind)) add(`${path}.kind`, `Must be one of: ${STAGE_ACTOR_KINDS.join(', ')}.`)
+    if (typeof actor.slot !== 'string' || !(STAGE_SLOTS as readonly string[]).includes(actor.slot)) add(`${path}.slot`, `Must be one of: ${STAGE_SLOTS.join(', ')}.`)
+    else if (occupiedSlots.has(actor.slot)) add(`${path}.slot`, `Slot "${actor.slot}" is already occupied.`)
+    else occupiedSlots.add(actor.slot)
+    if (typeof actor.title !== 'string' || !actor.title.trim() || actor.title.length > 36) add(`${path}.title`, 'Required text of 36 characters or fewer.')
+    if (actor.lines !== undefined) {
+      if (!Array.isArray(actor.lines) || actor.lines.length > 6) add(`${path}.lines`, 'Must contain at most 6 lines.')
+      else actor.lines.forEach((line, lineIndex) => { if (typeof line !== 'string' || line.length > 48) add(`${path}.lines[${lineIndex}]`, 'Text of 48 characters or fewer.') })
+    }
+    if (actor.states !== undefined) {
+      if (!isRecord(actor.states) || !Object.keys(actor.states).length || Object.keys(actor.states).length > 10) add(`${path}.states`, 'Must contain 1 to 10 named states.')
+      else Object.entries(actor.states).forEach(([state, value]) => {
+        const statePath = `${path}.states.${state}`
+        if (!ID_PATTERN.test(state)) add(statePath, 'State names must be lowercase slugs.')
+        if (!isRecord(value)) return add(statePath, 'Must be an object.')
+        if (typeof value.label !== 'string' || !value.label.trim() || value.label.length > 32) add(`${statePath}.label`, 'Required text of 32 characters or fewer.')
+        if (value.lines !== undefined && (!Array.isArray(value.lines) || value.lines.length > 6 || value.lines.some((line) => typeof line !== 'string' || line.length > 48))) add(`${statePath}.lines`, 'Must contain at most 6 lines of 48 characters or fewer.')
+        if (value.tone !== undefined && (typeof value.tone !== 'string' || !STAGE_TONES.has(value.tone))) add(`${statePath}.tone`, `Must be one of: ${[...STAGE_TONES].join(', ')}.`)
+        if (value.ui !== undefined) {
+          if (actor.kind !== 'app-screen') add(`${statePath}.ui`, 'Only app-screen actors can show a ui.')
+          else if (!Array.isArray(value.ui) || !value.ui.length) add(`${statePath}.ui`, 'Must be a non-empty array.')
+          else {
+            const layout = layoutAppUi(value.ui.filter((el): el is SpecUiElement => isRecord(el) && (UI_ELEMENT_KINDS as readonly string[]).includes(String(el.kind))))
+            if (layout.height > APP_UI_ROOM) add(`${statePath}.ui`, 'Too many elements to fit the screen; remove one.')
+            value.ui.forEach((el, uiIndex) => {
+              const uiPath = `${statePath}.ui[${uiIndex}]`
+              if (!isRecord(el) || !(UI_ELEMENT_KINDS as readonly string[]).includes(String(el.kind))) return add(uiPath, `kind must be one of: ${UI_ELEMENT_KINDS.join(', ')}.`)
+              for (const key of ['text', 'label', 'value', 'initials', 'name', 'detail']) {
+                if (el[key] !== undefined && (typeof el[key] !== 'string' || (el[key] as string).length > 28)) add(`${uiPath}.${key}`, 'Text of 28 characters or fewer.')
+              }
+              const required = { banner: ['text'], field: ['label', 'value'], button: ['label'], avatar: ['initials', 'name'], row: ['label', 'value'] }[el.kind as SpecUiElement['kind']]
+              for (const key of required) if (typeof el[key] !== 'string' || !(el[key] as string).trim()) add(`${uiPath}.${key}`, 'Required.')
+              for (const key of ['tone', 'focus']) if (el[key] !== undefined && (typeof el[key] !== 'string' || !STAGE_TONES.has(el[key] as string))) add(`${uiPath}.${key}`, `Must be one of: ${[...STAGE_TONES].join(', ')}.`)
+            })
+          }
+        }
+      })
+    }
+    if (actor.initialState !== undefined && (typeof actor.initialState !== 'string' || !isRecord(actor.states) || !Object.prototype.hasOwnProperty.call(actor.states, actor.initialState))) add(`${path}.initialState`, 'Must name a declared actor state.')
+  })
   const nodes = Array.isArray(input.nodes) ? input.nodes : null
   const edges = Array.isArray(input.edges) ? input.edges : null
   const rawScenes = Array.isArray(input.scenes) ? input.scenes : null
   const hasDatabaseIndexDiagram = rawScenes?.some((scene) => isRecord(scene) && scene.databaseIndex !== undefined) ?? false
-  if (!nodes || (!nodes.length && !hasDatabaseIndexDiagram)) add('nodes', 'Must be a non-empty array unless the lesson uses a databaseIndex diagram.')
+  if (!nodes || (!nodes.length && !hasDatabaseIndexDiagram && !actors?.length)) add('nodes', 'Must be a non-empty array unless the lesson uses a databaseIndex diagram or persistent actors.')
   if (!edges) add('edges', 'Must be an array (may be empty).')
 
   nodes?.forEach((node, index) => {
@@ -101,6 +156,7 @@ export function validateLessonSpec(input: unknown): SpecIssue[] {
   const hidden = new Set<string>()
   const overlayIds = new Set<string>()
   const flowing = new Set<string>()
+  const actionIds = new Set<string>()
   scenes?.forEach((scene, index) => {
     const path = `scenes[${index}]`
     if (!isRecord(scene)) return add(path, 'Must be an object.')
@@ -239,6 +295,37 @@ export function validateLessonSpec(input: unknown): SpecIssue[] {
         }
       }
     }
+    const actionCueIds: string[] = []
+    if (scene.actions !== undefined) {
+      if (!actors?.length) add(`${path}.actions`, 'Requires top-level actors.')
+      if (!Array.isArray(scene.actions) || !scene.actions.length || scene.actions.length > 12) add(`${path}.actions`, 'Must contain 1 to 12 actions.')
+      else scene.actions.forEach((action, actionIndex) => {
+        const actionPath = `${path}.actions[${actionIndex}]`
+        if (!isRecord(action)) return add(actionPath, 'Must be an object.')
+        if (typeof action.id !== 'string' || !ID_PATTERN.test(action.id)) add(`${actionPath}.id`, 'Required lowercase slug.')
+        else if (actionIds.has(action.id)) add(`${actionPath}.id`, `Duplicate action id "${action.id}".`)
+        else { actionIds.add(action.id); actionCueIds.push(action.id) }
+        if (typeof action.kind !== 'string' || !(STAGE_ACTION_KINDS as readonly string[]).includes(action.kind)) { add(`${actionPath}.kind`, `Must be one of: ${STAGE_ACTION_KINDS.join(', ')}.`); return }
+        if (action.label !== undefined && (typeof action.label !== 'string' || !action.label.trim() || action.label.length > 40)) add(`${actionPath}.label`, 'Text of 40 characters or fewer.')
+        if (action.tone !== undefined && (typeof action.tone !== 'string' || !STAGE_TONES.has(action.tone))) add(`${actionPath}.tone`, `Must be one of: ${[...STAGE_TONES].join(', ')}.`)
+        const actor = typeof action.target === 'string' ? actorById.get(action.target) : undefined
+        const hasState = (target: Record<string, unknown> | undefined, state: unknown) => typeof state === 'string' && isRecord(target?.states) && Object.prototype.hasOwnProperty.call(target.states, state)
+        if (action.kind === 'send') {
+          if (typeof action.from !== 'string' || !actorById.has(action.from)) add(`${actionPath}.from`, 'Must name a declared actor.')
+          if (typeof action.to !== 'string' || !actorById.has(action.to)) add(`${actionPath}.to`, 'Must name a declared actor.')
+          if (action.from === action.to) add(actionPath, 'A send action cannot target its sender.')
+          if (typeof action.label !== 'string' || !action.label.trim()) add(`${actionPath}.label`, 'Required payload label.')
+        } else {
+          if (!actor) add(`${actionPath}.target`, 'Must name a declared actor.')
+          if (!hasState(actor, action.state)) add(`${actionPath}.state`, 'Must name a declared state on target.')
+          if (action.kind === 'rotate-credential') {
+            const replacement = typeof action.replacement === 'string' ? actorById.get(action.replacement) : undefined
+            if (!replacement) add(`${actionPath}.replacement`, 'Must name a declared replacement actor.')
+            if (!hasState(replacement, action.replacementState)) add(`${actionPath}.replacementState`, 'Must name a declared state on replacement.')
+          }
+        }
+      })
+    }
     const extraCueIds: string[] = []
     if (scene.emphasize !== undefined) {
       if (!Array.isArray(scene.emphasize)) add(`${path}.emphasize`, 'Must be an array of node ids.')
@@ -279,6 +366,7 @@ export function validateLessonSpec(input: unknown): SpecIssue[] {
         ...(Array.isArray(scene.reveal) ? scene.reveal : []),
         ...(Array.isArray(scene.hide) ? scene.hide : []),
         ...overlayCueIds,
+        ...actionCueIds,
         ...extraCueIds,
       ].filter((id): id is string => typeof id === 'string'))
       const seen = new Set<string>()
@@ -296,6 +384,12 @@ export function validateLessonSpec(input: unknown): SpecIssue[] {
         else if (hidden.has(id)) add(`${path}.focus[${i}]`, `"${id}" is hidden by this or an earlier scene.`)
       })
     }
+  })
+
+  actors?.forEach((actor, index) => {
+    const spotlight = actor.spotlight
+    if (spotlight === undefined) return
+    if (!isRecord(spotlight) || typeof spotlight.until !== 'string' || !actionIds.has(spotlight.until)) add(`actors[${index}].spotlight.until`, 'Must name a declared action id.')
   })
 
   // Every node and edge must be shown by some scene, or it would never appear.

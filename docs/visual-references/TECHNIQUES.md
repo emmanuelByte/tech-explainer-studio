@@ -18,9 +18,9 @@ Status: **hero** = already built in `src/remotion/hero/primitives/`;
 
 | Technique | Seen in | What it teaches | Library piece | Status |
 | --- | --- | --- | --- | --- |
-| Phone with a real app screen that changes state | CI 00:30, RV 00:05, RS 01:20, KK-Auth 00:18–02:32 | The user's action causes the system event | `phoneScreen` (states) | hero (profile); build more screens: list, login, chat |
+| Phone with a real app screen that changes state | CI 00:30, RV 00:05, RS 01:20, KK-Auth 00:18–02:32 | The user's action causes the system event | `appScreen` (states) | library |
 | Browser window chrome with an address bar as a fixed actor | KK-TLS 00:16–01:51 | The client stays put while the protocol changes around it | `browserWindow` | build |
-| Service panel with named list rows (login server, servers: home feed, messages, likes, comments) | KK-Auth 00:18, 00:42, 01:30 | A backend is a set of named responsibilities, not a box | `servicePanel` | build |
+| Service panel with named list rows (login server, servers: home feed, messages, likes, comments) | KK-Auth 00:18, 00:42, 01:30 | A backend is a set of named responsibilities, not a box | `servicePanel` | library |
 | Named people inside the app (John, Emma, Liam, Olivia) reused across scenes | KK-Auth | Continuity: the same user is followed through every step | world file: cast | build |
 | Persistent node positions; the fix is overlaid on the same layout | CI 01:42–01:54, KK-TLS, KK-Auth, WF | Spatial continuity beats cutting to a new slide | layout rule | hero |
 
@@ -28,7 +28,7 @@ Status: **hero** = already built in `src/remotion/hero/primitives/`;
 
 | Technique | Seen in | What it teaches | Library piece | Status |
 | --- | --- | --- | --- | --- |
-| Labelled message travels between two anchored actors | KK-TLS 00:48, 01:21; CI 01:06 | Who sends what, in which order | action `send(from, to, payload)` | hero |
+| Labelled message travels between two anchored actors | KK-TLS 00:48, 01:21; CI 01:06 | Who sends what, in which order | action `send(from, to, payload)` | library |
 | Protocol layers as horizontal lanes (HTTP / TLS / TCP / IP) with coloured labels | KK-TLS 01:51, 02:17 | Layering: each protocol rides on the one below | `protocolLanes` | build |
 | Sequence arrows inside a lane between client and server columns (SYN, ACK, Client Hello) | KK-TLS 00:48, 01:21 | Handshakes as ordered exchanges | action `exchange(lane, steps[])` | build |
 | State pill on an endpoint (ESTABLISHED) | KK-TLS 00:48 | Connection state is something both sides hold | `statePill` | build |
@@ -39,10 +39,10 @@ Status: **hero** = already built in `src/remotion/hero/primitives/`;
 
 | Technique | Seen in | What it teaches | Library piece | Status |
 | --- | --- | --- | --- | --- |
-| Short ID chip handed from server to app (session ID `7f3a9c`) | KK-Auth 00:42 | Identity travels as data | `chip` | hero |
-| Key/value table with the matching row highlighted by a dashed outline | KK-Auth 00:42, CI 06:30 | A lookup is a match against stored rows | `kvTable` + action `lookup(key)` | build |
-| Token card with fields (user, for, expires 10:45) | KK-Auth 01:30 | A token is a structured claim with an expiry | `tokenCard` | build |
-| Lifetime bars on a timeline (access token 15 min vs refresh token weeks) | KK-Auth 02:32 | Compare lifetimes visually | `lifetimeBars` | build |
+| Short ID chip handed from server to app (session ID `7f3a9c`) | KK-Auth 00:42 | Identity travels as data | action `send(from, to, payload)` | library |
+| Key/value table with the matching row highlighted by a dashed outline | KK-Auth 00:42, CI 06:30 | A lookup is a match against stored rows | `kvTable` + action `lookup(key)` | library |
+| Token card with fields (user, for, expires 10:45) | KK-Auth 01:30 | A token is a structured claim with an expiry | `credentialCard` | library |
+| Lifetime bars on a timeline (access token 15 min vs refresh token weeks) | KK-Auth 02:32 | Compare lifetimes visually | `lifetimeBars` | library |
 | Clock/timer badge next to an object (15 min) | KK-Auth 02:07 | Expiry is time-based state | `timerBadge` | build |
 | Data table with rows that filter or partition | CI 02:30–04:42 | Data organisation follows query behaviour | `dataTable` + `partition` | build |
 | Counters and meters tied to load | CI 00:42, 01:42 | Load is measurable | `meter`, `bigNumber` | hero |

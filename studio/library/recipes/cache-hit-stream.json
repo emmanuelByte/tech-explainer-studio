@@ -1,0 +1,15 @@
+{
+  "name": "cache-hit-stream",
+  "description": "Steady traffic served from the cache: fast chips to the cache with a HIT flash and glow on each arrival, plus a rare miss to the database. Runs until `until`.",
+  "params": {
+    "cacheLink": "link from the app to the cache",
+    "dbLink": "link from the app to the database",
+    "label": "chip text for a hit request, e.g. GET 42",
+    "until": "time the traffic stops (beat reference, e.g. \"end-1\" or \"tease:end\")"
+  },
+  "actions": [
+    { "do": "highlight", "at": 0, "link": "$cacheLink", "color": "teal" },
+    { "do": "stream", "at": 0.17, "link": "$cacheLink", "label": "$label", "color": "teal", "every": 0.2333, "over": 0.533, "until": "$until", "onArrive": { "badge": { "text": "HIT", "color": "teal", "offset": [-105, -118] }, "glow": "teal" } },
+    { "do": "stream", "at": 2.33, "link": "$dbLink", "label": "SELECT", "color": "blue", "every": 2.333, "over": 0.733, "until": "$until" }
+  ]
+}

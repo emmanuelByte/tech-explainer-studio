@@ -8,7 +8,7 @@ export interface LessonSpecPatch {
   version: 1
   /** Optional guard against applying a patch to the wrong lesson. */
   lessonId?: string
-  lesson?: Partial<Pick<LessonSpec, 'title' | 'intro' | 'outro'>>
+  lesson?: Partial<Pick<LessonSpec, 'title' | 'intro' | 'outro' | 'titleTag' | 'actors'>>
   scenes?: Record<string, PatchFields<SpecScene>>
   nodes?: Record<string, PatchFields<SpecNode>>
   edges?: Record<string, PatchFields<SpecEdge>>
@@ -20,8 +20,8 @@ export class LessonSpecPatchError extends Error {
   }
 }
 
-const LESSON_FIELDS = new Set(['title', 'intro', 'outro'])
-const SCENE_FIELDS = new Set(['title', 'narration', 'durationSeconds', 'reveal', 'hide', 'emphasize', 'flow', 'card', 'comparison', 'bullets', 'sequence', 'databaseIndex', 'focus'])
+const LESSON_FIELDS = new Set(['title', 'intro', 'outro', 'titleTag', 'actors'])
+const SCENE_FIELDS = new Set(['title', 'narration', 'durationSeconds', 'reveal', 'hide', 'emphasize', 'flow', 'card', 'comparison', 'bullets', 'sequence', 'databaseIndex', 'actions', 'focus'])
 const NODE_FIELDS = new Set(['kind', 'label'])
 const EDGE_FIELDS = new Set(['from', 'to', 'label', 'style'])
 

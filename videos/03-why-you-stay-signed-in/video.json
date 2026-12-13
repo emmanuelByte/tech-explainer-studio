@@ -1,0 +1,1119 @@
+{
+  "id": "03-why-you-stay-signed-in",
+  "title": "Why your app keeps you signed in",
+  "voice": {
+    "engine": "chatterbox",
+    "voice": "baseVoice"
+  },
+  "beats": [
+    {
+      "id": "tap",
+      "say": "Why log in again after every tap?",
+      "key": "tap"
+    },
+    {
+      "id": "session",
+      "say": "Ada's app, Orbit, remembers a session.",
+      "key": "session",
+      "speak": "Aada's app, Orbit, remembers a session."
+    },
+    {
+      "id": "issue",
+      "say": "After login, Orbit issues a random identifier.",
+      "key": "random identifier"
+    },
+    {
+      "id": "sid",
+      "say": "That's a session ID.",
+      "key": "session ID"
+    },
+    {
+      "id": "links",
+      "say": "The server links it to Ada.",
+      "key": "Ada",
+      "speak": "The server links it to Aada."
+    },
+    {
+      "id": "lookup",
+      "say": "Each request carries it for a lookup.",
+      "key": "lookup"
+    },
+    {
+      "id": "access",
+      "say": "Another design uses a signed access token.",
+      "key": "access token"
+    },
+    {
+      "id": "actions",
+      "say": "It identifies Ada and her allowed actions.",
+      "key": "actions",
+      "speak": "It identifies Aada and her allowed actions."
+    },
+    {
+      "id": "api",
+      "say": "Her app sends it to the API.",
+      "speak": "Her app sends it to the A P I.",
+      "key": "API"
+    },
+    {
+      "id": "sig",
+      "say": "The API checks its signature,",
+      "speak": "The A P I checks its signature,",
+      "key": "signature"
+    },
+    {
+      "id": "checks",
+      "say": "issuer, audience, permissions, and expiry.",
+      "key": "expiry"
+    },
+    {
+      "id": "fifteen",
+      "say": "Ours lasts fifteen minutes.",
+      "key": "fifteen minutes"
+    },
+    {
+      "id": "replay",
+      "say": "A stolen bearer token can be replayed.",
+      "key": "replayed"
+    },
+    {
+      "id": "window",
+      "say": "Short expiry limits that window.",
+      "key": "window"
+    },
+    {
+      "id": "password",
+      "say": "But Ada shouldn't keep entering her password.",
+      "key": "password",
+      "speak": "But Aada shouldn't keep entering her password."
+    },
+    {
+      "id": "refresh",
+      "say": "Her app holds a separate refresh token.",
+      "key": "refresh token"
+    },
+    {
+      "id": "toauth",
+      "say": "It sends that to the authorization server,",
+      "key": "authorization server"
+    },
+    {
+      "id": "never",
+      "say": "never to the profile API.",
+      "speak": "never to the profile A P I.",
+      "key": "profile API"
+    },
+    {
+      "id": "newaccess",
+      "say": "If valid, it gets a new access token.",
+      "key": "new access token"
+    },
+    {
+      "id": "rotate",
+      "say": "Orbit also rotates the refresh token:",
+      "key": "rotates"
+    },
+    {
+      "id": "old",
+      "say": "issue a replacement; invalidate the old one.",
+      "key": "old one"
+    },
+    {
+      "id": "reappear",
+      "say": "If that old token reappears, stop renewal.",
+      "key": "stop renewal"
+    },
+    {
+      "id": "signin",
+      "say": "Ada must sign in again.",
+      "key": "sign in again",
+      "speak": "Aada must sign in again."
+    },
+    {
+      "id": "recap",
+      "say": "Short-lived access. Controlled renewal. Fewer password prompts.",
+      "key": "Fewer password prompts",
+      "hold": 5.5
+    }
+  ],
+  "actors": {
+    "phone": {
+      "use": "phone",
+      "at": [
+        540,
+        930
+      ],
+      "scale": 0.95,
+      "visible": true,
+      "z": 1,
+      "props": {
+        "app": "Orbit",
+        "name": "Ada Okafor",
+        "handle": "@ada.builds",
+        "initials": "AO",
+        "loaded": 1,
+        "login": 1,
+        "prompt": "prompt #1"
+      }
+    },
+    "auth": {
+      "use": "panel",
+      "at": [
+        810,
+        380
+      ],
+      "props": {
+        "title": "Auth server",
+        "icon": "auth-server",
+        "tint": "violet",
+        "width": 400
+      }
+    },
+    "api": {
+      "use": "panel",
+      "at": [
+        810,
+        860
+      ],
+      "props": {
+        "title": "Profile API",
+        "icon": "api-gateway",
+        "tint": "blue",
+        "width": 400
+      }
+    },
+    "store": {
+      "use": "kvTable",
+      "at": [
+        810,
+        1360
+      ],
+      "props": {
+        "title": "Session store",
+        "columns": [
+          "session id",
+          "user"
+        ],
+        "rows": [
+          [
+            "sid_7Qx9…",
+            "ada"
+          ],
+          [
+            "sid_m2Kd…",
+            "sam"
+          ],
+          [
+            "sid_c9Fz…",
+            "li"
+          ]
+        ],
+        "width": 420
+      }
+    },
+    "sessionCard": {
+      "use": "tokenCard",
+      "at": [
+        280,
+        1150
+      ],
+      "props": {
+        "kind": "?",
+        "fields": [
+          "sid_7Qx9aLk2Vb…"
+        ],
+        "accent": "amber",
+        "note": "random, opaque, means nothing by itself",
+        "width": 400
+      }
+    },
+    "access": {
+      "use": "tokenCard",
+      "at": [
+        280,
+        1150
+      ],
+      "props": {
+        "kind": "ACCESS TOKEN",
+        "fields": [
+          "sub: ada",
+          "scope: profile:read",
+          "iss: auth.orbit",
+          "aud: profile-api",
+          "exp: +15 min",
+          "sig: RS256 ✓"
+        ],
+        "accent": "blue",
+        "state": "valid",
+        "width": 400
+      }
+    },
+    "lifetime": {
+      "use": "lifetimeBar",
+      "at": [
+        280,
+        1410
+      ],
+      "props": {
+        "label": "access token",
+        "total": 900,
+        "remaining": 900,
+        "note": "illustrative lifetime",
+        "width": 400
+      }
+    },
+    "refresh": {
+      "use": "tokenCard",
+      "at": [
+        280,
+        1650
+      ],
+      "props": {
+        "kind": "REFRESH TOKEN",
+        "fields": [
+          "rt_1 · family F7"
+        ],
+        "accent": "violet",
+        "state": "stored",
+        "note": "in Orbit's secure storage",
+        "width": 400
+      }
+    },
+    "family": {
+      "use": "kvTable",
+      "at": [
+        810,
+        1360
+      ],
+      "props": {
+        "title": "Token family F7",
+        "columns": [
+          "refresh token",
+          "status"
+        ],
+        "rows": [
+          [
+            "rt_1",
+            "active"
+          ]
+        ],
+        "width": 420
+      }
+    },
+    "thief": {
+      "use": "icon",
+      "at": [
+        810,
+        1440
+      ],
+      "props": {
+        "name": "attacker",
+        "tint": "red",
+        "label": "attacker",
+        "size": 150
+      }
+    },
+    "thief2": {
+      "use": "icon",
+      "at": [
+        565,
+        1000
+      ],
+      "props": {
+        "name": "attacker",
+        "tint": "red",
+        "label": "attacker",
+        "size": 120
+      }
+    }
+  },
+  "links": {
+    "phoneAuth": {
+      "from": "phone",
+      "to": "auth"
+    },
+    "phoneApi": {
+      "from": "phone",
+      "to": "api"
+    },
+    "apiStore": {
+      "from": "api",
+      "to": "store"
+    },
+    "thiefApi": {
+      "from": "thief",
+      "to": "api",
+      "dashed": true,
+      "color": "red"
+    },
+    "thiefAuth": {
+      "from": "thief2",
+      "to": "auth",
+      "dashed": true,
+      "color": "red",
+      "toAt": [
+        -200,
+        30
+      ]
+    }
+  },
+  "timeline": [
+    {
+      "at": "tap@30%",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "prompt": "prompt #2"
+      }
+    },
+    {
+      "at": "tap@30%",
+      "do": "pulse",
+      "target": "phone",
+      "amount": 0.03
+    },
+    {
+      "at": "tap@65%",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "prompt": "prompt #3"
+      }
+    },
+    {
+      "at": "tap@65%",
+      "do": "pulse",
+      "target": "phone",
+      "amount": 0.03
+    },
+    {
+      "at": "session",
+      "do": "move",
+      "target": "phone",
+      "to": [
+        280,
+        600
+      ],
+      "scale": 0.62,
+      "over": 1.0
+    },
+    {
+      "at": "session+0.4",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "login": 0,
+        "prompt": ""
+      },
+      "over": 0.6
+    },
+    {
+      "at": "session+0.3",
+      "do": "write",
+      "text": "① sessions",
+      "pos": [
+        540,
+        190
+      ],
+      "size": 46,
+      "until": "access"
+    },
+    {
+      "at": "session+0.6",
+      "do": "enter",
+      "target": "auth"
+    },
+    {
+      "at": "session+0.9",
+      "do": "enter",
+      "target": "api"
+    },
+    {
+      "at": "session+0.9",
+      "do": "draw",
+      "link": "phoneAuth"
+    },
+    {
+      "at": "session+1.2",
+      "do": "draw",
+      "link": "phoneApi"
+    },
+    {
+      "at": "issue+0.1",
+      "do": "send",
+      "link": "phoneAuth",
+      "label": "sid_7Qx9…",
+      "color": "amber",
+      "reverse": true,
+      "over": 1.0
+    },
+    {
+      "at": "issue+1.0",
+      "do": "enter",
+      "target": "sessionCard"
+    },
+    {
+      "at": "sid",
+      "do": "set",
+      "target": "sessionCard",
+      "props": {
+        "kind": "SESSION ID"
+      }
+    },
+    {
+      "at": "sid",
+      "do": "pulse",
+      "target": "sessionCard"
+    },
+    {
+      "at": "links",
+      "do": "enter",
+      "target": "store"
+    },
+    {
+      "at": "links+0.3",
+      "do": "draw",
+      "link": "apiStore"
+    },
+    {
+      "at": "links+0.7",
+      "do": "set",
+      "target": "store",
+      "props": {
+        "lit": 0
+      }
+    },
+    {
+      "at": "lookup",
+      "do": "set",
+      "target": "store",
+      "props": {
+        "lit": -1
+      }
+    },
+    {
+      "at": "lookup",
+      "do": "send",
+      "link": "phoneApi",
+      "label": "GET /profile · sid",
+      "color": "blue",
+      "over": 0.8
+    },
+    {
+      "at": "lookup+0.8",
+      "do": "send",
+      "link": "apiStore",
+      "label": "sid_7Qx9…?",
+      "color": "blue",
+      "over": 0.6
+    },
+    {
+      "at": "lookup+1.4",
+      "do": "set",
+      "target": "store",
+      "props": {
+        "lit": 0
+      }
+    },
+    {
+      "at": "lookup+1.5",
+      "do": "send",
+      "link": "apiStore",
+      "label": "ada ✓",
+      "color": "teal",
+      "reverse": true,
+      "over": 0.6
+    },
+    {
+      "at": "lookup+2.1",
+      "do": "set",
+      "target": "api",
+      "props": {
+        "status": "200 OK",
+        "tone": "teal"
+      }
+    },
+    {
+      "at": "lookup+2.1",
+      "do": "send",
+      "link": "phoneApi",
+      "label": "profile",
+      "color": "teal",
+      "reverse": true,
+      "over": 0.7
+    },
+    {
+      "at": "access",
+      "do": "exit",
+      "target": "store"
+    },
+    {
+      "at": "access",
+      "do": "exit",
+      "target": "sessionCard"
+    },
+    {
+      "at": "access",
+      "do": "set",
+      "target": "api",
+      "props": {
+        "status": ""
+      }
+    },
+    {
+      "at": "access+0.2",
+      "do": "write",
+      "text": "② signed tokens",
+      "pos": [
+        540,
+        190
+      ],
+      "size": 46,
+      "until": "password"
+    },
+    {
+      "at": "access+0.3",
+      "do": "send",
+      "link": "phoneAuth",
+      "label": "access token",
+      "color": "blue",
+      "reverse": true,
+      "over": 1.0
+    },
+    {
+      "at": "access+1.2",
+      "do": "enter",
+      "target": "access"
+    },
+    {
+      "at": "actions",
+      "do": "set",
+      "target": "access",
+      "props": {
+        "lit": 0
+      }
+    },
+    {
+      "at": "actions@55%",
+      "do": "set",
+      "target": "access",
+      "props": {
+        "lit": 1
+      }
+    },
+    {
+      "at": "api",
+      "do": "set",
+      "target": "access",
+      "props": {
+        "lit": -1
+      }
+    },
+    {
+      "at": "api",
+      "do": "send",
+      "link": "phoneApi",
+      "label": "GET /profile · token",
+      "color": "blue",
+      "over": 0.9
+    },
+    {
+      "at": "sig",
+      "do": "set",
+      "target": "api",
+      "props": {
+        "rows": [
+          "signature",
+          "issuer",
+          "audience",
+          "permissions",
+          "expiry"
+        ],
+        "checked": 0
+      }
+    },
+    {
+      "at": "sig+0.4",
+      "do": "set",
+      "target": "api",
+      "props": {
+        "checked": 1
+      },
+      "over": 0.4
+    },
+    {
+      "at": "checks",
+      "do": "set",
+      "target": "api",
+      "props": {
+        "checked": 5
+      },
+      "over": 1.8,
+      "easing": "linear"
+    },
+    {
+      "at": "checks:end-0.4",
+      "do": "set",
+      "target": "api",
+      "props": {
+        "status": "200 OK",
+        "tone": "teal"
+      }
+    },
+    {
+      "at": "checks:end-0.4",
+      "do": "send",
+      "link": "phoneApi",
+      "label": "profile",
+      "color": "teal",
+      "reverse": true,
+      "over": 0.7
+    },
+    {
+      "at": "fifteen",
+      "do": "enter",
+      "target": "lifetime"
+    },
+    {
+      "at": "fifteen+0.3",
+      "do": "set",
+      "target": "lifetime",
+      "props": {
+        "remaining": 880
+      },
+      "over": 1.2,
+      "easing": "linear"
+    },
+    {
+      "at": "replay",
+      "do": "set",
+      "target": "api",
+      "props": {
+        "status": "",
+        "checked": 0
+      }
+    },
+    {
+      "at": "replay",
+      "do": "enter",
+      "target": "thief"
+    },
+    {
+      "at": "replay+0.2",
+      "do": "draw",
+      "link": "thiefApi",
+      "over": 0.5
+    },
+    {
+      "at": "replay+0.3",
+      "do": "badge",
+      "target": "thief",
+      "text": "copied token",
+      "color": "red",
+      "until": "window"
+    },
+    {
+      "at": "replay+0.6",
+      "do": "send",
+      "link": "thiefApi",
+      "label": "stolen token",
+      "color": "red",
+      "over": 0.9
+    },
+    {
+      "at": "replay+1.5",
+      "do": "set",
+      "target": "api",
+      "props": {
+        "checked": 5,
+        "status": "200 OK ⚠",
+        "tone": "amber"
+      }
+    },
+    {
+      "at": "replay+1.5",
+      "do": "badge",
+      "link": "thiefApi",
+      "text": "still valid",
+      "color": "amber",
+      "offset": [
+        110,
+        0
+      ],
+      "until": "window+1.2"
+    },
+    {
+      "at": "replay+0.5",
+      "do": "set",
+      "target": "lifetime",
+      "props": {
+        "remaining": 700
+      },
+      "over": 1.5,
+      "easing": "linear"
+    },
+    {
+      "at": "window",
+      "do": "set",
+      "target": "api",
+      "props": {
+        "status": "",
+        "checked": 0
+      }
+    },
+    {
+      "at": "window",
+      "do": "set",
+      "target": "lifetime",
+      "props": {
+        "remaining": 0
+      },
+      "over": 1.2,
+      "easing": "easeInOut"
+    },
+    {
+      "at": "window+1.2",
+      "do": "set",
+      "target": "access",
+      "props": {
+        "state": "expired"
+      }
+    },
+    {
+      "at": "window+1.0",
+      "do": "recipe",
+      "name": "replay-rejected",
+      "args": {
+        "link": "thiefApi",
+        "target": "api",
+        "token": "stolen token",
+        "failedRow": 4,
+        "status": "401"
+      }
+    },
+    {
+      "at": "password",
+      "do": "exit",
+      "target": "thief"
+    },
+    {
+      "at": "password",
+      "do": "set",
+      "target": "api",
+      "props": {
+        "status": "",
+        "rows": [],
+        "checked": 0,
+        "failed": -1
+      }
+    },
+    {
+      "at": "password+0.2",
+      "do": "write",
+      "text": "③ renewal",
+      "pos": [
+        540,
+        190
+      ],
+      "size": 46,
+      "until": "recap"
+    },
+    {
+      "at": "password+0.5",
+      "do": "pulse",
+      "target": "phone",
+      "amount": 0.05
+    },
+    {
+      "at": "refresh+0.3",
+      "do": "enter",
+      "target": "refresh"
+    },
+    {
+      "at": "toauth",
+      "do": "set",
+      "target": "auth",
+      "props": {
+        "rows": [
+          "token valid",
+          "not reused"
+        ],
+        "checked": 0,
+        "failed": -1
+      }
+    },
+    {
+      "at": "toauth+0.1",
+      "do": "send",
+      "link": "phoneAuth",
+      "label": "rt_1",
+      "color": "violet",
+      "over": 1.0
+    },
+    {
+      "at": "toauth+0.1",
+      "do": "highlight",
+      "link": "phoneAuth",
+      "color": "violet",
+      "until": "rotate+1.5"
+    },
+    {
+      "at": "never",
+      "do": "highlight",
+      "link": "phoneApi",
+      "color": "red",
+      "until": "newaccess"
+    },
+    {
+      "at": "never",
+      "do": "badge",
+      "link": "phoneApi",
+      "text": "✗ never here",
+      "color": "red",
+      "offset": [
+        0,
+        -40
+      ],
+      "until": "newaccess"
+    },
+    {
+      "at": "newaccess",
+      "do": "set",
+      "target": "auth",
+      "props": {
+        "checked": 2
+      },
+      "over": 0.6
+    },
+    {
+      "at": "newaccess+0.3",
+      "do": "send",
+      "link": "phoneAuth",
+      "label": "new access token",
+      "color": "blue",
+      "reverse": true,
+      "over": 1.0
+    },
+    {
+      "at": "newaccess+1.3",
+      "do": "set",
+      "target": "access",
+      "props": {
+        "state": "valid"
+      }
+    },
+    {
+      "at": "newaccess+1.3",
+      "do": "set",
+      "target": "lifetime",
+      "props": {
+        "remaining": 900
+      },
+      "over": 0.5
+    },
+    {
+      "at": "rotate",
+      "do": "enter",
+      "target": "family"
+    },
+    {
+      "at": "rotate+0.2",
+      "do": "send",
+      "link": "phoneAuth",
+      "label": "rt_2",
+      "color": "violet",
+      "reverse": true,
+      "over": 1.0
+    },
+    {
+      "at": "rotate+1.2",
+      "do": "set",
+      "target": "refresh",
+      "props": {
+        "fields": [
+          "rt_2 · family F7"
+        ]
+      }
+    },
+    {
+      "at": "rotate+1.2",
+      "do": "pulse",
+      "target": "refresh"
+    },
+    {
+      "at": "rotate+1.2",
+      "do": "set",
+      "target": "family",
+      "props": {
+        "rows": [
+          [
+            "rt_1",
+            "active"
+          ],
+          [
+            "rt_2",
+            "active"
+          ]
+        ],
+        "lit": 1,
+        "litTone": "teal"
+      }
+    },
+    {
+      "at": "old+0.3",
+      "do": "set",
+      "target": "family",
+      "props": {
+        "rows": [
+          [
+            "rt_1",
+            "used"
+          ],
+          [
+            "rt_2",
+            "active"
+          ]
+        ],
+        "struck": [
+          0
+        ],
+        "lit": 0,
+        "litTone": "amber"
+      }
+    },
+    {
+      "at": "reappear",
+      "do": "set",
+      "target": "auth",
+      "props": {
+        "checked": 0,
+        "failed": -1,
+        "status": ""
+      }
+    },
+    {
+      "at": "reappear",
+      "do": "enter",
+      "target": "thief2"
+    },
+    {
+      "at": "reappear+0.2",
+      "do": "draw",
+      "link": "thiefAuth",
+      "over": 0.5
+    },
+    {
+      "at": "reappear+0.2",
+      "do": "badge",
+      "target": "thief2",
+      "text": "old rt_1",
+      "color": "red",
+      "until": "recap",
+      "offset": [
+        0,
+        105
+      ]
+    },
+    {
+      "at": "reappear+0.5",
+      "do": "recipe",
+      "name": "refresh-reuse-detected",
+      "args": {
+        "link": "thiefAuth",
+        "auth": "auth",
+        "family": "family",
+        "revokedRows": [
+          0,
+          1
+        ],
+        "card": "refresh",
+        "token": "rt_1 (old)",
+        "failedRow": 1
+      }
+    },
+    {
+      "at": "signin+0.2",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "login": 1,
+        "notice": "Your session ended. Please sign in again.",
+        "noticeTone": "red"
+      },
+      "over": 0.6
+    },
+    {
+      "at": "recap",
+      "do": "exit",
+      "target": "thief2"
+    },
+    {
+      "at": "recap",
+      "do": "set",
+      "target": "auth",
+      "props": {
+        "status": "",
+        "failed": -1,
+        "checked": 0,
+        "rows": []
+      }
+    },
+    {
+      "at": "recap+0.2",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "login": 0,
+        "notice": ""
+      },
+      "over": 0.6
+    },
+    {
+      "at": "recap+0.3",
+      "do": "highlight",
+      "link": "phoneApi",
+      "color": "blue"
+    },
+    {
+      "at": "recap+0.3",
+      "do": "badge",
+      "link": "phoneApi",
+      "text": "access · 15 min",
+      "color": "blue",
+      "offset": [
+        0,
+        -40
+      ],
+      "until": "end"
+    },
+    {
+      "at": "recap+1.2",
+      "do": "highlight",
+      "link": "phoneAuth",
+      "color": "violet"
+    },
+    {
+      "at": "recap+1.2",
+      "do": "badge",
+      "link": "phoneAuth",
+      "text": "renewal only",
+      "color": "violet",
+      "offset": [
+        0,
+        -40
+      ],
+      "until": "end"
+    },
+    {
+      "at": "recap+2.2",
+      "do": "write",
+      "text": "fewer password prompts",
+      "pos": [
+        540,
+        1830
+      ],
+      "size": 52,
+      "color": "teal"
+    }
+  ]
+}

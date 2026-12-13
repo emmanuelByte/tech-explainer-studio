@@ -43,3 +43,12 @@ plan
 !.claude/skills/*/scripts/
 out
 out/*
+
+# Narration audio is generated per machine and stays local (decided 2026-12-13).
+videos/*/audio/
+videos/*/narration.json
+.playwright-mcp/
+
+# generated per machine (imports local narration.json); made by studio/scripts/gen-index.mjs
+studio/videos.generated.ts
+!studio/scripts/

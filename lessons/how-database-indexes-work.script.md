@@ -6,7 +6,7 @@
 **Visual theme:** Premium animated technical diagrams, dark background  
 **Status:** Approved for agent production
 
-> **Production agent:** This file contains the approved narration and separate visual-production instructions. Speak **only** the text in each **Narration** section, preserving its wording. The **Animated Visual** and **Creative Direction** sections are production guidance, not spoken dialogue. Read `AGENTS.md`, `docs/AUTHORING_GUIDE.md`, and `docs/PRODUCTION_PIPELINE.md` before producing. Use the existing engine. Do not redesign unrelated features.
+> **Production agent:** This file contains the approved narration and separate visual-production instructions. Speak **only** the text in each **Narration** section, preserving its wording. The **Animated Visual** and **Creative Direction** sections are production guidance, not spoken dialogue. Read `AGENTS.md`, and `docs/PRODUCTION-GUIDE.md` before producing. Use the existing engine. Do not redesign unrelated features.
 
 ## Creative Direction
 
@@ -358,6 +358,6 @@ Fade out cleanly.
 
 **Production engine:** https://github.com/emmanuelByte/tech-explainer-studio
 
-Follow `AGENTS.md`, `docs/AUTHORING_GUIDE.md`, and `docs/PRODUCTION_PIPELINE.md`.
+Follow `AGENTS.md`, and `docs/PRODUCTION-GUIDE.md`.
 
 Avoid unnecessary engine development. Focus on creating an excellent video from this lesson.
