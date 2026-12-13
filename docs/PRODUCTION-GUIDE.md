@@ -10,6 +10,7 @@ The documents that exist, and nothing else:
 | --- | --- |
 | `docs/PRODUCTION-GUIDE.md` | this: intent, decisions, flow, limits, current state |
 | `docs/NARRATION_GUIDE.md` | how to write a script Emmanuel will approve (Gate A) |
+| [LayerFathom brand kit](branding/layerfathom/BRAND_GUIDE.md) | publishing identity, channel link and brand assets |
 | `docs/visual-references/` | the seven references, `BENCHMARK.md` (the quality bar), `TECHNIQUES.md` (what to build next) |
 | `docs/hero-reference/` | the approved caching hero render |
 | `docs/videos/<nn>-<slug>/` | per video: `STATUS.md`, `storyboard.md` |
@@ -57,8 +58,9 @@ What he rejected, so never repeat it:
 
 - **Format:** 9:16 portrait, 1080x1920, mobile first, is the default. 16:9 only when
   he asks (`"format": "16:9"` with its own layout).
-- **No channel brand line on screen** (removed 2026-12-13). The channel name is not chosen yet;
-  branding will come later as an outro (closing remark). Leave `brand` out of `video.json`.
+- **No channel brand line on screen** (removed 2026-12-13). The publishing brand is
+  [LayerFathom](https://www.youtube.com/@layerfathom); see the [brand kit](branding/layerfathom/BRAND_GUIDE.md).
+  Keep branding to an approved outro (closing remark). Leave `brand` out of `video.json`.
 - **No burned-in captions.** Captions are off by default; do not turn them on or
   reserve a caption zone.
 - **Voice:** Chatterbox, local (`tools/local-tts`, voice `baseVoice`). Keep narration
