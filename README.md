@@ -4,6 +4,9 @@ Short, narrated, animated explainers on backend engineering and system design,
 made on [Remotion](https://www.remotion.dev). Portrait 9:16 first. Everything runs
 locally, including the voice.
 
+Publishing brand: [LayerFathom — YouTube](https://www.youtube.com/@layerfathom).
+Brand assets and guidelines: [LayerFathom brand kit](docs/branding/layerfathom/BRAND_GUIDE.md).
+
 A video is one file, `videos/<nn>-<slug>/video.json`: the approved narration split
 into beats, the things on stage, and a timeline of what changes. The house-style
 library in `studio/library` draws it; the local Chatterbox voice reads it; Remotion
