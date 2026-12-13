@@ -17,11 +17,14 @@ export type Vec = [number, number]
 export interface VideoSpec {
   id: string
   title: string
-  format: '9:16' | '16:9' | '1:1'
+  /** Default 9:16 portrait (mobile first: Shorts, TikTok, Reels). 16:9 only when asked. */
+  format?: '9:16' | '16:9' | '1:1'
   fps?: number
   /** Seconds of picture after the last beat. */
   tail?: number
-  /** Caption placement; false turns captions off. */
+  /** Small line at the top (channel + topic). */
+  brand?: string
+  /** Burned-in captions. Off by default (the frame is kept for visuals); pass an object to turn them on. */
   captions?: false | { y?: number; size?: number }
   /** Narration engine settings, read by `npm run studio:narrate`. */
   voice?: { engine?: 'chatterbox' | 'kokoro' | 'none'; voice?: string; worker?: string; speed?: number }
@@ -33,14 +36,21 @@ export interface VideoSpec {
 
 export interface Beat {
   id: string
-  /** The narration for this beat, word for word. Also the caption. */
+  /** The narration for this beat, word for word (and the caption, when captions are on). */
   say: string
-  /** The one highlighted phrase in the caption (must appear in `say`). */
+  /**
+   * Pronunciation spelling sent to the voice instead of `say` ("900 milliseconds" for
+   * "900 ms"). Same words, spelled for speech; `say` stays the approved text.
+   */
+  speak?: string
+  /** The one highlighted phrase when captions are on (must appear in `say`). */
   key?: string
   keyColor?: string
-  /** Fixed length. Otherwise measured narration audio, otherwise estimated from words. */
+  /** Draft length used until narration exists (then the audio sets the length). */
   seconds?: number
-  /** Silence after the beat's audio before the next beat. Default 0.25 s. */
+  /** Minimum length even with narration: keeps a beat on screen longer (an ending linger). */
+  hold?: number
+  /** Silence after the beat's audio. Default 0.35 s at a sentence end, 0 inside a sentence. */
   gapAfter?: number
   /** Audio edits for this beat's clip (made in review). */
   audio?: { trimStart?: number; trimEnd?: number; volume?: number; file?: string }
@@ -54,6 +64,8 @@ export interface ActorSpec {
   scale?: number
   /** Visible from frame 0. Default false: actors appear with an `enter` action. */
   visible?: boolean
+  /** Stacking: actors with z > 0 draw above travelling chips (e.g. a phone in front). Default 0. */
+  z?: number
   props?: Record<string, unknown>
 }
 
@@ -62,6 +74,9 @@ export interface LinkSpec {
   to: string
   color?: string
   dashed?: boolean
+  /** Attach points as offsets from each actor's centre (unscaled px). Default: where the line leaves the actor's box. */
+  fromAt?: Vec
+  toAt?: Vec
   /** Drawn from frame 0. Default false: links appear with a `draw` action. */
   visible?: boolean
 }
@@ -93,7 +108,7 @@ export type Action =
       scale?: number
       onArrive?: { badge?: { text: string; color?: string; offset?: Vec }; glow?: string }
     })
-  | (Timed & { do: 'badge'; target: string; text: string; color?: string; offset?: Vec; for?: number; until?: TimeRef; scale?: number })
+  | (Timed & { do: 'badge'; target?: string; link?: string; text: string; color?: string; offset?: Vec; for?: number; until?: TimeRef; scale?: number })
   | (Timed & { do: 'write'; text: string; pos: Vec; color?: string; size?: number; rotate?: number; until?: TimeRef })
   | (Timed & { do: 'recipe'; name: string; args?: Record<string, unknown> })
 
@@ -109,5 +124,5 @@ export interface Recipe {
 export interface NarrationManifest {
   engine: string
   voice?: string
-  beats: Record<string, { file: string; seconds: number; text: string }>
+  beats: Record<string, { file: string; seconds: number; text: string; hash?: string; continues?: boolean }>
 }

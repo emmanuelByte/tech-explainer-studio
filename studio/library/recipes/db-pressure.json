@@ -1,0 +1,19 @@
+{
+  "name": "db-pressure",
+  "description": "The same query floods the database: a dense chip stream, the load meter climbs to 92% with a reads/min counter, the database glows red and the link turns hot. Runs until `until`.",
+  "params": {
+    "link": "link from the app to the database",
+    "db": "the database actor",
+    "meter": "a meter actor (tone load) whose sub shows {subValue}",
+    "query": "the repeated query chip text",
+    "rate": "peak reads per minute shown on the meter (number)",
+    "until": "time the flood stops (beat reference)"
+  },
+  "actions": [
+    { "do": "enter", "at": 0, "target": "$meter", "style": "fade" },
+    { "do": "set", "at": 0, "target": "$meter", "props": { "value": 92, "subValue": "$rate" }, "over": 2.67 },
+    { "do": "stream", "at": 0, "link": "$link", "label": "$query", "color": "blue", "every": 0.3, "over": 0.733, "until": "$until", "scale": 0.8 },
+    { "do": "set", "at": 0.8, "target": "$db", "props": { "glow": "red" } },
+    { "do": "highlight", "at": 0.8, "link": "$link", "color": "red", "until": "$until" }
+  ]
+}

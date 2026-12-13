@@ -259,3 +259,36 @@ Still to do:
 - Which reference topic comes after caching (the queue is in
   `.claude/skills/studio-video/references/benchmark-queue.md`)?
 - Is portrait 9:16 the default for every video, with 16:9 on request?
+
+## 9. Progress (2026-12-13, second session)
+
+Done and checked:
+
+- Engine finished: `studio/engine/VideoComposition.tsx`, `validate.ts`, `studio/index.ts`,
+  `Root.tsx` (one composition per video, plus `library-sheet`), `studio/cli.ts`,
+  `studio/scripts/gen-index.mjs` (icons, recipes and videos indexes), and npm scripts
+  `studio`, `studio:sync|validate|narrate|stills|render`. `CATALOG.md` is generated.
+- Format additions: `brand`, actor `z`, link `fromAt`/`toAt`, `badge` on a link, `"end-1"` times.
+- Recipes extracted from the hero: `db-pressure`, `cache-aside-miss`, `cache-hit-stream`.
+- Proof: `videos/01-how-caching-works/video.json` rebuilds the hero. Stills at frames
+  60, 200, 450, 600, 700 and 850 match the hand-built hero side by side
+  (`out/stills/side-*.png`). The full MP4 renders in about 30 s (1080x1920, 900 frames).
+- Unit tests: `studio/engine/compile.test.ts` (beat timing, time refs, recipes).
+- AGENTS.md and the studio-video, studio-storyboard and studio-primitive skills now point at `studio/`.
+
+Narration verified (same day): the Chatterbox venv was installed (`tools/local-tts/.venv`) and
+`studio:narrate` produced one clip per beat, cached by text hash, at -16.4 LUFS in the render.
+The clips were checked with a wav2vec2 transcription. That check found "ms" read as "misses",
+so beats got an optional `speak` field (a spelling for the voice; `say` stays approved).
+A fixed `seconds` is now a minimum: a longer clip stretches its beat.
+
+Decisions by Emmanuel (2026-12-13): narration audio stays local (git-ignored); 9:16 portrait,
+mobile first, is the default; no burned-in captions. Next video: the queue's next entry
+(`kodekloud-auth`), starting at Gate A (script).
+
+Audio smoothing (same day, after Emmanuel heard cuts): each sentence is now one take, split
+at word boundaries on whole frames (`studio/engine/narration.ts`, wav2vec2 alignment), so a
+sentence spanning beats plays back seamlessly. With narration, speech sets the pace: 0.35 s
+between sentences, none inside one; `seconds` is only draft timing and `hold` is a minimum.
+Takes keep 0.15 s of breath with 20 ms / 120 ms fades. Measured in the render: even pauses
+(about 0.6 s between sentences), no dropouts or clicks at the joins, -16.4 LUFS.

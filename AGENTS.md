@@ -71,6 +71,23 @@ Do not edit the hero files to fit the compiler; extend the compiler to reach the
 Then work through the **build** rows in `docs/visual-references/TECHNIQUES.md`,
 starting with whatever the next lesson's storyboard needs.
 
+## Production kit: `studio/` (new main path, 2026-12-13)
+
+**Start with [the production guide](docs/PRODUCTION-GUIDE.md)**: intent, flow, rules, limits, current state.
+
+New videos are made with the kit in `studio/`, on Remotion directly, not with the
+lesson compiler. A video is one file, `videos/<nn>-<slug>/video.json` (beats with the
+approved narration, actors, links, timeline); the house-style library in
+`studio/library` (components, stored animation recipes, icons) is tracked and grows
+with every video. Read `studio/README.md` and `studio/library/CATALOG.md` first.
+Defaults (Emmanuel, 2026-12-13): 9:16 portrait, mobile first (16:9 only on request);
+no burned-in captions; narration audio stays local (git-ignored).
+Commands: `npm run studio` (Remotion Studio, Render button), `studio:validate`,
+`studio:narrate` (one Chatterbox clip per beat), `studio:stills`, `studio:render`,
+`studio:sync`. Never write React for one video: missing visuals become library
+pieces. The handoff with the full intent is `docs/HANDOFF-STUDIO-KIT.md`. The lesson
+compiler below stays until the new path has shipped one approved video.
+
 ## Studio skills (making videos)
 
 Video production runs through the project skills in `.claude/skills/`, **one video

@@ -20,7 +20,7 @@ export const meter: ComponentDef = {
     subStep: 'round subValue to this step',
   },
   defaults: { label: 'Load', value: 0, tone: 'load', sub: '', subValue: 0, subStep: 1 },
-  box: () => ({ w: 270, h: 90 }),
+  box: (p) => ({ w: 270, h: p.sub ? 90 : 56 }),
   render: (p) => {
     const value = num(p.value)
     const color =

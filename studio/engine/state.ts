@@ -34,6 +34,12 @@ export interface ActorState {
   scale: number
   opacity: number
   props: Record<string, unknown>
+  /** Scale without the entrance pop: links and badges attach to the full-size box. */
+  baseScale: number
+  /** Unscaled box. */
+  boxW: number
+  boxH: number
+  /** Box at baseScale. */
   w: number
   h: number
 }
@@ -87,7 +93,19 @@ export function actorState(spec: VideoSpec, plan: Plan, id: string, frame: numbe
   }
 
   const box = def.box(props)
-  return { id, x: pos.x, y: pos.y, scale: scale * (appear > 0 ? appear : a.visible ? 1 : 0) || 0, opacity, props, w: box.w * scale, h: box.h * scale }
+  return {
+    id,
+    x: pos.x,
+    y: pos.y,
+    scale: scale * appear || 0,
+    opacity,
+    props,
+    baseScale: scale,
+    boxW: box.w,
+    boxH: box.h,
+    w: box.w * scale,
+    h: box.h * scale,
+  }
 }
 
 /** Point where the segment from the box centre toward `toward` leaves the box (plus a gap). */
@@ -101,13 +119,14 @@ export function edgePoint(s: ActorState, toward: Pt, gap = 14): Pt {
   return { x: s.x + dx * k, y: s.y + dy * k }
 }
 
-export function linkEnds(spec: VideoSpec, plan: Plan, linkId: string, frame: number): [Pt, Pt] {
+export function linkEnds(spec: VideoSpec, states: Record<string, ActorState>, linkId: string): [Pt, Pt] {
   const l = spec.links![linkId]
-  const a = actorState(spec, plan, l.from, frame)
-  const b = actorState(spec, plan, l.to, frame)
-  // use the full-size boxes so ends do not jump while an actor pops in
-  const full = (s: ActorState) => ({ ...s, w: s.scale > 0 ? s.w : 0, h: s.scale > 0 ? s.h : 0 })
-  return [edgePoint(full(a), b), edgePoint(full(b), a)]
+  const a = states[l.from]
+  const b = states[l.to]
+  const anchor = (s: ActorState, off?: [number, number]) => (off ? { x: s.x + off[0] * s.baseScale, y: s.y + off[1] * s.baseScale } : undefined)
+  const pa = anchor(a, l.fromAt)
+  const pb = anchor(b, l.toAt)
+  return [pa ?? edgePoint(a, pb ?? b), pb ?? edgePoint(b, pa ?? a)]
 }
 
 export function linkState(spec: VideoSpec, plan: Plan, linkId: string, frame: number) {

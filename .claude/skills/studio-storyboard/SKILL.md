@@ -11,9 +11,9 @@ what the viewer *sees change*, and which library piece makes that change.
 ## Inputs
 
 Approved `lessons/<id>.script.md`, `docs/visual-references/TECHNIQUES.md`, the hero
-(`src/remotion/hero/`), the reference frames for this topic, and the current list of
-component kinds (`TECHNICAL_COMPONENT_KINDS` in `src/types.ts`) plus library pieces
-already built.
+(`src/remotion/hero/`), the reference frames for this topic, and
+`studio/library/CATALOG.md`: every component, recipe (stored animation) and icon the
+kit already has. Reuse first; a beat that the catalog can express needs no new code.
 
 ## Composition rules (house style)
 
@@ -27,7 +27,9 @@ already built.
 - **The cued element is the one being spoken about.** If the narration says "the
   cache", the thing that moves or lights up is the cache.
 - **Chapter headings** (handwritten, top of frame) when the video has sections.
-- Legible at phone size: labels ≥ 22 px at 1080 wide, keep the caption zone clear.
+- Legible at phone size: labels ≥ 22 px at 1080 wide.
+- **No burned-in captions** (default off): use the full 1080x1920 frame for the stage;
+  the narration carries the words, handwriting carries short notes.
 
 ## Pick techniques from all references equally
 
@@ -41,14 +43,14 @@ copy the source's look.
 # Storyboard: <title>
 
 ## Stage layout (portrait)
-<ASCII sketch of the persistent stage: positions of app, services, data, caption zone>
+<ASCII sketch of the persistent stage: positions of app, services, data, readouts>
 
 ## Beats
-| # | Time | Phrase | Before → after (what changes) | Technique (source) | Primitive | Status |
-| 1 | 0–3 s | Your profile page takes {900 ms}. | counter 0 → 900, skeleton loading | big number (hero) | bigNumber | exists |
+| # | Beat id | Phrase | Before → after (what changes) | Technique (source) | Library piece (component / recipe / icon) | Status |
+| 1 | hook | Your profile page takes {900 ms}. | counter 0 → 900, skeleton loading | big number (hero) | bigNumber + phone | exists |
 
-## New primitives needed
-| Primitive | Why this video needs it | States | Reused later by |
+## New library pieces needed
+| Piece (component / recipe / icon) | Why this video needs it | Props / states | Reused later by |
 
 ## Capability gaps
 <anything the engine cannot do yet and the smallest extension that would fix it>

@@ -54,18 +54,19 @@ export const pop = (f: number, start: number, fps: number) =>
   f < start ? 0 : spring({ frame: f - start, fps, config: { damping: 13, stiffness: 170, mass: 0.8 } })
 
 const hex = (h: string) => {
+  const rgb = h.match(/^rgba?\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)/)
+  if (rgb) return [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])]
   const s = h.replace('#', '')
   const full = s.length === 3 ? s.split('').map((c) => c + c).join('') : s
   return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16))
 }
 export const isHex = (s: unknown): s is string => typeof s === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(s)
 
-/** Mix two colours (role names or hex). */
+/** Mix two colours (role names, hex or rgb()). Returns #rrggbb so callers can append an alpha byte. */
 export const mix = (a: string, b: string, t: number) => {
   const [x, y] = [hex(color(a)), hex(color(b))]
   const k = Math.min(1, Math.max(0, t))
-  const c = x.map((v, i) => Math.round(v + (y[i] - v) * k))
-  return `rgb(${c.join(',')})`
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * k).toString(16).padStart(2, '0')).join('')
 }
 
 /** Motion presets: durations in seconds the engine uses when a spec does not say. */

@@ -12,7 +12,8 @@ one; parallel half-finished videos are what this process exists to prevent.
 
 ## Before anything else
 
-Read, in this order: `AGENTS.md`, `src/remotion/hero/README.md` (the house style and
+Read, in this order: `docs/PRODUCTION-GUIDE.md`, `AGENTS.md`, `studio/README.md` and `studio/library/CATALOG.md`
+(the production kit: what can go on screen), `src/remotion/hero/README.md` (the house style and
 the approved visual bar), `docs/visual-references/TECHNIQUES.md` (techniques from all
 seven references, equal weight), `docs/2026-10-22-VISUAL-REFERENCE-BENCHMARK.md`.
 Watch or scrub the hero (`npm run hero:studio`) if you have not this session.
@@ -36,8 +37,8 @@ Say in one line which video and stage you are on before doing work.
 | --- | --- | --- | --- |
 | 1 | Script | `studio-script` | **Gate A:** user approves narration word for word |
 | 2 | Storyboard | `studio-storyboard` | **Gate B:** user approves the beat plan and the list of new primitives |
-| 3 | Primitives | `studio-primitive` | every primitive the storyboard marks *build* exists in the library |
-| 4 | Build and render | spec + `npm run produce` | 9:16 render (16:9 only if asked) |
+| 3 | Library | `studio-primitive` | every component, recipe or icon the storyboard marks *build* exists in `studio/library`, catalog synced |
+| 4 | Build and render | `videos/<nn>-<slug>/video.json` -> `studio:validate` -> `studio:narrate` -> `studio:stills` (look at them) -> `studio:render` | 9:16 render (16:9 only if asked); Emmanuel can also press Render in `npm run studio` |
 | 5 | Review | `studio-review` | scorecard, side-by-side, metrics; **Gate C:** user signs off or sends notes |
 
 At a gate: show the artefact, ask one clear question, and stop. Do not continue on
@@ -49,10 +50,15 @@ always go back through Gate A.
 
 - **Original work.** Recreate a reference's *topic and techniques*, never its
   narration, layout, logos, characters or app designs. Fictional apps and cast only.
-- **House style.** Tokens and type come from `src/remotion/hero/theme.ts`.
+- **House style.** Tokens and type come from `studio/library/tokens.ts` (ported from the hero).
 - **Library, not one-offs.** Anything visual that does not exist becomes a reusable
-  component or action (stage 3). Do not hand-code a shot for one video.
-- **Spec is the source of truth.** Never hand-edit `data/projects/lesson_*.json`.
+  component, recipe or icon in `studio/library` (stage 3). No React per video:
+  a video is only `videos/<nn>-<slug>/video.json`.
+- **video.json is the source of truth.** Narration in `beats[].say` is the approved
+  text, verbatim. Audio fixes from review go in `beats[].audio` (trims, volume) or a
+  re-record of one beat (`studio:narrate <video> --beat <id>`).
+- The old lesson compiler (`lessons/`, `npm run produce`) stays until the new path
+  has shipped one approved video; do not start new videos on it.
 - **Teach correctly.** A beautiful wrong mechanism is a failed video.
 - **Be honest in the review.** Gaps are the useful output of a benchmark.
 

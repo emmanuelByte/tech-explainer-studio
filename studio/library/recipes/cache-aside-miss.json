@@ -1,0 +1,21 @@
+{
+  "name": "cache-aside-miss",
+  "description": "One request walked through a cache miss, hop by hop (about 5.5 s): ask the cache, get nil + MISS badge, read the database, get the row, write it to the cache (the cache's entry appears).",
+  "params": {
+    "cacheLink": "link from the app to the cache",
+    "dbLink": "link from the app to the database",
+    "cache": "the cache actor (gets the MISS badge and stores the entry)",
+    "key": "cache key, e.g. profile:42",
+    "query": "database query chip text, e.g. SELECT … id=42",
+    "row": "the row that comes back, e.g. row: Ada"
+  },
+  "actions": [
+    { "do": "send", "at": 0, "link": "$cacheLink", "label": "GET $key", "color": "blue", "over": 1.0 },
+    { "do": "send", "at": 1.13, "link": "$cacheLink", "label": "nil", "color": "red", "reverse": true, "over": 0.73 },
+    { "do": "badge", "at": 1.0, "target": "$cache", "text": "MISS", "color": "red", "offset": [-105, -118], "for": 3 },
+    { "do": "send", "at": 2.0, "link": "$dbLink", "label": "$query", "color": "blue", "over": 1.0 },
+    { "do": "send", "at": 3.13, "link": "$dbLink", "label": "$row", "color": "text", "reverse": true, "over": 0.87 },
+    { "do": "send", "at": 4.0, "link": "$cacheLink", "label": "SET $key", "color": "teal", "over": 0.93 },
+    { "do": "set", "at": 4.93, "target": "$cache", "props": { "stored": 1 }, "over": 0.5 }
+  ]
+}

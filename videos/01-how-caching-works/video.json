@@ -1,0 +1,69 @@
+{
+  "id": "01-how-caching-works",
+  "title": "How caching works",
+  "fps": 30,
+  "brand": "emmanuelbyte · how caching works",
+  "voice": { "engine": "chatterbox", "voice": "baseVoice" },
+  "beats": [
+    { "id": "hook", "say": "Your profile page takes 900 ms to load.", "speak": "Your profile page takes 900 milliseconds to load.", "key": "900 ms", "seconds": 3.33 },
+    { "id": "zoom", "say": "Almost all of it is one database query…", "key": "one database query", "seconds": 2.67 },
+    { "id": "flood", "say": "asked 40,000 times a minute.", "key": "40,000 times", "keyColor": "red", "seconds": 2.33 },
+    { "id": "same", "say": "Same question. Same answer. Every time.", "key": "Same answer.", "seconds": 2.67 },
+    { "id": "cache", "say": "So keep the answer in memory.", "key": "in memory", "keyColor": "teal", "seconds": 2.33 },
+    { "id": "miss", "say": "First request: a cache miss. Read the database…", "key": "cache miss", "keyColor": "red", "seconds": 2.5 },
+    { "id": "fill", "say": "…then save a copy in the cache.", "key": "save a copy", "keyColor": "teal", "seconds": 2.83 },
+    { "id": "hits", "say": "Every request after that is a cache hit.", "key": "cache hit", "keyColor": "teal", "seconds": 3.0 },
+    { "id": "payoff", "say": "Page load: 900 ms → 40 ms.", "speak": "Page load: 900 milliseconds, down to 40 milliseconds.", "key": "40 ms", "keyColor": "teal", "seconds": 3.67 },
+    { "id": "tease", "say": "But what happens when Ada changes her name?", "key": "changes her name", "seconds": 4.67, "hold": 4.67 }
+  ],
+  "actors": {
+    "app": { "use": "server", "at": [540, 960], "props": { "label": "App server" } },
+    "db": { "use": "database", "at": [810, 1300], "props": { "label": "Database" } },
+    "cache": { "use": "cache", "at": [270, 1300], "props": { "label": "Cache", "title": "in memory", "entry": "profile:42 ✓" } },
+    "dbLoad": { "use": "meter", "at": [810, 1505], "props": { "label": "DB load", "value": 6, "tone": "load", "sub": "{subValue} reads/min", "subValue": 0, "subStep": 100 } },
+    "hitRate": { "use": "meter", "at": [270, 1488], "props": { "label": "Hit rate", "value": 0, "tone": "good" } },
+    "phone": { "use": "phone", "at": [540, 860], "visible": true, "z": 1, "props": { "app": "Orbit", "name": "Ada Okafor", "handle": "@ada.builds", "initials": "AO" } },
+    "latency": { "use": "bigNumber", "at": [540, 1450], "visible": true, "z": 2, "props": { "value": 0, "unit": "ms", "label": "page load", "color": "amber", "size": 150, "was": "was 900 ms" } }
+  },
+  "links": {
+    "phoneApp": { "from": "phone", "to": "app", "fromAt": [0, 508], "toAt": [0, -62] },
+    "appDb": { "from": "app", "to": "db", "fromAt": [70, 62], "toAt": [-20, -112] },
+    "appCache": { "from": "app", "to": "cache", "fromAt": [-70, 62], "toAt": [30, -100] }
+  },
+  "timeline": [
+    { "at": "hook+0.17", "do": "set", "target": "latency", "props": { "value": 900 }, "over": 2.17 },
+
+    { "at": "zoom", "do": "move", "target": "phone", "to": [540, 470], "scale": 0.62, "over": 1.17 },
+    { "at": "zoom", "do": "move", "target": "latency", "to": [878, 470], "scale": 0.613, "over": 1.17 },
+    { "at": "zoom+0.67", "do": "enter", "target": "app" },
+    { "at": "zoom+1.0", "do": "draw", "link": "phoneApp", "over": 0.67 },
+    { "at": "zoom+1.5", "do": "enter", "target": "db" },
+    { "at": "zoom+1.67", "do": "draw", "link": "appDb", "over": 0.67 },
+    { "at": "zoom+1.67", "do": "send", "link": "phoneApp", "label": "GET /profile/42", "color": "blue", "over": 0.73, "scale": 0.8 },
+
+    { "at": "zoom+2.0", "do": "recipe", "name": "db-pressure", "args": { "link": "appDb", "db": "db", "meter": "dbLoad", "query": "SELECT … id=42", "rate": 40000, "until": "miss-0.27" } },
+    { "at": "zoom+3.33", "do": "badge", "link": "appDb", "text": "~800 ms", "color": "red", "offset": [135, -55], "until": "hits+2.0" },
+
+    { "at": "same+0.27", "do": "write", "text": "same question, same answer", "pos": [540, 1598], "color": "amber", "size": 50, "until": "cache" },
+
+    { "at": "cache+0.27", "do": "enter", "target": "cache" },
+    { "at": "cache+0.67", "do": "draw", "link": "appCache", "over": 0.67 },
+
+    { "at": "miss", "do": "recipe", "name": "cache-aside-miss", "args": { "cacheLink": "appCache", "dbLink": "appDb", "cache": "cache", "key": "profile:42", "query": "SELECT … id=42", "row": "row: Ada" } },
+
+    { "at": "hits", "do": "recipe", "name": "cache-hit-stream", "args": { "cacheLink": "appCache", "dbLink": "appDb", "label": "GET 42", "until": "end-1" } },
+    { "at": "hits", "do": "enter", "target": "hitRate", "style": "fade" },
+    { "at": "miss", "do": "highlight", "link": "appDb", "color": "red", "until": "hits+1.17" },
+    { "at": "hits+0.33", "do": "set", "target": "hitRate", "props": { "value": 94 }, "over": 4.33 },
+    { "at": "hits+1.0", "do": "set", "target": "dbLoad", "props": { "value": 14, "subValue": 2400 }, "over": 3.67 },
+    { "at": "hits+1.0", "do": "badge", "link": "appCache", "text": "0.4 ms", "color": "teal", "offset": [-80, -40], "until": "end" },
+    { "at": "hits+1.33", "do": "set", "target": "phone", "props": { "loaded": 1 }, "over": 0.83 },
+    { "at": "hits+1.33", "do": "set", "target": "latency", "props": { "value": 40, "color": "teal" }, "over": 2.33 },
+    { "at": "hits+1.17", "do": "set", "target": "db", "props": { "glow": "" } },
+
+    { "at": "payoff", "do": "pulse", "target": "latency", "amount": 0.08, "for": 0.4 },
+    { "at": "payoff", "do": "set", "target": "latency", "props": { "wasOpacity": 0.8 }, "over": 0.5 },
+
+    { "at": "tease+0.5", "do": "write", "text": "…until the answer changes", "pos": [540, 1598], "color": "amber", "size": 50, "rotate": -2 }
+  ]
+}

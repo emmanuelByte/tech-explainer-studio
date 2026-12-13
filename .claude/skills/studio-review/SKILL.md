@@ -38,7 +38,7 @@ Reference frames are for comparison in our own docs only, never for publication.
 | Continuity | one stage, same cast and app throughout |
 | Legibility (phone) | everything readable at phone size, nothing collides |
 | Motion and pacing | purposeful motion, holds long enough, no dead air |
-| Captions and type | keyword highlight lands on the spoken word; clean hierarchy |
+| Type | labels legible at phone size; clean hierarchy (no burned-in captions by default) |
 | Against the reference | honest: worse / equal / better, and why |
 
 ## 4. Metrics

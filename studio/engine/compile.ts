@@ -8,7 +8,8 @@ export const FORMATS = {
 } as const
 
 const WORDS_PER_SECOND = 2.6
-const DEFAULT_GAP = 0.25
+/** Pause between sentences. Inside a sentence split across beats there is none. */
+const DEFAULT_GAP = 0.35
 
 export interface BeatTiming {
   id: string
@@ -32,7 +33,7 @@ export interface Plan {
 
 export const estimateSeconds = (say: string) => Math.max(1.2, say.trim().split(/\s+/).length / WORDS_PER_SECOND + 0.4)
 
-/** Beat lengths: fixed `seconds` > measured narration (after trims) + gap > estimate. */
+/** Beat lengths: measured narration (after trims) + gap, at least `hold`; before narration, `seconds` or an estimate. */
 export function timeBeats(spec: VideoSpec, narration?: NarrationManifest): BeatTiming[] {
   const fps = spec.fps ?? 30
   let t = 0
@@ -41,7 +42,11 @@ export function timeBeats(spec: VideoSpec, narration?: NarrationManifest): BeatT
     const trimStart = beat.audio?.trimStart ?? 0
     const trimEnd = beat.audio?.trimEnd ?? 0
     const spoken = clip ? Math.max(0.2, clip.seconds - trimStart - trimEnd) : undefined
-    const seconds = beat.seconds ?? (spoken !== undefined ? spoken + (beat.gapAfter ?? DEFAULT_GAP) : estimateSeconds(beat.say))
+    // With narration the speech sets the pace (even pauses, no overlaps); `seconds` is only the draft length.
+    const seconds =
+      spoken !== undefined
+        ? Math.max(beat.hold ?? 0, spoken + (beat.gapAfter ?? (clip?.continues ? 0 : DEFAULT_GAP)))
+        : (beat.seconds ?? Math.max(beat.hold ?? 0, estimateSeconds(beat.say)))
     const from = Math.round(t * fps)
     t += seconds
     const to = Math.round(t * fps)
@@ -64,9 +69,10 @@ export class SpecError extends Error {}
 export function frameOf(ref: TimeRef, beats: BeatTiming[], fps: number, total: number, base = 0): number {
   if (typeof ref === 'number') return Math.round(base + ref * fps)
   const s = ref.trim()
-  if (s === 'end') return total
+  const fromEnd = s.match(/^end([+-]\d+(?:\.\d+)?)?$/)
+  if (fromEnd) return Math.round(total + Number(fromEnd[1] ?? 0) * fps)
   const m = s.match(/^([A-Za-z0-9_-]+?)(:end|@(\d+(?:\.\d+)?)%)?([+-]\d+(?:\.\d+)?)?$/)
-  if (!m) throw new SpecError(`Bad time "${ref}". Use a number of seconds, "beat", "beat+1.5", "beat@50%" or "beat:end".`)
+  if (!m) throw new SpecError(`Bad time "${ref}". Use a number of seconds, "beat", "beat+1.5", "beat@50%", "beat:end" or "end-1".`)
   const b = beats.find((x) => x.id === m[1])
   if (!b) throw new SpecError(`Time "${ref}" names unknown beat "${m[1]}".`)
   let f = b.from
@@ -156,7 +162,7 @@ function expand(actions: Action[], recipes: Record<string, Recipe>, beats: BeatT
 
 export function compile(spec: VideoSpec, recipes: Record<string, Recipe>, narration?: NarrationManifest): Plan {
   const fps = spec.fps ?? 30
-  const { width, height } = FORMATS[spec.format] ?? FORMATS['9:16']
+  const { width, height } = FORMATS[spec.format ?? '9:16'] ?? FORMATS['9:16']
   const beats = timeBeats(spec, narration)
   const last = beats.length ? beats[beats.length - 1].to : 0
   const durationInFrames = Math.max(1, last + Math.round((spec.tail ?? 0) * fps))
