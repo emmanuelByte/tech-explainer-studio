@@ -1,5 +1,5 @@
 # LayerFathom — Brand Guidelines
-Version 1.0 · Repository edition · 14 December 2026
+Version 1.1 · Repository edition · 14 December 2026
 
 ## Foundation
 
@@ -50,18 +50,33 @@ Use labels or shapes as well as color when representing diagram states. Avoid co
 - Inter: body text, captions, educational tables, website.
 - JetBrains Mono: code, command lines, technical identifiers.
 
-Use real weights (600–700 for headlines, 400–500 for body), legible sizes and restrained hierarchy. The image-generated wordmark is a visual draft, not an exact font file or vector master.
+Use real weights (600–700 for headlines, 400–500 for body), legible sizes and restrained hierarchy. The original image-generated lettering has been traced into Bézier outlines for font-independent use. The vector master is a faithful reconstruction rather than an exact original font file.
 
 ## Social and video assets
 
 - [Profile image](profile-logo.png): square navy logo; keep the symbol within the circular crop.
 - [Horizontal logo](horizontal-wordmark.png): use on dark backgrounds; this version contains a navy background.
-- [YouTube watermark](youtube-watermark.png): 150 × 150 px navy-backed mark for channel branding. A clean transparent version is not included; do not burn it into lesson renders by default.
+- [YouTube watermark](youtube-watermark.png): 150 × 150 px navy-backed mark for channel branding. See the transparent alternative below; do not burn either version into lesson renders by default.
 - [Channel banner](youtube-banner.jpg): keep key content within mobile-safe center; preview crop in YouTube Studio before accepting.
 - Thumbnails: navy base; one bold diagram or recognizable focal visual; 2–5 words of large title text where helpful; cyan highlights; avoid decorative clutter.
 - Video intro: prioritize the lesson hook; do not insert a branded intro by default.
 - Video outro: branding is reserved for an approved closing remark; avoid unnecessary animation.
 - Standard delivery: 1080×1920 portrait by default; 1920×1080 landscape only on request, with its own layout.
+
+## Vector masters and transparent exports
+
+The SVGs are editable geometry, with no embedded raster images or font dependencies. Use them as the working master assets for new designs. The original navy-backed assets remain available unchanged.
+
+| Asset | Vector master | Raster export |
+| --- | --- | --- |
+| Full-color mark (dark backgrounds) | [SVG](logo-master.svg) | [Transparent PNG, 1254 × 1254](logo-transparent.png) |
+| Horizontal wordmark (dark backgrounds) | [SVG](horizontal-wordmark-master.svg) | [Transparent PNG, 2172 × 724](horizontal-wordmark-transparent.png) |
+| White monochrome (dark backgrounds) | [SVG](logo-white.svg) | [Transparent PNG, 1024 × 1024](logo-white.png) |
+| Black monochrome (light backgrounds) | [SVG](logo-black.svg) | [Transparent PNG, 1024 × 1024](logo-black.png) |
+| YouTube channel watermark | Same full-color mark | [Transparent PNG, 150 × 150](youtube-watermark-transparent.png) |
+| Website favicon (navy-backed) | [SVG](favicon.svg) | [Multi-size ICO, 16–256 px](favicon.ico) |
+
+Do not use the full-color ice-white/cyan mark over a light background; choose the black monochrome variant for contrast. The vector artwork standardizes the brand palette and redraws the emblem with sharp edges; the horizontal wordmark uses the same emblem geometry and traced original lettering. The transparent exports are rendered directly from the masters, not background-removal edits.
 
 ## Production integration
 
@@ -71,4 +86,4 @@ The recommended publishing palette is midnight navy, cyan and neutral white; it 
 
 ## Asset status
 
-The logo, banner and wordmark artwork are raster design proposals generated using the image generation tool. The watermark is a resized export of the profile logo. Transparent drafts were excluded due to edge artifacts. The artwork is not a vector master. Check image dimensions, transparency and upload limits before publishing. The channel link is supplied by the owner; this repository kit does not itself change YouTube channel settings. Social/domain registration, legal clearance and final artwork approval remain separate from the visual identity.
+The original navy-backed logo, banner and wordmark are retained as raster artwork generated using the image generation tool. The original watermark is a resized export of the profile logo. Version 1.1 adds rebuilt vector masters, genuine alpha-channel exports, monochrome variants and favicons. The banner remains a raster JPEG. Check image dimensions, transparency and upload limits before publishing. The channel link is supplied by the owner; this repository kit does not itself change YouTube channel settings. Social/domain registration, legal clearance and final artwork approval remain separate from the visual identity.
