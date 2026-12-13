@@ -618,9 +618,11 @@ function LayerElement({ layer, frame, canvasWidth, canvasHeight, isSelected, onS
     return (
       // Audio has no visible footprint, but we still need the wrapper so
       // selection / clicks work. Use absolute 0×0 box positioned off-canvas
-      // — the HTMLAudioElement plays via the parent Player's pause/play state.
+      // — Remotion's <Audio> plays via the parent Player's pause/play state.
       <div data-layer-id={animatedLayer.id} style={{ position: 'absolute', width: 0, height: 0, pointerEvents: 'none' }}>
-        {isRendering ? (
+        {isRendering || animatedLayer.audioRole === 'narration' ? (
+          // Narration uses Remotion's <Audio> in the preview too: it follows the Player's play, pause and seek.
+          // The synced element below only seeks, so it would never make a sound.
           <Sequence from={activeSegment.timelineStartFrame} durationInFrames={activeSegmentDuration} layout="none">
             <Audio
               src={animatedLayer.src}

@@ -15,8 +15,9 @@ import { narrationWords, parseNarration } from './narration'
 import { buildCaptions, estimateWordTimes } from './captions'
 import { captionPhraseChars, contentCentreOffset, contentHeight, frameFor, type FrameSpec } from './frame'
 import { baseLayer, staticKeyframe, svgDataUrl, type BuildContext } from './layerKit'
-import { bulletLayers, cardLayers, comparisonLayers, sequenceLayers, titleCardLayers } from './overlays'
+import { bulletLayers, cardLayers, comparisonLayers, sequenceLayers, titleCardLayers, titleTagLayers } from './overlays'
 import { databaseIndexLayers } from './databaseIndexDiagram'
+import { stageConnectors, stageLayers, type ScheduledStageAction } from './stage'
 import { LESSON_THEMES, resolveTheme, type LessonTheme, type ThemeId } from './theme'
 import { SPEC_DEFAULTS, type LessonSpec, type NarrationManifest, type SpecNode, type SpecScene } from './types'
 import { computeRanks, validateLessonSpec } from './validate'
@@ -266,6 +267,8 @@ export function compileLessonSpec(input: unknown, options: CompileOptions): Moti
   const bulletLayerSets: Layer[] = []
   const sequenceLayerSets: Layer[] = []
   const databaseIndexLayerSets: Layer[] = []
+  const stageActions: ScheduledStageAction[] = []
+  let stageStart = 0
   const titleLayerSets: Layer[] = []
   const emphasis = new Map<string, { start: number; end: number }[]>()
   const flowRange = new Map<string, { start: number; end: number }>()
@@ -281,6 +284,7 @@ export function compileLessonSpec(input: unknown, options: CompileOptions): Moti
     cursor = introFrames
   }
 
+  const tagStart = cursor
   for (const specScene of spec.scenes) {
     const parsed = parseNarration(specScene.narration)
     const audio = options.narration?.scenes[specScene.id]
@@ -356,6 +360,18 @@ export function compileLessonSpec(input: unknown, options: CompileOptions): Moti
     if (specScene.databaseIndex) {
       databaseIndexLayerSets.push(...databaseIndexLayers(ctx, specScene.id, specScene.databaseIndex.mode, start, end))
     }
+    if (specScene.actions?.length) {
+      if (!stageActions.length) stageStart = start
+      const actionStart = start + REVEAL_LEAD_FRAMES
+      const spread = Math.max(0, Math.floor((end - actionStart) * 0.78) - 8)
+      specScene.actions.forEach((action, index) => {
+        stageActions.push({
+          action,
+          frame: cueFrame(action.id) ?? actionStart + 8 + Math.floor((index * spread) / Math.max(1, specScene.actions!.length)),
+          endFrame: end,
+        })
+      })
+    }
 
     const sceneId = `scene_${specScene.id}`
     const segmentId = `segment_${specScene.id}`
@@ -425,13 +441,15 @@ export function compileLessonSpec(input: unknown, options: CompileOptions): Moti
     cursor += outroFrames
   }
   const totalFrames = cursor
+  if (spec.titleTag) titleLayerSets.push(...titleTagLayers(ctx, spec.title, framings[spec.intro ? 1 : 0], tagStart, totalFrames))
 
   const layers: Layer[] = []
   for (const node of spec.nodes) {
     layers.push(...nodeLayers(ctx, node, placements.get(node.id)!, revealFrame.get(node.id) ?? 0, hideFrame.get(node.id), emphasis.get(node.id) ?? [], totalFrames, options.artwork))
   }
+  const stageLayerSets = stageLayers(ctx, spec.actors ?? [], stageActions, stageStart, totalFrames)
   // Top-level layers stack first-on-top (a group's children stack last-on-top), so cards go first.
-  layers.unshift(...titleLayerSets, ...cardLayerSets, ...comparisonLayerSets, ...bulletLayerSets, ...sequenceLayerSets, ...databaseIndexLayerSets)
+  layers.unshift(...titleLayerSets, ...cardLayerSets, ...comparisonLayerSets, ...bulletLayerSets, ...sequenceLayerSets, ...databaseIndexLayerSets, ...stageLayerSets)
   layers.push(...narrationLayers)
 
   const connectors: Connector[] = spec.edges.map((edge) => {
@@ -458,6 +476,8 @@ export function compileLessonSpec(input: unknown, options: CompileOptions): Moti
       sketchRoughness: theme.sketch.roughness,
     }
   })
+
+  connectors.push(...stageConnectors(ctx, spec.actors ?? [], stageActions))
 
   return {
     schemaVersion: CURRENT_PROJECT_SCHEMA_VERSION,

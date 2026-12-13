@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "id": "kodekloud-auth",
+  "title": "Why your app keeps you signed in",
+  "theme": "clean-technical",
+  "titleTag": true,
+  "nodes": [],
+  "edges": [],
+  "actors": [
+    {
+      "id": "orbit",
+      "kind": "app-screen",
+      "slot": "top-left",
+      "title": "Orbit app",
+      "initialState": "prompt",
+      "states": {
+        "prompt": {
+          "label": "Password prompt #1",
+          "lines": [
+            "Ada taps a screen",
+            "Sign in required"
+          ],
+          "tone": "attention",
+          "ui": [
+            {
+              "kind": "banner",
+              "text": "Password prompt #1",
+              "tone": "attention"
+            },
+            {
+              "kind": "field",
+              "label": "Email",
+              "value": "ada@orbit.app"
+            },
+            {
+              "kind": "field",
+              "label": "Password",
+              "value": "password",
+              "masked": true,
+              "focus": "attention"
+            },
+            {
+              "kind": "button",
+              "label": "Sign in"
+            }
+          ]
+        },
+        "prompt-2": {
+          "label": "Password prompt #2",
+          "lines": [
+            "Ada taps again",
+            "Sign in required"
+          ],
+          "tone": "attention",
+          "ui": [
+            {
+              "kind": "banner",
+              "text": "Password prompt #2",
+              "tone": "attention"
+            },
+            {
+              "kind": "field",
+              "label": "Email",
+              "value": "ada@orbit.app"
+            },
+            {
+              "kind": "field",
+              "label": "Password",
+              "value": "password",
+              "masked": true,
+              "focus": "attention"
+            },
+            {
+              "kind": "button",
+              "label": "Sign in"
+            }
+          ]
+        },
+        "prompt-3": {
+          "label": "Password prompt #3",
+          "lines": [
+            "Another tap",
+            "Sign in required"
+          ],
+          "tone": "danger",
+          "ui": [
+            {
+              "kind": "banner",
+              "text": "Password prompt #3",
+              "tone": "danger"
+            },
+            {
+              "kind": "field",
+              "label": "Email",
+              "value": "ada@orbit.app"
+            },
+            {
+              "kind": "field",
+              "label": "Password",
+              "value": "password",
+              "masked": true,
+              "focus": "danger"
+            },
+            {
+              "kind": "button",
+              "label": "Sign in"
+            }
+          ]
+        },
+        "session": {
+          "label": "Profile restored",
+          "lines": [
+            "Ada",
+            "session recognised"
+          ],
+          "tone": "positive",
+          "ui": [
+            {
+              "kind": "banner",
+              "text": "Signed in",
+              "tone": "positive"
+            },
+            {
+              "kind": "avatar",
+              "initials": "A",
+              "name": "Ada",
+              "detail": "ada@orbit.app"
+            },
+            {
+              "kind": "row",
+              "label": "Plan",
+              "value": "Pro"
+            },
+            {
+              "kind": "row",
+              "label": "Session",
+              "value": "sid_7f3a9c"
+            }
+          ]
+        },
+        "access": {
+          "label": "Profile request",
+          "lines": [
+            "Authorization: Bearer …"
+          ],
+          "tone": "request",
+          "ui": [
+            {
+              "kind": "banner",
+              "text": "Requesting profile",
+              "tone": "request"
+            },
+            {
+              "kind": "avatar",
+              "initials": "A",
+              "name": "Ada",
+              "detail": "ada@orbit.app"
+            },
+            {
+              "kind": "row",
+              "label": "Authorization",
+              "value": "Bearer …"
+            },
+            {
+              "kind": "row",
+              "label": "Scope",
+              "value": "profile:read"
+            }
+          ]
+        },
+        "relogin": {
+          "label": "Sign in again",
+          "lines": [
+            "renewal was revoked"
+          ],
+          "tone": "danger",
+          "ui": [
+            {
+              "kind": "banner",
+              "text": "Sign in again",
+              "tone": "danger"
+            },
+            {
+              "kind": "field",
+              "label": "Email",
+              "value": "ada@orbit.app"
+            },
+            {
+              "kind": "field",
+              "label": "Password",
+              "value": "password",
+              "masked": true,
+              "focus": "danger"
+            },
+            {
+              "kind": "button",
+              "label": "Sign in"
+            }
+          ]
+        }
+      },
+      "spotlight": {
+        "until": "session-login"
+      }
+    },
+    {
+      "id": "credential-service",
+      "kind": "service-panel",
+      "slot": "top-right",
+      "title": "Credential services",
+      "initialState": "session",
+      "states": {
+        "session": {
+          "label": "Session lookup",
+          "lines": [
+            "maps identifier to Ada"
+          ],
+          "tone": "neutral"
+        },
+        "checking": {
+          "label": "Profile API checks",
+          "lines": [
+            "signature · issuer",
+            "audience · scope · expiry"
+          ],
+          "tone": "request"
+        },
+        "allowed": {
+          "label": "Profile returned",
+          "lines": [
+            "scope: profile:read"
+          ],
+          "tone": "positive"
+        },
+        "renewal": {
+          "label": "Token endpoint",
+          "lines": [
+            "authorization server only",
+            "not the profile API"
+          ],
+          "tone": "renewal"
+        },
+        "stopped": {
+          "label": "Renewal stopped",
+          "lines": [
+            "refresh reuse detected"
+          ],
+          "tone": "danger"
+        }
+      }
+    },
+    {
+      "id": "session-store",
+      "kind": "kv-table",
+      "slot": "middle",
+      "title": "Session store",
+      "initialState": "stored",
+      "states": {
+        "stored": {
+          "label": "Session table",
+          "lines": [
+            "sid_7f3a9c  →  Ada"
+          ],
+          "tone": "neutral"
+        },
+        "matched": {
+          "label": "Matched sid_7f3a9c",
+          "lines": [
+            "Ada",
+            "profile:read"
+          ],
+          "tone": "positive"
+        }
+      }
+    },
+    {
+      "id": "access-token",
+      "kind": "credential-card",
+      "slot": "bottom-left",
+      "title": "Access token",
+      "initialState": "issued",
+      "states": {
+        "issued": {
+          "label": "Signed credential",
+          "lines": [
+            "sub: ada",
+            "scope: profile:read"
+          ],
+          "tone": "request"
+        },
+        "checked": {
+          "label": "Signature valid",
+          "lines": [
+            "issuer · audience · expiry"
+          ],
+          "tone": "positive"
+        },
+        "expired": {
+          "label": "Expired",
+          "lines": [
+            "illustrative 15 min ended"
+          ],
+          "tone": "danger"
+        },
+        "replacement": {
+          "label": "New access token",
+          "lines": [
+            "sub: ada",
+            "scope: profile:read"
+          ],
+          "tone": "positive"
+        }
+      }
+    },
+    {
+      "id": "refresh-token",
+      "kind": "credential-card",
+      "slot": "bottom-right",
+      "title": "Refresh token",
+      "initialState": "stored",
+      "states": {
+        "stored": {
+          "label": "Separate credential",
+          "lines": [
+            "kept for renewal"
+          ],
+          "tone": "renewal"
+        },
+        "old": {
+          "label": "Old credential",
+          "lines": [
+            "invalid after rotation"
+          ],
+          "tone": "attention"
+        },
+        "replayed": {
+          "label": "Replay detected",
+          "lines": [
+            "renewal revoked"
+          ],
+          "tone": "danger"
+        }
+      }
+    },
+    {
+      "id": "lifetimes",
+      "kind": "lifetime-bars",
+      "slot": "footer",
+      "title": "Credential lifetime",
+      "initialState": "active",
+      "states": {
+        "active": {
+          "label": "Illustrative: 15 min",
+          "lines": [
+            "short access window",
+            "renewal stays separate"
+          ],
+          "tone": "request"
+        },
+        "expired": {
+          "label": "Access window closed",
+          "lines": [
+            "stolen bearer token rejected"
+          ],
+          "tone": "danger"
+        },
+        "renewed": {
+          "label": "New 15 min window",
+          "lines": [
+            "fresh access token",
+            "old refresh invalidated"
+          ],
+          "tone": "renewal"
+        }
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "session",
+      "title": "Session lookup",
+      "durationSeconds": 14,
+      "narration": "Why [[hook-2]] log in again [[hook-3]] after every tap? [[session-login]] Ada's app, Orbit, remembers a session. After login, Orbit issues a random identifier. [[session-issued]] That's a session ID. The server links it to Ada. Each request carries it for a [[session-lookup]] lookup.",
+      "actions": [
+        {
+          "id": "hook-2",
+          "kind": "set-state",
+          "target": "orbit",
+          "state": "prompt-2"
+        },
+        {
+          "id": "hook-3",
+          "kind": "set-state",
+          "target": "orbit",
+          "state": "prompt-3"
+        },
+        {
+          "id": "session-login",
+          "kind": "send",
+          "from": "orbit",
+          "to": "credential-service",
+          "label": "sign in",
+          "tone": "request"
+        },
+        {
+          "id": "session-issued",
+          "kind": "set-state",
+          "target": "session-store",
+          "state": "stored"
+        },
+        {
+          "id": "session-lookup",
+          "kind": "lookup",
+          "target": "session-store",
+          "state": "matched",
+          "label": "sid_7f3a9c",
+          "tone": "positive"
+        },
+        {
+          "id": "session-restored",
+          "kind": "set-state",
+          "target": "orbit",
+          "state": "session"
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "title": "Signed access token",
+      "durationSeconds": 18,
+      "narration": "Another design uses a signed access token. [[access-issued]] It identifies Ada and her allowed actions. [[send-access]] Her app sends it to the API. The API [[validate-access]] checks its signature, issuer, audience, permissions, and expiry. [[lifetime-started]] Ours lasts fifteen minutes. A stolen bearer token can be replayed. Short expiry limits that [[access-expired]] window.",
+      "actions": [
+        {
+          "id": "access-issued",
+          "kind": "set-state",
+          "target": "access-token",
+          "state": "issued"
+        },
+        {
+          "id": "send-access",
+          "kind": "send",
+          "from": "orbit",
+          "to": "credential-service",
+          "label": "access token",
+          "tone": "request"
+        },
+        {
+          "id": "validate-access",
+          "kind": "validate",
+          "target": "credential-service",
+          "state": "checking",
+          "label": "signature ✓",
+          "tone": "request"
+        },
+        {
+          "id": "access-checked",
+          "kind": "set-state",
+          "target": "access-token",
+          "state": "checked"
+        },
+        {
+          "id": "access-allowed",
+          "kind": "set-state",
+          "target": "credential-service",
+          "state": "allowed"
+        },
+        {
+          "id": "lifetime-started",
+          "kind": "set-state",
+          "target": "lifetimes",
+          "state": "active"
+        },
+        {
+          "id": "access-expired",
+          "kind": "set-state",
+          "target": "access-token",
+          "state": "expired"
+        },
+        {
+          "id": "lifetime-expired",
+          "kind": "set-state",
+          "target": "lifetimes",
+          "state": "expired"
+        }
+      ]
+    },
+    {
+      "id": "renewal",
+      "title": "Controlled renewal",
+      "durationSeconds": 22,
+      "narration": "But Ada shouldn't keep entering her password. [[refresh-held]] Her app holds a separate refresh token. [[send-refresh]] It sends that to the authorization server, never to the profile API. If valid, it gets a new access token. Orbit also rotates the refresh token: [[rotate-refresh]] issue a replacement; invalidate the old one. If that old token reappears, [[revoke-renewal]] stop renewal. Ada must sign in again. Short-lived access. Controlled renewal. Fewer password prompts.",
+      "actions": [
+        {
+          "id": "refresh-held",
+          "kind": "set-state",
+          "target": "refresh-token",
+          "state": "stored"
+        },
+        {
+          "id": "send-refresh",
+          "kind": "send",
+          "from": "refresh-token",
+          "to": "credential-service",
+          "label": "refresh token",
+          "tone": "renewal"
+        },
+        {
+          "id": "renewal-endpoint",
+          "kind": "set-state",
+          "target": "credential-service",
+          "state": "renewal"
+        },
+        {
+          "id": "rotate-refresh",
+          "kind": "rotate-credential",
+          "target": "refresh-token",
+          "state": "old",
+          "replacement": "access-token",
+          "replacementState": "replacement",
+          "label": "replacement",
+          "tone": "renewal"
+        },
+        {
+          "id": "lifetime-renewed",
+          "kind": "set-state",
+          "target": "lifetimes",
+          "state": "renewed"
+        },
+        {
+          "id": "revoke-renewal",
+          "kind": "revoke",
+          "target": "refresh-token",
+          "state": "replayed",
+          "label": "old token replay",
+          "tone": "danger"
+        },
+        {
+          "id": "renewal-stopped",
+          "kind": "set-state",
+          "target": "credential-service",
+          "state": "stopped"
+        },
+        {
+          "id": "require-login",
+          "kind": "set-state",
+          "target": "orbit",
+          "state": "relogin"
+        }
+      ]
+    }
+  ]
+}

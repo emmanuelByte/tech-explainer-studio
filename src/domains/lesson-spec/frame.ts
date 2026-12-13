@@ -36,6 +36,9 @@ export interface FrameSpec {
   overlayMaxWidth: number
   /** Multiplier on overlay text sizes: a phone-sized portrait frame needs larger type than 16:9 for the same legibility. */
   overlayTextScale: number
+  /** Centre of the persistent title tag, from the frame top: a footer below the captions at the bottom edge. */
+  tagY: number
+  tagFontSize: number
 }
 
 export function frameFor(width: number, height: number): FrameSpec {
@@ -51,6 +54,8 @@ export function frameFor(width: number, height: number): FrameSpec {
       cameraMarginY: Math.round(60 * unit),
       overlayMaxWidth: width - Math.round(80 * unit),
       overlayTextScale: 1.3,
+      tagY: Math.round(height * 0.9),
+      tagFontSize: Math.round(28 * unit),
     }
     : {
       width, height, orientation: 'landscape', unit,
@@ -61,6 +66,8 @@ export function frameFor(width: number, height: number): FrameSpec {
       overlayMaxWidth: Math.round(1200 * unit),
       // 16:9 has the room for larger type than the authored 28px: auto-fit shrinks it again wherever a line would not fit.
       overlayTextScale: 1.3,
+      tagY: height - Math.round(44 * unit),
+      tagFontSize: Math.round(26 * unit),
     }
 }
 

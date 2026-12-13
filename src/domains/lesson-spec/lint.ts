@@ -57,7 +57,7 @@ export function lintLesson(spec: LessonSpec, project: MotionProject): LintIssue[
 
     // Nothing on screen yet, and the first reveal is late: the viewer stares at an empty frame.
     const firstReveal = (specScene.reveal ?? []).map((id) => revealStartsAt(project, id)).filter((frame): frame is number => frame !== undefined).sort((a, b) => a - b)[0]
-    if (!visible.size && !specScene.card && !specScene.comparison && !specScene.bullets && !specScene.sequence && firstReveal !== undefined && (firstReveal - scene.startFrame) / fps > MAX_EMPTY_SECONDS) {
+    if (!visible.size && !(spec.actors?.length) && !specScene.card && !specScene.comparison && !specScene.bullets && !specScene.sequence && firstReveal !== undefined && (firstReveal - scene.startFrame) / fps > MAX_EMPTY_SECONDS) {
       add('warning', 'blank-start', `The screen is empty for ${((firstReveal - scene.startFrame) / fps).toFixed(1)}s at the start of this scene; put the first reveal cue at the start of the narration.`)
     }
     for (const id of specScene.reveal ?? []) if (spec.nodes.some((node) => node.id === id)) visible.add(id)
@@ -78,7 +78,7 @@ export function lintLesson(spec: LessonSpec, project: MotionProject): LintIssue[
 
     const cam = cameraAt(camera, scene.endFrame - 1)
     const framing = `${cam.x}|${cam.y}|${cam.zoom}`
-    const changes = (specScene.reveal?.length ?? 0) + (specScene.hide?.length ?? 0) > 0 || Boolean(specScene.card) || Boolean(specScene.comparison) || Boolean(specScene.bullets) || Boolean(specScene.sequence) || Boolean(specScene.databaseIndex) || framing !== previousFraming
+    const changes = (specScene.reveal?.length ?? 0) + (specScene.hide?.length ?? 0) > 0 || Boolean(specScene.card) || Boolean(specScene.comparison) || Boolean(specScene.bullets) || Boolean(specScene.sequence) || Boolean(specScene.databaseIndex) || Boolean(specScene.actions?.length) || framing !== previousFraming
     if (!changes && index > 0) add('warning', 'static-scene', 'Nothing is revealed, hidden or reframed; the screen will not change while this is narrated.')
     previousFraming = framing
 

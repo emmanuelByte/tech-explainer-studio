@@ -365,6 +365,32 @@ function dashedVertical(length: number, width: number) {
   return parts.join(' ')
 }
 
+/** The lesson title kept on screen as a small tag; its vertical position is the frame's (`tagY`), so no format branching here. */
+export function titleTagLayers(ctx: BuildContext, title: string, framing: CameraKeyframe, start: number, end: number): Layer[] {
+  const { theme, frame } = ctx
+  const groupId = 'title_tag'
+  const timing = { startFrame: start, endFrame: end }
+  const at = (opacity: number) => ({ ...DEFAULT_TRANSFORM, x: framing.x - frame.width / 2, y: framing.y - frame.height / 2, scale: 1 / framing.zoom, opacity })
+  // Left-aligned footer; the 90-unit margin lines up with the leftmost stage panels.
+  const width = frame.width - 180 * frame.unit
+  const text = fitText(title, width, frame.tagFontSize, 18 * frame.unit, 1, GLYPH_WIDTH.sans)
+  const height = text.fontSize * 1.4
+  return [
+    baseLayer(theme, 'group', {
+      id: groupId, name: 'Title tag', width, height, ...timing,
+      keyframes: [
+        { frame: start, easing: 'ease-out', props: at(0) },
+        { frame: start + theme.motion.cardFadeFrames * 2, easing: 'linear', props: at(1) },
+      ],
+    }),
+    baseLayer(theme, 'text', {
+      id: `${groupId}__text`, name: 'Title tag text', parentId: groupId, text: text.lines.join(' '), width, height,
+      fontSize: text.fontSize, fontWeight: '600', textColor: theme.colors.mutedText, textAlign: 'left',
+      ...timing, keyframes: staticKeyframe(start, 0, frame.tagY - frame.height / 2),
+    }),
+  ]
+}
+
 /**
  * A silent title or closing card, centred on the frame and scaled by 1/zoom so
  * it keeps a fixed on-screen size. The intro is opaque and fades out; the outro

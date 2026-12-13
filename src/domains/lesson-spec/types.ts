@@ -19,6 +19,10 @@ export interface LessonSpec {
   intro?: { subtitle?: string; seconds?: number }
   /** A silent closing card over the dimmed final diagram. */
   outro?: { text: string; seconds?: number }
+  /** Keep `title` on screen as a small tag for the whole lesson (position comes from the output format). */
+  titleTag?: boolean
+  /** Persistent, stateful actors for application-driven technical explanations. */
+  actors?: SpecStageActor[]
   nodes: SpecNode[]
   edges: SpecEdge[]
   scenes: SpecScene[]
@@ -38,6 +42,72 @@ export interface SpecEdge {
   to: string
   label?: string
   style?: 'solid' | 'dashed'
+}
+
+/** Visual roles supplied by the reusable application-stage library. */
+export const STAGE_ACTOR_KINDS = ['app-screen', 'service-panel', 'credential-card', 'kv-table', 'lifetime-bars'] as const
+export type StageActorKind = typeof STAGE_ACTOR_KINDS[number]
+
+/** Semantic positions keep a lesson portable across portrait and landscape. */
+export const STAGE_SLOTS = ['top-left', 'top-right', 'middle', 'bottom-left', 'bottom-right', 'footer'] as const
+export type StageSlot = typeof STAGE_SLOTS[number]
+export type StageTone = 'neutral' | 'positive' | 'attention' | 'danger' | 'request' | 'renewal'
+
+/** A named state gives a persistent actor a different visible meaning without changing its identity or position. */
+export interface SpecActorState {
+  label: string
+  lines?: string[]
+  tone?: StageTone
+  /** For app-screen actors: the screen's real UI for this state, replacing the status badge and detail lines. */
+  ui?: SpecUiElement[]
+}
+
+/** The small UI vocabulary an app-screen can show; each element is drawn on the light surface palette. */
+export const UI_ELEMENT_KINDS = ['banner', 'field', 'button', 'avatar', 'row'] as const
+export type SpecUiElement =
+  | { kind: 'banner'; text: string; tone?: StageTone }
+  | { kind: 'field'; label: string; value: string; masked?: boolean; focus?: StageTone }
+  | { kind: 'button'; label: string; tone?: StageTone }
+  | { kind: 'avatar'; initials: string; name: string; detail?: string }
+  | { kind: 'row'; label: string; value: string }
+
+/** A reusable application-stage actor. `title` and `lines` are authored content; `kind` is its generic visual grammar. */
+export interface SpecStageActor {
+  id: string
+  kind: StageActorKind
+  slot: StageSlot
+  title: string
+  lines?: string[]
+  initialState?: string
+  states?: Record<string, SpecActorState>
+  /** Opens large and centred (a hero opening), then glides into its slot when the named action fires. */
+  spotlight?: { until: string }
+}
+
+export const STAGE_ACTION_KINDS = ['set-state', 'send', 'lookup', 'validate', 'rotate-credential', 'revoke'] as const
+export type StageActionKind = typeof STAGE_ACTION_KINDS[number]
+
+/**
+ * An event in the persistent stage. Its stable `id` may be used as a narration
+ * cue (`[[id]]`), so words and visible cause/effect remain aligned.
+ */
+export interface SpecStageAction {
+  id: string
+  kind: StageActionKind
+  /** The actor whose state changes for set-state, lookup, validate, rotate and revoke. */
+  target?: string
+  /** Sender and recipient for a travelling payload. */
+  from?: string
+  to?: string
+  /** Human-readable payload or check label, shown on a transient chip. */
+  label?: string
+  /** A declared state on `target`, applied by set-state, lookup, validate, rotate and revoke. */
+  state?: string
+  /** A second actor changed by credential rotation, normally the replacement credential. */
+  replacement?: string
+  /** A declared state applied to `replacement` during rotation. */
+  replacementState?: string
+  tone?: StageTone
 }
 
 export interface SpecCard {
@@ -147,6 +217,8 @@ export interface SpecScene {
   sequence?: SpecSequence
   /** A responsive, page-level database index diagram for this scene. */
   databaseIndex?: SpecDatabaseIndexDiagram
+  /** Semantic state transitions and labelled messages on persistent stage actors. */
+  actions?: SpecStageAction[]
   /** Node ids the camera frames. Defaults to everything revealed so far. */
   focus?: string[]
 }
