@@ -51,3 +51,4 @@ videos/*/narration.json
 
 # generated per machine (imports local narration.json); made by studio/scripts/gen-index.mjs
 studio/videos.generated.ts
+!studio/scripts/
