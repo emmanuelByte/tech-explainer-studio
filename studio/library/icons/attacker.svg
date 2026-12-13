@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img">
+  <title>Attacker</title>
+  <path d="M78 140 C78 104 92 86 120 86 C148 86 162 104 162 140" />
+  <path d="M84 70 C84 34 100 14 120 14 C140 14 156 34 156 70 C156 84 146 96 120 96 C94 96 84 84 84 70 Z" />
+  <path d="M98 58 C104 46 136 46 142 58 L138 74 C132 82 108 82 102 74 Z" fill="currentColor" fill-opacity="0.25" />
+  <path d="M106 64 L116 66 M124 66 L134 64" />
+  <path d="M176 100 L206 100 L206 132 L176 132 Z" />
+  <path d="M182 100 L182 90 C182 80 200 80 200 90 L200 100" />
+</svg>

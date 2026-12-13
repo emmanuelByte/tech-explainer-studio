@@ -3,7 +3,10 @@
 import type { NarrationManifest, VideoSpec } from './engine/types'
 import v0 from '../videos/01-how-caching-works/video.json'
 import n0 from '../videos/01-how-caching-works/narration.json'
+import v1 from '../videos/02-why-you-stay-signed-in/video.json'
+import n1 from '../videos/02-why-you-stay-signed-in/narration.json'
 
 export const VIDEOS: { dir: string; spec: VideoSpec; narration?: NarrationManifest }[] = [
   { dir: "01-how-caching-works", spec: v0 as unknown as VideoSpec, narration: n0 as unknown as NarrationManifest },
+  { dir: "02-why-you-stay-signed-in", spec: v1 as unknown as VideoSpec, narration: n1 as unknown as NarrationManifest },
 ]

@@ -3,9 +3,13 @@ import type { Recipe } from '../../engine/types'
 import r0 from './cache-aside-miss.json'
 import r1 from './cache-hit-stream.json'
 import r2 from './db-pressure.json'
+import r3 from './refresh-reuse-detected.json'
+import r4 from './replay-rejected.json'
 
 export const RECIPES: Record<string, Recipe> = {
   "cache-aside-miss": r0 as unknown as Recipe,
   "cache-hit-stream": r1 as unknown as Recipe,
   "db-pressure": r2 as unknown as Recipe,
+  "refresh-reuse-detected": r3 as unknown as Recipe,
+  "replay-rejected": r4 as unknown as Recipe,
 }

@@ -79,7 +79,7 @@ Box 220×137.5 px at scale 1 (centred on `at`).
 
 ### phone
 
-Phone showing a fictional app profile screen; `loaded` crossfades from a loading skeleton to the content. Ties a user action to backend state.
+Phone showing a fictional app: a profile screen (`loaded` crossfades skeleton -> content) and a sign-in screen (`login` crossfades it in, with prompt counter and notice banner). Ties what the user sees to backend state.
 
 Box 560×1000 px at scale 1 (centred on `at`).
 
@@ -91,6 +91,11 @@ Box 560×1000 px at scale 1 (centred on `at`).
 | `initials` | avatar initials | `"AO"` |
 | `loaded` | 0 = skeleton + spinner, 1 = content | `0` |
 | `posts` | array of [title, subtitle] pairs (max 3) | `[["Shipped dark mode today","Took three tries and one long n` |
+| `login` | 0..1 crossfades a sign-in screen over everything (tween it) | `0` |
+| `prompt` | small counter on the sign-in screen, e.g. "prompt #3" ("" hides it) | `""` |
+| `notice` | banner on the sign-in screen, e.g. "Session ended. Sign in again." ("" hides it) | `""` |
+| `noticeTone` | banner colour role (amber, red, blue) | `"amber"` |
+| `email` | email shown in the sign-in field | `"ada@orbit.app"` |
 
 ### meter
 
@@ -153,6 +158,70 @@ Box 520×80 px at scale 1 (centred on `at`).
 | `accent` | colour role | `"blue"` |
 | `width` | px | `520` |
 
+### panel
+
+A named service (API, auth server, gateway, worker) with a status pill and a checklist that ticks as it works: validation steps, handshake steps, pipeline stages. `checked` tweens to tick rows in order; `failed` marks one row ✗.
+
+Box 380×112 px at scale 1 (centred on `at`).
+
+| prop | meaning | default |
+| --- | --- | --- |
+| `title` | service name | `"Service"` |
+| `icon` | library icon name ("" for none) | `"application-server"` |
+| `tint` | icon colour role | `"blue"` |
+| `rows` | array of check names | `[]` |
+| `checked` | how many rows are ticked (tween it to tick them one by one) | `0` |
+| `failed` | index of a failed row, -1 for none | `-1` |
+| `status` | status pill text ("" hides it), e.g. 200 OK, 401 | `""` |
+| `tone` | status colour role; amber/red also colour the border | `"teal"` |
+| `width` | px | `380` |
+
+### tokenCard
+
+A credential as a visible object (session ID, access token, refresh token, API key, signed URL): kind header, monospace fields, and a lifecycle stamp. Switch `state` to show valid / stolen / expired / used / revoked.
+
+Box 400×94 px at scale 1 (centred on `at`).
+
+| prop | meaning | default |
+| --- | --- | --- |
+| `kind` | header text, e.g. ACCESS TOKEN | `"TOKEN"` |
+| `fields` | array of monospace lines | `[]` |
+| `lit` | index of a highlighted field, -1 for none | `-1` |
+| `accent` | colour role of the card | `"blue"` |
+| `state` | valid \| active \| stored \| stolen \| expired \| used \| invalid \| revoked \| "" (no stamp) | `""` |
+| `note` | small line under the card, e.g. "in Orbit's secure storage" | `""` |
+| `width` | px | `400` |
+
+### kvTable
+
+A small key/value store the viewer can read (session store, cache entries, routing table, token family). `lit` highlights the row being looked up (teal match / red miss); `struck` crosses out revoked or deleted rows.
+
+Box 420×120 px at scale 1 (centred on `at`).
+
+| prop | meaning | default |
+| --- | --- | --- |
+| `title` | store name | `"Store"` |
+| `columns` | [key header, value header] | `["key","value"]` |
+| `rows` | array of [key, value] pairs | `[]` |
+| `lit` | index of the looked-up row, -1 for none | `-1` |
+| `litTone` | teal (match) \| red (miss / reuse) \| amber | `"teal"` |
+| `struck` | array of row indexes shown as revoked | `[]` |
+| `width` | px | `420` |
+
+### lifetimeBar
+
+A countdown for anything that expires (token lifetime, lease, TTL, certificate): label, time left as m:ss, a draining bar (teal -> amber -> red) and EXPIRED at zero. Tween `remaining` to run the clock.
+
+Box 400×76 px at scale 1 (centred on `at`).
+
+| prop | meaning | default |
+| --- | --- | --- |
+| `label` | what is expiring | `"Lifetime"` |
+| `total` | full lifetime in seconds | `900` |
+| `remaining` | seconds left (tween it) | `900` |
+| `note` | small caveat, e.g. "illustrative lifetime" | `""` |
+| `width` | px | `400` |
+
 ## Recipes (`{"do": "recipe", "name": ..., "args": {...}}`)
 
 ### cache-aside-miss
@@ -192,9 +261,35 @@ The same query floods the database: a dense chip stream, the load meter climbs t
 
 Actions: enter, set, stream, set, highlight.
 
+### refresh-reuse-detected
+
+Refresh-token rotation catching a replay: an old (already used) refresh token reaches the authorization server, the server flags REUSE, the whole token family is revoked and the client's refresh token shows REVOKED. About 2 s.
+
+- `link`: link from the attacker to the authorization server
+- `auth`: the authorization server panel
+- `family`: kvTable listing the token family
+- `revokedRows`: array of family row indexes to strike, e.g. [0, 1]
+- `card`: the client's current refresh tokenCard
+- `token`: chip text for the replayed token, e.g. rt_1 (old)
+- `failedRow`: auth checklist row that fails (e.g. the 'not reused' check)
+
+Actions: send, set, pulse, set, set.
+
+### replay-rejected
+
+A stolen or stale credential is replayed at a service and refused: a red chip travels along the link, the service's checklist fails on one row and its status turns red (e.g. 401). About 1.3 s.
+
+- `link`: link from the attacker (or client) to the service
+- `target`: the panel that rejects it
+- `token`: chip text, e.g. stolen token
+- `failedRow`: index of the checklist row that fails (rows before it tick)
+- `status`: status pill text, e.g. 401
+
+Actions: send, set, pulse.
+
 ## Icons (`service.icon`, `icon.name`)
 
-`api-gateway`, `application-server`, `cache`, `cdn`, `client-group`, `database`, `load-balancer`, `object-storage`, `queue`, `worker`
+`api-gateway`, `application-server`, `attacker`, `auth-server`, `cache`, `cdn`, `client-group`, `database`, `load-balancer`, `object-storage`, `queue`, `worker`
 
 Sources and licences: `studio/library/icons/SOURCES.md`.
 

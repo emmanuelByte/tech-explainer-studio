@@ -41,10 +41,10 @@ export const Chip = ({ x, y, text, color, scale = 1, opacity = 1, solid }: { x: 
   </div>
 )
 
-export const Link = ({ from, to, draw, color = T.line, active = 0, dashed }: { from: Pt; to: Pt; draw: number; color?: string; active?: number; dashed?: boolean }) => {
+export const Link = ({ from, to, draw, color = T.line, active = 0, dashed, opacity = 1 }: { from: Pt; to: Pt; draw: number; color?: string; active?: number; dashed?: boolean; opacity?: number }) => {
   const len = Math.hypot(to.x - from.x, to.y - from.y)
   return (
-    <g>
+    <g opacity={opacity}>
       <line
         x1={from.x}
         y1={from.y}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img">
+  <title>Authorization server</title>
+  <rect x="34" y="22" width="110" height="30" rx="6" />
+  <rect x="34" y="60" width="110" height="30" rx="6" />
+  <rect x="34" y="98" width="110" height="30" rx="6" />
+  <circle cx="128" cy="37" r="3" fill="currentColor" />
+  <circle cx="128" cy="75" r="3" fill="currentColor" />
+  <circle cx="128" cy="113" r="3" fill="currentColor" />
+  <path d="M182 30 L212 42 L212 76 C212 98 198 114 182 122 C166 114 152 98 152 76 L152 42 Z" />
+  <circle cx="182" cy="68" r="10" />
+  <path d="M182 78 L182 96 M182 88 L190 88" />
+</svg>

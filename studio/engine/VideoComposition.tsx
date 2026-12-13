@@ -141,7 +141,11 @@ export const VideoComposition = ({ spec, narration, dir }: VideoProps) => {
           const st = linkState(spec, plan, id, frame)
           if (st.draw <= 0) return null
           const [a, b] = ends[id]
-          return <Link key={id} from={a} to={b} draw={st.draw} color={st.color} active={st.active} dashed={st.dashed} />
+          // a link fades with its ends: no dangling lines when an actor exits
+          const l = spec.links![id]
+          const fade = Math.min(1, states[l.from].opacity, states[l.to].opacity)
+          if (fade <= 0.001) return null
+          return <Link key={id} from={a} to={b} draw={st.draw} color={st.color} active={st.active} dashed={st.dashed} opacity={fade} />
         })}
       </svg>
 

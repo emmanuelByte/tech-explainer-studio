@@ -29,7 +29,8 @@ const DEFAULT_POSTS: Post[] = [
 /** Fictional app profile screen in a phone frame: loading skeleton -> loaded content. */
 export const phone: ComponentDef = {
   name: 'phone',
-  description: 'Phone showing a fictional app profile screen; `loaded` crossfades from a loading skeleton to the content. Ties a user action to backend state.',
+  description:
+    'Phone showing a fictional app: a profile screen (`loaded` crossfades skeleton -> content) and a sign-in screen (`login` crossfades it in, with prompt counter and notice banner). Ties what the user sees to backend state.',
   props: {
     app: 'fictional app name',
     name: 'profile name',
@@ -37,8 +38,13 @@ export const phone: ComponentDef = {
     initials: 'avatar initials',
     loaded: '0 = skeleton + spinner, 1 = content',
     posts: 'array of [title, subtitle] pairs (max 3)',
+    login: '0..1 crossfades a sign-in screen over everything (tween it)',
+    prompt: 'small counter on the sign-in screen, e.g. "prompt #3" ("" hides it)',
+    notice: 'banner on the sign-in screen, e.g. "Session ended. Sign in again." ("" hides it)',
+    noticeTone: 'banner colour role (amber, red, blue)',
+    email: 'email shown in the sign-in field',
   },
-  defaults: { app: 'Orbit', name: 'Ada Okafor', handle: '@ada.builds', initials: 'AO', loaded: 0, posts: DEFAULT_POSTS },
+  defaults: { app: 'Orbit', name: 'Ada Okafor', handle: '@ada.builds', initials: 'AO', loaded: 0, posts: DEFAULT_POSTS, login: 0, prompt: '', notice: '', noticeTone: 'amber', email: 'ada@orbit.app' },
   box: () => ({ w: W, h: H }),
   render: (p, { frame }) => {
     const loaded = num(p.loaded)
@@ -106,8 +112,38 @@ export const phone: ComponentDef = {
               </div>
             ))}
           </div>
+          <LoginScreen p={p} frame={frame} />
         </div>
       </div>
     )
   },
+}
+
+const Field = ({ label, value, focus }: { label: string; value: string; focus?: boolean }) => (
+  <div style={{ marginTop: 22 }}>
+    <div style={{ fontSize: 20, color: '#5B6B88', marginBottom: 8 }}>{label}</div>
+    <div style={{ height: 64, borderRadius: 14, border: `2px solid ${focus ? T.blue : '#D5DCE8'}`, background: 'white', display: 'flex', alignItems: 'center', padding: '0 18px', fontSize: 26, color: T.ink, boxShadow: focus ? `0 0 0 4px ${T.blue}33` : 'none' }}>{value}</div>
+  </div>
+)
+
+const LoginScreen = ({ p, frame }: { p: Record<string, unknown>; frame: number }) => {
+  const k = num(p.login)
+  if (k <= 0.001) return null
+  const caret = Math.floor(frame / 15) % 2 === 0 ? '|' : ' '
+  const tone = { amber: T.amber, red: T.red, blue: T.blue, teal: T.teal }[str(p.noticeTone, 'amber')] ?? T.amber
+  return (
+    <div style={{ position: 'absolute', inset: '126px 0 0', background: T.paper, opacity: k, padding: '30px 36px', boxSizing: 'border-box', transform: `translateY(${(1 - k) * 18}px)` }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ fontSize: 44, fontWeight: 700, color: T.ink }}>Sign in</div>
+        {p.prompt ? <div style={{ padding: '6px 14px', borderRadius: 999, background: `${T.red}22`, color: '#C23545', fontSize: 22, fontWeight: 700 }}>{str(p.prompt)}</div> : null}
+      </div>
+      {p.notice ? (
+        <div style={{ marginTop: 22, padding: '16px 18px', borderRadius: 14, background: `${tone}26`, border: `2px solid ${tone}`, color: T.ink, fontSize: 23, lineHeight: 1.35 }}>{str(p.notice)}</div>
+      ) : null}
+      <Field label="Email" value={str(p.email)} />
+      <Field label="Password" value={`••••••••${caret}`} focus />
+      <div style={{ marginTop: 34, height: 70, borderRadius: 16, background: T.blue, color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, fontWeight: 700 }}>Sign in</div>
+      <div style={{ marginTop: 26, textAlign: 'center', color: '#5B6B88', fontSize: 22 }}>Forgot password?</div>
+    </div>
+  )
 }

@@ -1,0 +1,16 @@
+{
+  "name": "replay-rejected",
+  "description": "A stolen or stale credential is replayed at a service and refused: a red chip travels along the link, the service's checklist fails on one row and its status turns red (e.g. 401). About 1.3 s.",
+  "params": {
+    "link": "link from the attacker (or client) to the service",
+    "target": "the panel that rejects it",
+    "token": "chip text, e.g. stolen token",
+    "failedRow": "index of the checklist row that fails (rows before it tick)",
+    "status": "status pill text, e.g. 401"
+  },
+  "actions": [
+    { "do": "send", "at": 0, "link": "$link", "label": "$token", "color": "red", "over": 0.9 },
+    { "do": "set", "at": 0.9, "target": "$target", "props": { "checked": "$failedRow", "failed": "$failedRow", "status": "$status", "tone": "red" } },
+    { "do": "pulse", "at": 0.9, "target": "$target", "amount": 0.06 }
+  ]
+}
