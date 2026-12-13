@@ -9,6 +9,7 @@ import { Modal } from './components/Modal'
 import { ProjectSidebar } from './components/ProjectSidebar'
 import { PreviewCanvas } from './components/PreviewCanvas'
 import { PreviewModal } from './components/PreviewModal'
+import { WatchScreen } from '../studio/review/WatchScreen'
 import { PropertiesPanel } from './components/PropertiesPanel'
 import { Timeline } from './components/Timeline'
 import { ExportModal } from './components/ExportModal'
@@ -34,10 +35,12 @@ import {
   upsertProject,
 } from './projectStorage'
 
-type Route = { name: 'home' } | { name: 'editor'; projectId: string } | { name: 'review'; projectId: string }
+type Route = { name: 'home' } | { name: 'editor'; projectId: string } | { name: 'review'; projectId: string } | { name: 'watch'; projectId: string }
 type SaveStatus = 'saved' | 'unsaved' | 'saving' | 'failed'
 
 function routeFromPath(): Route {
+  const watch = window.location.pathname.match(/^\/watch(?:\/([^/]+))?/)
+  if (watch) return { name: 'watch', projectId: decodeURIComponent(watch[1] ?? '') }
   const review = window.location.pathname.match(/^\/review\/([^/]+)/)
   if (review) return { name: 'review', projectId: decodeURIComponent(review[1]) }
   const match = window.location.pathname.match(/^\/editor\/([^/]+)/)
@@ -485,6 +488,7 @@ function App() {
     return <HomeScreen onOpenProject={(project: MotionProject) => { pushRoute({ name: 'editor', projectId: project.id }) }} />
   }
 
+  if (route.name === 'watch') return <WatchScreen dir={route.projectId || undefined} />
   if (route.name === 'review') return <ReviewScreen projectId={route.projectId} />
 
   return <EditorScreen projectId={route.projectId} />

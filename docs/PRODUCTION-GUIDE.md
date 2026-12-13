@@ -75,7 +75,11 @@ Driven by the project skills in `.claude/skills/` (`studio-video` conducts; stat
 | 2 | Storyboard | `studio-storyboard` | per beat: what changes on screen, which library pieces exist / must be built | **B:** approves plan and new pieces |
 | 3 | Library | `studio-primitive` | missing components / recipes / icons in `studio/library`, catalog synced | |
 | 4 | Build | (this guide) | `videos/<nn>-<slug>/video.json`, narration, stills checked, render | |
-| 5 | Review | `studio-review` | side-by-side with references, scores | **C:** Emmanuel reviews picture and sound |
+| 5 | Review | `studio-review` | side-by-side with references, scores | **C:** Emmanuel reviews picture and sound at `/watch/<video>` and pins notes to moments |
+
+Emmanuel's notes: `npm run studio:notes <video>` lists each open note with its time, beat
+and narration. Fix them in `video.json`, re-render, check, then `--done <id>`. Never
+delete his notes.
 
 At a gate: show the artefact, ask one clear question, stop. Notes after Gate C go
 back to the earliest stage they affect; narration changes go back through Gate A.

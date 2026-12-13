@@ -36,7 +36,7 @@ const flag = (name: string, fallback?: string) => {
   return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : fallback
 }
 const has = (name: string) => args.includes(`--${name}`)
-const VALUE_FLAGS = new Set(['worker', 'exaggeration', 'cfg', 'beat', 'frames', 'out'])
+const VALUE_FLAGS = new Set(['worker', 'exaggeration', 'cfg', 'beat', 'frames', 'out', 'done'])
 const positional = args.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && VALUE_FLAGS.has(all[i - 1].replace(/^--/, ''))))
 
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf-8')) as T
@@ -233,6 +233,32 @@ async function narrate(dir: string) {
   console.log(`${dir}: narration written; video is now ${(plan.durationInFrames / plan.fps).toFixed(1)} s. Run npm run studio:sync (or reopen the Studio) to pick it up.`)
 }
 
+// ── review notes (left at /watch/<video>) ─────────────────────
+type Note = { id: string; t: number; frame: number; beat?: string; text: string; status: 'open' | 'done' }
+
+function notes(dir: string) {
+  const { spec } = load(dir)
+  const path = join(VIDEOS, dir, 'notes.json')
+  const list: Note[] = existsSync(path) ? readJson<{ notes: Note[] }>(path).notes : []
+  const done = flag('done')
+  if (done) {
+    const n = list.find((x) => x.id === done)
+    if (!n) throw new Error(`No note "${done}" in videos/${dir}/notes.json.`)
+    n.status = 'done'
+    writeFileSync(path, JSON.stringify({ notes: list }, null, 2) + '\n')
+    console.log(`marked ${done} done`)
+    return 0
+  }
+  const shown = has('all') ? list : list.filter((n) => n.status === 'open')
+  if (!shown.length) console.log(`${dir}: no ${has('all') ? '' : 'open '}notes.`)
+  for (const n of shown) {
+    const beat = spec.beats.find((b) => b.id === n.beat)
+    const t = `${Math.floor(n.t / 60)}:${(n.t % 60).toFixed(1).padStart(4, '0')}`
+    console.log(`[${n.id}] ${t} (frame ${n.frame}) beat ${n.beat ?? '?'}${n.status === 'done' ? ' DONE' : ''}\n    note: ${n.text}${beat ? `\n    says: "${beat.say}"` : ''}`)
+  }
+  return 0
+}
+
 // ── stills and render ─────────────────────────────────────────
 const remotion = (argv: string[]) => {
   const r = spawnSync('npx', ['remotion', ...argv, '--public-dir=videos'], { cwd: ROOT, stdio: 'inherit' })
@@ -273,6 +299,9 @@ async function main() {
     case 'sync':
       catalog()
       return 0
+    case 'notes':
+      if (!target) throw new Error(`Usage: npm run studio:notes <video> [--done <id>] [--all]. Videos: ${videoDirs().join(', ')}`)
+      return notes(target)
     case 'validate': {
       let errors = checkRecipes()
       for (const d of target ? [target] : videoDirs()) errors += validate(d)

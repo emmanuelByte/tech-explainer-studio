@@ -25,7 +25,8 @@
     "studio:validate": "npm run -s studio:cli -- validate",
     "studio:narrate": "npm run -s studio:cli -- narrate",
     "studio:stills": "npm run -s studio:cli -- stills",
-    "studio:render": "npm run -s studio:cli -- render"
+    "studio:render": "npm run -s studio:cli -- render",
+    "studio:notes": "npm run -s studio:cli -- notes"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

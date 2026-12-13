@@ -7,9 +7,10 @@ import { libraryStoragePlugin } from './server/libraryStoragePlugin'
 import { localTtsPlugin } from './server/localTtsPlugin'
 import { reviewPlugin } from './server/reviewPlugin'
 import { projectStoragePlugin } from './server/projectStoragePlugin'
+import { studioPlugin } from './server/studioPlugin'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), projectStoragePlugin(), assetStoragePlugin(), libraryStoragePlugin(), localTtsPlugin(), exportPlugin(), reviewPlugin()],
+  plugins: [react(), tailwindcss(), projectStoragePlugin(), assetStoragePlugin(), libraryStoragePlugin(), localTtsPlugin(), exportPlugin(), reviewPlugin(), studioPlugin()],
   server: {
     port: 3000,
   }

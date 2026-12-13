@@ -34,6 +34,18 @@ Types and comments: `studio/engine/types.ts`. Example: `videos/01-how-caching-wo
   `"tease:end"`, `"end-1"`): `enter exit move set pulse draw highlight send stream
   badge write recipe`.
 
+## Review notes (Emmanuel's timeline)
+
+`npm run dev`, then open `http://localhost:3005/watch` and pick a video. It plays with
+narration; the timeline under it shows every beat and its clip. Click a moment on the
+timeline (or press **N** while watching), type what is wrong, press Enter. Notes are
+saved with their time and beat in `videos/<video>/notes.json`.
+
+The agent reads them with `npm run studio:notes <video>` (time, beat, the narration
+at that moment, the note), fixes `video.json` (or re-records that beat), and closes
+each with `npm run studio:notes <video> --done <id>`. Emmanuel can also tick or
+delete notes on the page.
+
 ## Audio review
 
 Narration is recorded **one sentence per take**: beats that continue a sentence (no
