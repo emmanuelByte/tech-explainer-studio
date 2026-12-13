@@ -10,7 +10,7 @@ The documents that exist, and nothing else:
 | --- | --- |
 | `docs/PRODUCTION-GUIDE.md` | this: intent, decisions, flow, limits, current state |
 | `docs/NARRATION_GUIDE.md` | how to write a script Emmanuel will approve (Gate A) |
-| [LayerFathom brand kit](branding/layerfathom/BRAND_GUIDE.md) | publishing identity, channel link and brand assets |
+| `docs/branding/layerfathom/` | publishing identity, channel link and brand assets |
 | `docs/visual-references/` | the seven references, `BENCHMARK.md` (the quality bar), `TECHNIQUES.md` (what to build next) |
 | `docs/hero-reference/` | the approved caching hero render |
 | `docs/videos/<nn>-<slug>/` | per video: `STATUS.md`, `storyboard.md` |
@@ -214,8 +214,8 @@ What the kit cannot do yet (build it when a storyboard needs it, not before):
 is making videos. Change the kit only when a storyboard needs a missing library piece
 (stage 3), never as a side project.
 
-- Branch `feat/studio-library-engine` (kit pushed 2026-12-13; later work may be uncommitted: check `git status`).
-  Emmanuel still has to switch the GitHub default branch to `main` (remind him).
+- `main` is the GitHub default branch (switched 2026-12-14); the kit was merged into it
+  via PR #3. Start new work on a branch from `main`.
 - Done: kit engine, library, CLI, Studio entry, per-sentence narration, caching
   proof (`videos/01-how-caching-works`, narrated, rendered).
 - `videos/03-why-you-stay-signed-in` (kodekloud-auth): narrated and rendered, waiting

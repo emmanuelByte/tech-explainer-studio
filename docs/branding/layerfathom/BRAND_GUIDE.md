@@ -47,7 +47,7 @@ Use labels or shapes as well as color when representing diagram states. Avoid co
 
 ### Typeface
 - Space Grotesk: titles and thumbnails.
-- Inter: body text, captions, educational tables, website.
+- Inter: body text, educational tables, website (videos carry no burned-in captions).
 - JetBrains Mono: code, command lines, technical identifiers.
 
 Use real weights (600–700 for headlines, 400–500 for body), legible sizes and restrained hierarchy. The original image-generated lettering has been traced into Bézier outlines for font-independent use. The vector master is a faithful reconstruction rather than an exact original font file.
