@@ -2,7 +2,7 @@
 
 - Video folder: `videos/02-how-sso-works/` (script.md; video.json once built).
 - Format: 9:16, ~95 s, no captions.
-- Stage: **3 Library** (Gate B approved; building the new pieces).
+- Stage: **Gate C** (narrated and rendered: `out/02-how-sso-works.mp4`, 99.7 s; waiting for Emmanuel's review).
 - Updated: 2026-12-13.
 
 ## Gate A: narration
@@ -20,9 +20,12 @@
 | Piece | New or reused |
 | --- | --- |
 | panel, tokenCard, lifetimeBar, phone, bigNumber, card, send/badge/write | reused |
-| appTile, frontDoor, personCard, calendar, stickyNote, pill, phone `code`, targets+stagger, word cues, rewind fx, icons | new (approved, to build) |
+| appTile, frontDoor, personCard, calendar, stickyNote, pill, phone `code` screen, `targets`/`links` + `stagger`, `"beat/word"` cues (word times stored by narrate), `fx` rewind/flash, recipe `sso-sign-in`, icons key/coffee/laptop/file | new, built 2026-12-13 |
+| official logos: Figma, Google, Jira, Notion, Zoom (Simple Icons); name-only tiles: Slack, Salesforce, Workday, DocuSign, AWS (not published there, so not allowed) | new |
 
 ## Progress log
 
 - 2026-12-13: Storyboard written; stopped at Gate B.
 - 2026-12-13: Gate B approved with official logos where allowed.
+- 2026-12-13: Library pieces built (engine tests added); `videos/02-how-sso-works/video.json` written (23 beats, 162 actions); draft stills checked, layout fixed (phone size, tile spacing, counter size, close text).
+- 2026-12-13: Narrated (23 takes, all words aligned; word cues on real timing), stills checked, link reveal moved to "identity provider". Rendered 99.7 s, 1080x1920, -16.6 LUFS. Listen for: "IT" (I T), "DocuSign", "AWS" (transcription unclear on these).
