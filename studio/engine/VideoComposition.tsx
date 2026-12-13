@@ -20,6 +20,31 @@ type Send = Extract<Resolved, { do: 'send' }>
 type Stream = Extract<Resolved, { do: 'stream' }>
 type Badge = Extract<Resolved, { do: 'badge' }>
 type Write = Extract<Resolved, { do: 'write' }>
+type Fx = Extract<Resolved, { do: 'fx' }>
+
+/** Whole-screen effects: a flashback "rewind" (tint, rolling scanlines, ◀◀) or a short flash. */
+const ScreenFx = ({ fx, frame }: { fx: Fx; frame: number }) => {
+  if (frame < fx.start || frame > fx.end) return null
+  const t = (frame - fx.start) / Math.max(1, fx.end - fx.start)
+  const env = Math.sin(Math.PI * t)
+  const c = color(fx.color, fx.kind === 'flash' ? '#FFFFFF' : T.blue)
+  if (fx.kind === 'flash') return <AbsoluteFill style={{ background: c, opacity: 0.55 * env, pointerEvents: 'none' }} />
+  const roll = (frame - fx.start) * 38
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none' }}>
+      <AbsoluteFill style={{ background: `${c}`, opacity: 0.22 * env, mixBlendMode: 'screen' }} />
+      <AbsoluteFill
+        style={{
+          opacity: 0.5 * env,
+          backgroundImage: `repeating-linear-gradient(0deg, ${c}55 0px, ${c}55 3px, transparent 3px, transparent 9px)`,
+          backgroundPosition: `0 ${-roll}px`,
+        }}
+      />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: `${(1 - t) * 100}%`, height: 90, background: `linear-gradient(180deg, transparent, ${c}88, transparent)`, opacity: env }} />
+      <div style={{ position: 'absolute', top: 150, left: 70, color: T.text, fontFamily: T.fonts.mono, fontSize: 54, fontWeight: 700, opacity: env, textShadow: `0 0 20px ${c}` }}>◀◀</div>
+    </AbsoluteFill>
+  )
+}
 
 const mid = (a: Pt, b: Pt): Pt => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
 
@@ -155,6 +180,7 @@ export const VideoComposition = ({ spec, narration, dir }: VideoProps) => {
       {flashes}
       {layer((z) => z > 0)}
       {writes}
+      {plan.actions.filter((a): a is Fx => a.do === 'fx').map((fx, i) => <ScreenFx key={`fx${i}`} fx={fx} frame={frame} />)}
 
       {captionsOn && beat && beat.beat.caption !== false ? (
         <Caption frame={frame} fps={fps} y={capY} size={capSize} cue={{ from: beat.from, to: beat.to, text: beat.beat.say, key: beat.beat.key, color: beat.beat.keyColor ? color(beat.beat.keyColor) : undefined }} />

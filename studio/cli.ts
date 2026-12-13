@@ -112,7 +112,9 @@ function catalog() {
   L.push(
     '## Actions (timeline)',
     '',
-    'Times: seconds, `"beat"`, `"beat+1.5"`, `"beat-0.3"`, `"beat@50%"`, `"beat:end"`, `"end"`, `"end-1"`. In a recipe, numbers are offsets from the recipe\'s `at`.',
+    'Times: seconds, `"beat"`, `"beat+1.5"`, `"beat-0.3"`, `"beat@50%"`, `"beat:end"`, `"end"`, `"end-1"`, and `"beat/word"` (when that word is spoken; `"beat/word#2"` for its second time, `"beat/word-0.2"` just before). In a recipe, numbers are offsets from the recipe\'s `at`.',
+    '',
+    'Fan-out: any action may take `targets: [actors]` (or `links: [links]`) instead of `target` / `link`, plus `stagger` (seconds between copies, default 0.12): ten padlocks, ten ticks, ten passes in one line.',
     '',
     '| do | fields | effect |',
     '| --- | --- | --- |',
@@ -128,6 +130,7 @@ function catalog() {
     '| `badge` | target or link, text, color, offset, for/until | solid status pill (HIT, MISS, 0.4 ms) |',
     '| `write` | text, pos, color, size, rotate, until | handwritten note with underline |',
     '| `recipe` | name, args | stored animation from the library |',
+    '| `fx` | kind rewind\\|flash, for, color | whole-screen effect: flashback rewind (tint, scanlines, ◀◀) or a blink |',
     '',
   )
   const out = join(LIB, 'CATALOG.md')
@@ -174,6 +177,7 @@ async function narrate(dir: string) {
   const manifest: NarrationManifest = { engine, voice, beats: { ...(narration?.beats ?? {}) } }
   for (const id of Object.keys(manifest.beats)) if (!spec.beats.some((b) => b.id === id)) delete manifest.beats[id]
   const align = localAligner(ROOT, (l) => console.log(l))
+  const pending: { group: typeof spec.beats; take: Wav; takePath: string; text: string; wordCounts: number[]; hash: string; ids: string }[] = []
 
   for (const group of takeGroups(spec.beats)) {
     if (only && !group.some((b) => b.id === only)) continue
@@ -209,25 +213,31 @@ async function narrate(dir: string) {
       take = fadeEdges(take, FADE_IN, FADE_OUT)
       writeFileSync(takePath, encodeWav(take))
     }
-    // Split at the word boundaries between beats, on whole frames, so the pieces play back seamlessly.
-    let cuts: number[] = []
-    if (group.length > 1) {
-      const aligned = await align([{ wav: takePath, text }])
-      const words = aligned?.[0]?.error ? [] : (aligned?.[0]?.words ?? [])
-      if (!words.length) console.log(`  (could not align "${ids}"; splitting by word count)`)
-      cuts = cutFrames(words, wordCounts, wavSeconds(take), fps)
-    }
+    pending.push({ group, take, takePath, text, wordCounts, hash, ids })
+  }
+
+  // One aligner run for every new take: word times split sentences between beats and pin "beat/word" cues.
+  const aligned = pending.length ? await align(pending.map((x) => ({ wav: x.takePath, text: x.text }))) : []
+  pending.forEach((x, n) => {
+    const { group, take, wordCounts, hash, ids } = x
+    const words = aligned?.[n]?.error ? [] : (aligned?.[n]?.words ?? [])
+    if (!words.length) console.log(`  (could not align "${ids}"; ${group.length > 1 ? 'splitting by word count, ' : ''}word cues will be estimated)`)
+    const cuts = group.length > 1 ? cutFrames(words, wordCounts, wavSeconds(take), fps) : []
     const data = samples(take)
     const perFrame = take.sampleRate / fps
     const bounds = [0, ...cuts.map((c) => Math.min(data.length, Math.round(c * perFrame))), data.length]
+    let k = 0
     group.forEach((beat, i) => {
       const piece = fromSamples(take, data.slice(bounds[i], bounds[i + 1]))
       const file = `audio/${beat.id}.wav`
       writeFileSync(join(VIDEOS, dir, file), encodeWav(piece))
-      manifest.beats[beat.id] = { file, seconds: wavSeconds(piece), text: spokenText(beat), hash, continues: i < group.length - 1 }
+      const offset = bounds[i] / take.sampleRate
+      const mine = words.length ? words.slice(k, k + wordCounts[i]).map((w) => ({ w: w.text, t: w.start === null ? null : Math.max(0, +(w.start - offset).toFixed(3)) })) : undefined
+      k += wordCounts[i]
+      manifest.beats[beat.id] = { file, seconds: wavSeconds(piece), text: spokenText(beat), hash, continues: i < group.length - 1, words: mine }
     })
     console.log(`  ${ids}: ${group.map((b) => manifest.beats[b.id].seconds.toFixed(2)).join(' + ')} s${group.length > 1 ? ' (one take)' : ''}`)
-  }
+  })
   writeFileSync(join(VIDEOS, dir, 'narration.json'), JSON.stringify(manifest, null, 2) + '\n')
   const plan = compile(spec, RECIPES, manifest)
   console.log(`${dir}: narration written; video is now ${(plan.durationInFrames / plan.fps).toFixed(1)} s. Run npm run studio:sync (or reopen the Studio) to pick it up.`)

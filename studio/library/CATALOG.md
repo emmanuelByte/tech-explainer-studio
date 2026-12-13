@@ -96,6 +96,12 @@ Box 560×1000 px at scale 1 (centred on `at`).
 | `notice` | banner on the sign-in screen, e.g. "Session ended. Sign in again." ("" hides it) | `""` |
 | `noticeTone` | banner colour role (amber, red, blue) | `"amber"` |
 | `email` | email shown in the sign-in field | `"ada@orbit.app"` |
+| `loginTitle` | heading of the sign-in screen | `"Sign in"` |
+| `code` | 0..1 crossfades a one-time-code screen over the sign-in screen (tween it) | `0` |
+| `codeDigits` | the code, e.g. "482 913" | `"482913"` |
+| `codeTyped` | how many digits are filled in (tween it to type them) | `0` |
+| `codeHint` | line above the code boxes | `"Enter the code from your phone"` |
+| `codeDone` | true shows a green "Verified" line | `false` |
 
 ### meter
 
@@ -222,6 +228,92 @@ Box 400×76 px at scale 1 (centred on `at`).
 | `note` | small caveat, e.g. "illustrative lifetime" | `""` |
 | `width` | px | `400` |
 
+### appTile
+
+One app in a grid of apps (SaaS tools, microservices, regions): an app-icon square with the official logo (or the name when no logo is allowed), its name, and a padlock in the corner. `lock` 0..1 closes the padlock; `tone` says what the lock means (teal open for the right person, grey locked, red danger).
+
+Box 184×230 px at scale 1 (centred on `at`).
+
+| prop | meaning | default |
+| --- | --- | --- |
+| `name` | app name | `"App"` |
+| `logo` | library icon name of the official logo ("" = name-only tile) | `""` |
+| `lock` | 0 = open, 1 = locked (tween it to click the padlock shut) | `0` |
+| `tone` | teal \| grey \| red \| amber \| blue: padlock and border colour | `"teal"` |
+| `glow` | colour role for a glow around the tile ("" for none) | `""` |
+| `dim` | 0..1 fades the tile back (tween it) | `0` |
+| `showLock` | false hides the padlock | `true` |
+
+### frontDoor
+
+One door in front of many services: identity provider, API gateway, auth proxy, firewall. An arched doorway with a label; `open` swings the door, `glow` lights the frame, `status` shows a pill under it.
+
+Box 360×330 px at scale 1 (centred on `at`).
+
+| prop | meaning | default |
+| --- | --- | --- |
+| `label` | name under the door, e.g. Identity provider | `"Identity provider"` |
+| `sub` | small line under the label ("" hides it) | `""` |
+| `open` | 0 = shut, 1 = wide open (tween it) | `0` |
+| `glow` | colour role of the frame glow ("" for none) | `"teal"` |
+| `status` | pill text under the label ("" hides it), e.g. signed in ✓ | `""` |
+| `statusTone` | pill colour role | `"teal"` |
+
+### personCard
+
+A person or account (employee, user, tenant): avatar initials, name, role line, optional group pill, and a state (active, new, leaving, left, disabled). Switch `state` to show joining and leaving.
+
+Box 380×124 px at scale 1 (centred on `at`).
+
+| prop | meaning | default |
+| --- | --- | --- |
+| `name` | person name | `"Sarah"` |
+| `initials` | avatar letters | `"S"` |
+| `role` | small line, e.g. Sales · Lumen | `""` |
+| `group` | group pill text ("" hides it) | `""` |
+| `state` | active \| new \| leaving \| left \| disabled \| "" (no stamp) | `"active"` |
+| `tint` | avatar colour role | `"violet"` |
+
+### calendar
+
+A tear-off calendar page for time jumps (last day, three months later, Monday, TTLs, billing cycles). Switch `day`/`month`/`weekday` with a set and pulse it.
+
+Box 190×200 px at scale 1 (centred on `at`).
+
+| prop | meaning | default |
+| --- | --- | --- |
+| `month` | e.g. DEC | `"DEC"` |
+| `day` | e.g. 13 | `"13"` |
+| `weekday` | e.g. FRIDAY | `"FRIDAY"` |
+| `tint` | header colour role | `"red"` |
+| `note` | small line under the page ("" hides it) | `""` |
+
+### stickyNote
+
+A paper sticky note with handwritten lines and a strip of tape: passwords on a monitor, a TODO, a bad habit made visible.
+
+Box 320×320 px at scale 1 (centred on `at`).
+
+| prop | meaning | default |
+| --- | --- | --- |
+| `lines` | array of handwritten lines | `[]` |
+| `tint` | paper colour: amber \| teal \| violet \| blue | `"amber"` |
+| `rotate` | degrees | `-4` |
+
+### pill
+
+A small rounded label that links can attach to: a group (Sales), a role, a tag, a topic. `filled` makes it solid.
+
+Box 221×70 px at scale 1 (centred on `at`).
+
+| prop | meaning | default |
+| --- | --- | --- |
+| `text` | label | `"Group"` |
+| `icon` | library icon name ("" for none) | `"client-group"` |
+| `tone` | colour role | `"blue"` |
+| `filled` | true = solid background | `false` |
+| `width` | px (0 = fit the text) | `0` |
+
 ## Recipes (`{"do": "recipe", "name": ..., "args": {...}}`)
 
 ### cache-aside-miss
@@ -287,15 +379,28 @@ A stolen or stale credential is replayed at a service and refused: a red chip tr
 
 Actions: send, set, pulse.
 
+### sso-sign-in
+
+Single sign-on hop: the app sends the user to the identity provider (redirect chip), the provider signs her in and sends a signed pass back to the app, and the app shows it is in. About 2.5 s; put the sign-in screens (phone) around it.
+
+- `link`: link from the app to the identity provider (the door)
+- `door`: the identity provider actor
+- `app`: the app actor that receives the pass
+- `pass`: chip text of the signed pass, e.g. signed pass ✓
+
+Actions: send, pulse, send, set, pulse.
+
 ## Icons (`service.icon`, `icon.name`)
 
-`api-gateway`, `application-server`, `attacker`, `auth-server`, `cache`, `cdn`, `client-group`, `database`, `load-balancer`, `object-storage`, `queue`, `worker`
+`api-gateway`, `application-server`, `attacker`, `auth-server`, `cache`, `cdn`, `client-group`, `coffee`, `database`, `file`, `key`, `laptop`, `load-balancer`, `logo-figma`, `logo-google`, `logo-jira`, `logo-notion`, `logo-zoom`, `object-storage`, `queue`, `worker`
 
 Sources and licences: `studio/library/icons/SOURCES.md`.
 
 ## Actions (timeline)
 
-Times: seconds, `"beat"`, `"beat+1.5"`, `"beat-0.3"`, `"beat@50%"`, `"beat:end"`, `"end"`, `"end-1"`. In a recipe, numbers are offsets from the recipe's `at`.
+Times: seconds, `"beat"`, `"beat+1.5"`, `"beat-0.3"`, `"beat@50%"`, `"beat:end"`, `"end"`, `"end-1"`, and `"beat/word"` (when that word is spoken; `"beat/word#2"` for its second time, `"beat/word-0.2"` just before). In a recipe, numbers are offsets from the recipe's `at`.
+
+Fan-out: any action may take `targets: [actors]` (or `links: [links]`) instead of `target` / `link`, plus `stagger` (seconds between copies, default 0.12): ten padlocks, ten ticks, ten passes in one line.
 
 | do | fields | effect |
 | --- | --- | --- |
@@ -311,3 +416,4 @@ Times: seconds, `"beat"`, `"beat+1.5"`, `"beat-0.3"`, `"beat@50%"`, `"beat:end"`
 | `badge` | target or link, text, color, offset, for/until | solid status pill (HIT, MISS, 0.4 ms) |
 | `write` | text, pos, color, size, rotate, until | handwritten note with underline |
 | `recipe` | name, args | stored animation from the library |
+| `fx` | kind rewind\|flash, for, color | whole-screen effect: flashback rewind (tint, scanlines, ◀◀) or a blink |

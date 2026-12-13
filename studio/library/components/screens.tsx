@@ -43,8 +43,14 @@ export const phone: ComponentDef = {
     notice: 'banner on the sign-in screen, e.g. "Session ended. Sign in again." ("" hides it)',
     noticeTone: 'banner colour role (amber, red, blue)',
     email: 'email shown in the sign-in field',
+    loginTitle: 'heading of the sign-in screen',
+    code: '0..1 crossfades a one-time-code screen over the sign-in screen (tween it)',
+    codeDigits: 'the code, e.g. "482 913"',
+    codeTyped: 'how many digits are filled in (tween it to type them)',
+    codeHint: 'line above the code boxes',
+    codeDone: 'true shows a green "Verified" line',
   },
-  defaults: { app: 'Orbit', name: 'Ada Okafor', handle: '@ada.builds', initials: 'AO', loaded: 0, posts: DEFAULT_POSTS, login: 0, prompt: '', notice: '', noticeTone: 'amber', email: 'ada@orbit.app' },
+  defaults: { app: 'Orbit', name: 'Ada Okafor', handle: '@ada.builds', initials: 'AO', loaded: 0, posts: DEFAULT_POSTS, login: 0, prompt: '', notice: '', noticeTone: 'amber', email: 'ada@orbit.app', loginTitle: 'Sign in', code: 0, codeDigits: '482913', codeTyped: 0, codeHint: 'Enter the code from your phone', codeDone: false },
   box: () => ({ w: W, h: H }),
   render: (p, { frame }) => {
     const loaded = num(p.loaded)
@@ -113,6 +119,7 @@ export const phone: ComponentDef = {
             ))}
           </div>
           <LoginScreen p={p} frame={frame} />
+          <CodeScreen p={p} frame={frame} />
         </div>
       </div>
     )
@@ -134,7 +141,7 @@ const LoginScreen = ({ p, frame }: { p: Record<string, unknown>; frame: number }
   return (
     <div style={{ position: 'absolute', inset: '126px 0 0', background: T.paper, opacity: k, padding: '30px 36px', boxSizing: 'border-box', transform: `translateY(${(1 - k) * 18}px)` }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div style={{ fontSize: 44, fontWeight: 700, color: T.ink }}>Sign in</div>
+        <div style={{ fontSize: 44, fontWeight: 700, color: T.ink }}>{str(p.loginTitle, 'Sign in')}</div>
         {p.prompt ? <div style={{ padding: '6px 14px', borderRadius: 999, background: `${T.red}22`, color: '#C23545', fontSize: 22, fontWeight: 700 }}>{str(p.prompt)}</div> : null}
       </div>
       {p.notice ? (
@@ -144,6 +151,36 @@ const LoginScreen = ({ p, frame }: { p: Record<string, unknown>; frame: number }
       <Field label="Password" value={`••••••••${caret}`} focus />
       <div style={{ marginTop: 34, height: 70, borderRadius: 16, background: T.blue, color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, fontWeight: 700 }}>Sign in</div>
       <div style={{ marginTop: 26, textAlign: 'center', color: '#5B6B88', fontSize: 22 }}>Forgot password?</div>
+    </div>
+  )
+}
+
+const CodeScreen = ({ p, frame }: { p: Record<string, unknown>; frame: number }) => {
+  const k = num(p.code)
+  if (k <= 0.001) return null
+  const digits = str(p.codeDigits, '482913').replace(/\s/g, '').split('')
+  const typed = Math.floor(num(p.codeTyped) + 1e-6)
+  const caret = Math.floor(frame / 15) % 2 === 0
+  return (
+    <div style={{ position: 'absolute', inset: '126px 0 0', background: T.paper, opacity: k, padding: '30px 36px', boxSizing: 'border-box', transform: `translateY(${(1 - k) * 18}px)` }}>
+      <div style={{ fontSize: 44, fontWeight: 700, color: T.ink }}>{str(p.loginTitle, 'Sign in')}</div>
+      <div style={{ marginTop: 18, fontSize: 25, color: '#5B6B88', lineHeight: 1.35 }}>{str(p.codeHint)}</div>
+      <div style={{ display: 'flex', gap: 10, marginTop: 34 }}>
+        {digits.map((d, i) => {
+          const on = i < typed
+          const focus = i === typed && caret && !p.codeDone
+          return (
+            <div key={i} style={{ flex: 1, height: 92, borderRadius: 14, border: `2px solid ${on || focus ? T.blue : '#D5DCE8'}`, background: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: T.fonts.mono, fontSize: 46, fontWeight: 700, color: T.ink }}>
+              {on ? d : focus ? '|' : ''}
+            </div>
+          )
+        })}
+      </div>
+      {p.codeDone ? (
+        <div style={{ marginTop: 30, padding: '16px 18px', borderRadius: 14, background: `${T.teal}2E`, border: `2px solid ${T.teal}`, color: T.ink, fontSize: 26, fontWeight: 700, textAlign: 'center' }}>✓ Verified</div>
+      ) : (
+        <div style={{ marginTop: 34, height: 70, borderRadius: 16, background: T.blue, color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, fontWeight: 700 }}>Verify</div>
+      )}
     </div>
   )
 }

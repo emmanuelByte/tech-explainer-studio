@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img">
+  <title>Key</title>
+  <desc>A key: round bow with a hole, a long blade with two teeth.</desc>
+  <circle cx="74" cy="75" r="30"/>
+  <circle cx="74" cy="75" r="10"/>
+  <path d="M104 75h96M176 75v22M196 75v16"/>
+</svg>

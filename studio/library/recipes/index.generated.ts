@@ -5,6 +5,7 @@ import r1 from './cache-hit-stream.json'
 import r2 from './db-pressure.json'
 import r3 from './refresh-reuse-detected.json'
 import r4 from './replay-rejected.json'
+import r5 from './sso-sign-in.json'
 
 export const RECIPES: Record<string, Recipe> = {
   "cache-aside-miss": r0 as unknown as Recipe,
@@ -12,4 +13,5 @@ export const RECIPES: Record<string, Recipe> = {
   "db-pressure": r2 as unknown as Recipe,
   "refresh-reuse-detected": r3 as unknown as Recipe,
   "replay-rejected": r4 as unknown as Recipe,
+  "sso-sign-in": r5 as unknown as Recipe,
 }

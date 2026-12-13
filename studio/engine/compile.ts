@@ -1,4 +1,5 @@
-import type { Action, Beat, NarrationManifest, Recipe, TimeRef, VideoSpec } from './types'
+import type { Action, Beat, NarrationManifest, Recipe, SpokenWord, TimeRef, VideoSpec } from './types'
+import { spokenText } from './narration'
 import { MOTION } from '../library/tokens'
 
 export const FORMATS = {
@@ -17,6 +18,10 @@ export interface BeatTiming {
   to: number
   beat: Beat
   audio?: { file: string; startFrom: number; endAt?: number; volume: number }
+  /** Word start times (seconds from the clip start) when narration has them. */
+  words?: SpokenWord[]
+  /** Seconds trimmed off the clip start (word times shift by this). */
+  trimStart: number
 }
 
 /** An action with absolute frame times. `start`/`end` bound its effect. */
@@ -56,6 +61,8 @@ export function timeBeats(spec: VideoSpec, narration?: NarrationManifest): BeatT
       from,
       to,
       beat,
+      words: clip?.words,
+      trimStart,
       audio: file
         ? { file, startFrom: Math.round(trimStart * fps), endAt: clip ? Math.round((clip.seconds - trimEnd) * fps) : undefined, volume: beat.audio?.volume ?? 1 }
         : undefined,
@@ -65,14 +72,49 @@ export function timeBeats(spec: VideoSpec, narration?: NarrationManifest): BeatT
 
 export class SpecError extends Error {}
 
+const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, '')
+const tokens = (text: string) => text.split(/\s+/).map(norm).filter(Boolean)
+const findSeq = (hay: string[], needle: string[], nth: number) => {
+  let seen = 0
+  for (let i = 0; i + needle.length <= hay.length; i += 1) {
+    if (needle.every((n, j) => hay[i + j] === n) && ++seen === nth) return i
+  }
+  return -1
+}
+
+/** Frame where `word` (its `nth` occurrence) is spoken in beat `b`. */
+export function wordFrame(b: BeatTiming, word: string, nth: number, fps: number): number {
+  const needle = tokens(word)
+  if (!needle.length) throw new SpecError(`Empty word in time "${b.id}/${word}".`)
+  const spoken = tokens(spokenText(b.beat))
+  let i = findSeq(spoken, needle, nth)
+  if (i < 0) {
+    // the word may be written as in `say` while the voice was given `speak` ("AWS" vs "A W S"): map proportionally
+    const said = tokens(b.beat.say)
+    const j = findSeq(said, needle, nth)
+    if (j < 0) throw new SpecError(`Time "${b.id}/${word}": the word is not in beat "${b.id}".`)
+    i = Math.round((j * spoken.length) / Math.max(1, said.length))
+  }
+  const t = b.words?.[i]?.t
+  if (t !== null && t !== undefined && b.words!.length === spoken.length) return Math.round(b.from + Math.max(0, t - b.trimStart) * fps)
+  // no word times yet: spread the words evenly over the spoken part of the beat
+  return Math.round(b.from + ((b.to - b.from) * 0.9 * i) / Math.max(1, spoken.length))
+}
+
 /** Resolve a time reference to a frame. */
 export function frameOf(ref: TimeRef, beats: BeatTiming[], fps: number, total: number, base = 0): number {
   if (typeof ref === 'number') return Math.round(base + ref * fps)
   const s = ref.trim()
+  const word = s.match(/^([A-Za-z0-9_-]+)\/([^#]+?)(?:#(\d+))?([+-]\d+(?:\.\d+)?)?$/)
+  if (word) {
+    const b = beats.find((x) => x.id === word[1])
+    if (!b) throw new SpecError(`Time "${ref}" names unknown beat "${word[1]}".`)
+    return wordFrame(b, word[2], Number(word[3] ?? 1), fps) + Math.round(Number(word[4] ?? 0) * fps)
+  }
   const fromEnd = s.match(/^end([+-]\d+(?:\.\d+)?)?$/)
   if (fromEnd) return Math.round(total + Number(fromEnd[1] ?? 0) * fps)
   const m = s.match(/^([A-Za-z0-9_-]+?)(:end|@(\d+(?:\.\d+)?)%)?([+-]\d+(?:\.\d+)?)?$/)
-  if (!m) throw new SpecError(`Bad time "${ref}". Use a number of seconds, "beat", "beat+1.5", "beat@50%", "beat:end" or "end-1".`)
+  if (!m) throw new SpecError(`Bad time "${ref}". Use a number of seconds, "beat", "beat+1.5", "beat@50%", "beat:end", "beat/word" or "end-1".`)
   const b = beats.find((x) => x.id === m[1])
   if (!b) throw new SpecError(`Time "${ref}" names unknown beat "${m[1]}".`)
   let f = b.from
@@ -101,7 +143,32 @@ function expand(actions: Action[], recipes: Record<string, Recipe>, beats: BeatT
   if (depth > 5) throw new SpecError('Recipes nest more than 5 levels deep.')
   const out: Resolved[] = []
   const at = (ref: TimeRef) => frameOf(ref, beats, fps, total, base)
-  for (const a of actions) {
+  for (const a0 of actions) {
+    // fan-out: one copy per target / link, staggered
+    const many = a0.targets ?? a0.links
+    if (many) {
+      const key = a0.targets ? 'target' : 'link'
+      const step = (a0.stagger ?? 0.12) * fps
+      const shifted = many.map((id, i) => {
+        const { targets: _t, links: _l, stagger: _s, ...rest } = a0
+        void _t; void _l; void _s
+        return { ...rest, [key]: id, __shift: Math.round(i * step) } as unknown as Action
+      })
+      for (const c of shifted) {
+        const shift = (c as unknown as { __shift: number }).__shift
+        const res = expand([c], recipes, beats, fps, total, base, depth + 1)
+        for (const r of res) {
+          delete (r as unknown as { __shift?: number }).__shift
+          r.start += shift
+          r.end += shift
+          // relative ends move with the copy; an explicit `until` stays where it was
+          if (r.untilFrame !== undefined && !('until' in r && r.until !== undefined)) r.untilFrame += shift
+          out.push(r)
+        }
+      }
+      continue
+    }
+    const a = a0
     if (a.do === 'recipe') {
       const r = recipes[a.name]
       if (!r) throw new SpecError(`Unknown recipe "${a.name}". See studio/library/CATALOG.md.`)
@@ -153,6 +220,9 @@ function expand(actions: Action[], recipes: Record<string, Recipe>, beats: BeatT
       case 'write':
         untilFrame = a.until === undefined ? total : frameOf(a.until, beats, fps, total, base)
         end = untilFrame
+        break
+      case 'fx':
+        end = start + dur(a.for, a.kind === 'rewind' ? 0.9 : 0.25)
         break
     }
     out.push({ ...a, start, end, untilFrame } as Resolved)

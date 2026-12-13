@@ -90,3 +90,24 @@ describe('recipes', () => {
     expect(() => compile(base({ timeline: [{ do: 'recipe', at: 0, name: 'ping', args: { link: 'xy' } }] }), { ping: r })).toThrow(/needs "what", "until"/)
   })
 })
+
+describe('fan-out and word cues', () => {
+  it('expands targets with a stagger and keeps relative ends with each copy', () => {
+    const spec = base({ timeline: [{ do: 'set', at: 1, targets: ['x', 'y'], stagger: 0.5, props: { glow: 'red' }, for: 1 } as never] })
+    const plan = compile(spec, {})
+    expect(plan.actions.map((a) => [('target' in a && a.target) || '', a.start, a.untilFrame])).toEqual([
+      ['x', 30, 60],
+      ['y', 45, 75],
+    ])
+  })
+
+  it('pins "beat/word" to the aligned word time, and spreads words evenly before narration', () => {
+    const spec = base({ beats: [{ id: 'names', say: 'Slack. Zoom. Jira.', seconds: 3 }] })
+    const draft = compile(spec, {})
+    expect(frameOf('names/Jira', draft.beats, 30, draft.durationInFrames)).toBe(Math.round((90 * 0.9 * 2) / 3))
+    const words = [{ w: 'Slack.', t: 0.1 }, { w: 'Zoom.', t: 0.9 }, { w: 'Jira.', t: 1.6 }]
+    const voiced = compile(spec, {}, { engine: 'chatterbox', beats: { names: { file: 'f.wav', seconds: 2.2, text: '', words } } })
+    expect(frameOf('names/zoom+0.1', voiced.beats, 30, voiced.durationInFrames)).toBe(30)
+    expect(() => frameOf('names/Figma', voiced.beats, 30, voiced.durationInFrames)).toThrow(SpecError)
+  })
+})

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img">
+  <title>File</title>
+  <desc>A document with a folded corner and three lines of text.</desc>
+  <path d="M86 16h48l28 28v90a6 6 0 0 1-6 6H86a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6z"/>
+  <path d="M134 16v28h28"/>
+  <path d="M96 74h48M96 92h48M96 110h32"/>
+</svg>

@@ -130,9 +130,14 @@ One file, no React: `videos/<nn>-<slug>/video.json`. Types with comments:
   until an `enter` unless `visible`. `z > 0` draws above travelling chips.
 - `links{}`: `{ from, to, color?, dashed?, fromAt?, toAt? }` (attach offsets in px).
 - `timeline[]`: `{ at, do, ... }`. Times: seconds, `"beat"`, `"beat+1.2"`,
-  `"beat@50%"`, `"beat:end"`, `"end-1"`. Actions: `enter exit move set pulse draw
-  highlight send stream badge write recipe`. Anchor actions to beats, not to
-  absolute seconds, so they follow the narration when it is re-recorded.
+  `"beat@50%"`, `"beat:end"`, `"end-1"`, and `"beat/word"` (the moment that word is
+  spoken, from the aligner's word times; use it for lists read aloud). Actions:
+  `enter exit move set pulse draw highlight send stream badge write recipe fx`.
+  Any action can fan out with `targets: [...]` (or `links: [...]`) and `stagger`.
+  Anchor actions to beats and words, not to absolute seconds, so they follow the
+  narration when it is re-recorded.
+- Real products: official logos only where allowed (see `studio/library/icons/SOURCES.md`);
+  otherwise `appTile` shows the name.
 - Colours by role only: blue = request, teal = cache / healthy, amber = attention,
   red = pressure / error, violet = secondary.
 
@@ -174,9 +179,7 @@ One file, no React: `videos/<nn>-<slug>/video.json`. Types with comments:
 
 What the kit cannot do yet (build it when a storyboard needs it, not before):
 
-- 14 components (server, database, cache, service, icon, phone with sign-in screen,
-  meter, bigNumber, text, card, panel, tokenCard, kvTable, lifetimeBar), 5 recipes,
-  12 icons: see CATALOG.md.
+- 20 components, 6 recipes, 21 icons (incl. 5 official app logos): see CATALOG.md.
   Techniques still to build are the *build* rows of TECHNIQUES.md (token cards,
   key/value tables with lookup, timer badges, protocol lanes, browser window, ...).
 - Links are straight lines; no elbows or curves. No whole-stage camera (pan or

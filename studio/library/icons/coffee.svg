@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img">
+  <title>Coffee</title>
+  <desc>A coffee cup with a handle, a saucer and three lines of steam.</desc>
+  <path d="M78 62h76v34a30 30 0 0 1-30 30h-16a30 30 0 0 1-30-30z"/>
+  <path d="M154 72h10a14 14 0 0 1 0 28h-12"/>
+  <path d="M64 136h112"/>
+  <path d="M98 46c-6-8 6-14 0-24M118 46c-6-8 6-14 0-24M138 46c-6-8 6-14 0-24"/>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "name": "sso-sign-in",
+  "description": "Single sign-on hop: the app sends the user to the identity provider (redirect chip), the provider signs her in and sends a signed pass back to the app, and the app shows it is in. About 2.5 s; put the sign-in screens (phone) around it.",
+  "params": {
+    "link": "link from the app to the identity provider (the door)",
+    "door": "the identity provider actor",
+    "app": "the app actor that receives the pass",
+    "pass": "chip text of the signed pass, e.g. signed pass ✓"
+  },
+  "actions": [
+    { "do": "send", "at": 0, "link": "$link", "label": "→ sign in at the door", "color": "blue", "over": 0.8 },
+    { "do": "pulse", "at": 0.8, "target": "$door", "amount": 0.06 },
+    { "do": "send", "at": 1.1, "link": "$link", "label": "$pass", "color": "teal", "reverse": true, "over": 0.8 },
+    { "do": "set", "at": 1.9, "target": "$app", "props": { "glow": "teal", "tone": "teal" } },
+    { "do": "pulse", "at": 1.9, "target": "$app", "amount": 0.08 }
+  ]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img">
+  <title>Laptop</title>
+  <desc>An open laptop: screen with a bezel above a flat keyboard base.</desc>
+  <rect x="62" y="26" width="116" height="78" rx="8"/>
+  <rect x="74" y="38" width="92" height="54" rx="3"/>
+  <path d="M40 118h160l-10 14H50z"/>
+  <path d="M108 125h24"/>
+</svg>

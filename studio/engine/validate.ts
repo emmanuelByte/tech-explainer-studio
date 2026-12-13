@@ -10,7 +10,7 @@ export interface Problem {
   message: string
 }
 
-const ACTIONS = ['enter', 'exit', 'move', 'set', 'pulse', 'draw', 'highlight', 'send', 'stream', 'badge', 'write', 'recipe']
+const ACTIONS = ['enter', 'exit', 'move', 'set', 'pulse', 'draw', 'highlight', 'send', 'stream', 'badge', 'write', 'recipe', 'fx']
 const ID = /^[A-Za-z0-9_-]+$/
 
 /** Every problem in a video.json, with where it is and what to do. Errors stop a render; warnings do not. */
@@ -81,11 +81,16 @@ export function validateVideo(spec: VideoSpec, recipes: Record<string, Recipe>, 
       const isParam = (v: unknown) => inRecipe && typeof v === 'string' && v.startsWith('$')
       if ('target' in a && a.target !== undefined && !isParam(a.target) && !(a.target in actors)) err(w, `target "${a.target}" is not an actor.`)
       if ('link' in a && a.link !== undefined && !isParam(a.link) && !(a.link in links)) err(w, `link "${a.link}" is not a link.`)
-      if (a.do === 'badge' && !a.target && !a.link) err(w, 'badge needs a target (actor) or a link.')
+      for (const t of a.targets ?? []) if (!isParam(t) && !(t in actors)) err(w, `targets: "${t}" is not an actor.`)
+      for (const l of a.links ?? []) if (!isParam(l) && !(l in links)) err(w, `links: "${l}" is not a link.`)
+      if (a.do === 'badge' && !a.target && !a.link && !a.targets && !a.links) err(w, 'badge needs a target (actor) or a link.')
+      if (a.do === 'fx' && !['rewind', 'flash'].includes(a.kind)) err(w, 'fx kind must be "rewind" or "flash".')
       if (a.do === 'stream' && !(a.every > 0)) err(w, 'stream needs every > 0 (seconds between chips).')
-      if (a.do === 'set' && !inRecipe && a.target in actors) {
-        const def = COMPONENTS[actors[a.target].use]
-        if (def) for (const k of Object.keys(a.props ?? {})) if (!(k in def.props)) warn(w, `"${def.name}" has no prop "${k}".`)
+      if (a.do === 'set' && !inRecipe) {
+        for (const t of a.targets ?? [a.target]) {
+          const def = t in actors ? COMPONENTS[actors[t].use] : undefined
+          if (def) for (const k of Object.keys(a.props ?? {})) if (!(k in def.props)) warn(w, `"${def.name}" has no prop "${k}".`)
+        }
       }
       if ('color' in a && typeof a.color === 'string' && !isParam(a.color)) checkColor(a.color, w)
       if (a.do === 'recipe') {

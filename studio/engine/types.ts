@@ -9,6 +9,9 @@
  *   "cache+1.5"    1.5 s after it starts   ("cache-0.3" before)
  *   "cache@50%"    halfway through it
  *   "cache:end"    when it ends            ("end" = end of the video)
+ *   "names/Zoom"   when the word "Zoom" is spoken in beat `names` ("names/Zoom#2" for
+ *                  its second time, "names/Zoom-0.2" just before). Uses the word times
+ *                  `studio:narrate` stores; before narration the words are spread evenly.
  * Inside a recipe, numeric `at` values are offsets from the recipe's own `at`.
  */
 export type TimeRef = number | string
@@ -83,6 +86,13 @@ export interface LinkSpec {
 
 interface Timed {
   at: TimeRef
+  /**
+   * Fan out: run this action once per actor in `targets` (or per link in `links`),
+   * each `stagger` seconds after the previous (default 0.12). Replaces `target` / `link`.
+   */
+  targets?: string[]
+  links?: string[]
+  stagger?: number
   /** Easing for tweened changes: ease | easeInOut | linear. */
   easing?: 'ease' | 'easeInOut' | 'linear'
 }
@@ -111,6 +121,8 @@ export type Action =
   | (Timed & { do: 'badge'; target?: string; link?: string; text: string; color?: string; offset?: Vec; for?: number; until?: TimeRef; scale?: number })
   | (Timed & { do: 'write'; text: string; pos: Vec; color?: string; size?: number; rotate?: number; until?: TimeRef })
   | (Timed & { do: 'recipe'; name: string; args?: Record<string, unknown> })
+  /** Whole-screen effect: "rewind" (flashback: blue tint, scanlines, ◀◀) or "flash" (a white blink). */
+  | (Timed & { do: 'fx'; kind: 'rewind' | 'flash'; for?: number; color?: string })
 
 export interface Recipe {
   name: string
@@ -124,5 +136,11 @@ export interface Recipe {
 export interface NarrationManifest {
   engine: string
   voice?: string
-  beats: Record<string, { file: string; seconds: number; text: string; hash?: string; continues?: boolean }>
+  beats: Record<string, { file: string; seconds: number; text: string; hash?: string; continues?: boolean; words?: SpokenWord[] }>
+}
+
+/** A spoken word and when it starts, in seconds from the start of its beat's clip (null if the aligner missed it). */
+export interface SpokenWord {
+  w: string
+  t: number | null
 }
