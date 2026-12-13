@@ -2,7 +2,7 @@
 
 - Reference topic: KodeKloud, Authentication (section 00:42–02:32).
 - Format: 9:16, target 60 s.
-- Stage: visual build.
+- Stage: Gate C review (rebuilt on the studio kit, 2026-12-13).
 - Updated: 2026-10-22 (Africa/Lagos).
 - Current action: build the approved spec and prepare visual stills for review.
 
@@ -99,3 +99,21 @@
 - 2026-10-22: Footer title tag is left-aligned (bottom-left), 90-unit margin matching the leftmost panels.
 - 2026-10-22: Real app UI on the phone. App-screen states can declare `ui` (banner, field, button, avatar, row; appUi.ts), replacing the badge and detail lines. Orbit now shows a login screen (prompt counter #1-#3, focused password field), a signed-in profile, a profile request, and sign-in-again. Palette moved to palette.ts. Technique catalog not yet updated.
 - 2026-10-22: Narrated preview had no sound: the in-app Player drew narration with a seek-only <audio> element that never played. Narration layers now use Remotion's <Audio> in the preview too (src/remotion/Composition.tsx). MP4 export path unchanged.
+
+- 2026-12-13: Moved to the studio kit (the lesson-compiler build above is superseded).
+  Video: `videos/02-why-you-stay-signed-in/video.json` (kit numbering; this docs folder
+  keeps its 01 name). Approved narration verbatim in `say`; `speak` spells API as
+  "A P I" per the script. Beat plan unchanged from the Gate B storyboard; its
+  primitives mapped onto the library: appScreen -> `phone` sign-in screen (login,
+  prompt, notice), servicePanel -> `panel`, credentialCard -> `tokenCard`,
+  kvTable -> `kvTable`, lifetimeBars -> `lifetimeBar`; actions -> kit `set`/`send`/
+  `badge`/`highlight`. New recipes: `replay-rejected`, `refresh-reuse-detected`.
+  New icons: `attacker`, `auth-server`. No captions (standing decision).
+  Narrated with Chatterbox (one take per sentence): 64.1 s, -16.5 LUFS, even pauses.
+  Transcription check flagged two takes (clipped "renewal", slurred "rotates");
+  both re-recorded and verified. Stills for every beat inspected on real timing.
+  Render: `out/02-why-you-stay-signed-in.mp4`. Awaiting Gate C (picture + sound).
+  Known: straight links only, so the attacker uses two positions; 64 s vs 60 s target.
+- 2026-12-13: Ada pronunciation fixed ("Aada" via `speak` on every beat with her name;
+  caching video's last line too). Emmanuel accepted the result as is ("I'll manage it").
+  Remaining audio tweaks are his to make in review. Gate C sign-off still his to give.

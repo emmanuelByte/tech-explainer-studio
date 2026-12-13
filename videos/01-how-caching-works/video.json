@@ -14,7 +14,7 @@
     { "id": "fill", "say": "…then save a copy in the cache.", "key": "save a copy", "keyColor": "teal", "seconds": 2.83 },
     { "id": "hits", "say": "Every request after that is a cache hit.", "key": "cache hit", "keyColor": "teal", "seconds": 3.0 },
     { "id": "payoff", "say": "Page load: 900 ms → 40 ms.", "speak": "Page load: 900 milliseconds, down to 40 milliseconds.", "key": "40 ms", "keyColor": "teal", "seconds": 3.67 },
-    { "id": "tease", "say": "But what happens when Ada changes her name?", "key": "changes her name", "seconds": 4.67, "hold": 4.67 }
+    { "id": "tease", "say": "But what happens when Ada changes her name?", "speak": "But what happens when Aada changes her name?", "key": "changes her name", "seconds": 4.67, "hold": 4.67 }
   ],
   "actors": {
     "app": { "use": "server", "at": [540, 960], "props": { "label": "App server" } },

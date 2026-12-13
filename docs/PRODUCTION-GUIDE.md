@@ -56,6 +56,9 @@ What he rejected, so never repeat it:
 - **Approved words are sacred.** `say` is the approved narration verbatim. Fix
   pronunciation with `speak` (same words, spelled for the voice); never reword
   without his approval.
+- **Names are pronounced Emmanuel's way.** Ada is "AH-da" (like *harder*), never
+  "AY-da": put `"speak"` with **Aada** on every beat that says her name. The voice is
+  random per take, so transcribe those beats and re-roll (`--beat`) any that drift.
 - **Original work.** Fictional apps and people (Orbit, Ada Okafor), illustrative but
   consistent numbers, technically correct mechanisms. A beautiful wrong mechanism is
   a failed video.
@@ -156,8 +159,9 @@ One file, no React: `videos/<nn>-<slug>/video.json`. Types with comments:
 
 What the kit cannot do yet (build it when a storyboard needs it, not before):
 
-- 10 components (server, database, cache, service, icon, phone, meter, bigNumber,
-  text, card), 3 recipes (db-pressure, cache-aside-miss, cache-hit-stream), 10 icons.
+- 14 components (server, database, cache, service, icon, phone with sign-in screen,
+  meter, bigNumber, text, card, panel, tokenCard, kvTable, lifetimeBar), 5 recipes,
+  12 icons: see CATALOG.md.
   Techniques still to build are the *build* rows of TECHNIQUES.md (token cards,
   key/value tables with lookup, timer badges, protocol lanes, browser window, ...).
 - Links are straight lines; no elbows or curves. No whole-stage camera (pan or
@@ -184,15 +188,17 @@ What the kit cannot do yet (build it when a storyboard needs it, not before):
 
 ## 9. Where things stand
 
-- Branch `feat/studio-library-engine`, nothing committed yet from the kit work.
+**Development is closed (2026-12-13); the kit is in production use.** From here, work
+is making videos. Change the kit only when a storyboard needs a missing library piece
+(stage 3), never as a side project.
+
+- Branch `feat/studio-library-engine` (kit pushed 2026-12-13; later work may be uncommitted: check `git status`).
   Emmanuel still has to switch the GitHub default branch to `main` (remind him).
 - Done: kit engine, library, CLI, Studio entry, per-sentence narration, caching
   proof (`videos/01-how-caching-works`, narrated, rendered).
-- **Next video: `kodekloud-auth`** ("Why your app keeps you signed in"). Its narration
-  (`lessons/kodekloud-auth.script.md`) passed Gate A and its storyboard
-  (`docs/videos/01-kodekloud-auth/storyboard.md`) passed Gate B on 2026-10-22, both
-  for the old compiler. Map the storyboard onto the studio library, list the new
-  pieces it needs (token card, key/value lookup, timer badge and so on), and confirm
-  that list with Emmanuel before building. Keep the approved narration verbatim.
-  Note the numbering: its docs folder is `docs/videos/01-...` while the kit's first
-  video is `videos/01-how-caching-works`; give it the next number under `videos/`.
+- **Current video: `kodekloud-auth`**, built on the kit as
+  `videos/02-why-you-stay-signed-in` (narrated, rendered), waiting for Emmanuel's Gate C
+  review. Status and history: `docs/videos/01-kodekloud-auth/STATUS.md`. Do not start
+  another video until he signs it off.
+- Re-roll any take whose transcription looks clipped or slurred
+  (`studio:narrate <video> --beat <id>`); this caught two bad takes on the auth video.
