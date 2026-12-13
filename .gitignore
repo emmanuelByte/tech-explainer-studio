@@ -47,3 +47,4 @@ out/*
 # Narration audio is generated per machine and stays local (decided 2026-12-13).
 videos/*/audio/
 videos/*/narration.json
+.playwright-mcp/
