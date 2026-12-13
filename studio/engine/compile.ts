@@ -1,0 +1,165 @@
+import type { Action, Beat, NarrationManifest, Recipe, TimeRef, VideoSpec } from './types'
+import { MOTION } from '../library/tokens'
+
+export const FORMATS = {
+  '9:16': { width: 1080, height: 1920 },
+  '16:9': { width: 1920, height: 1080 },
+  '1:1': { width: 1080, height: 1080 },
+} as const
+
+const WORDS_PER_SECOND = 2.6
+const DEFAULT_GAP = 0.25
+
+export interface BeatTiming {
+  id: string
+  from: number
+  to: number
+  beat: Beat
+  audio?: { file: string; startFrom: number; endAt?: number; volume: number }
+}
+
+/** An action with absolute frame times. `start`/`end` bound its effect. */
+export type Resolved = Action & { start: number; end: number; untilFrame?: number }
+
+export interface Plan {
+  fps: number
+  width: number
+  height: number
+  durationInFrames: number
+  beats: BeatTiming[]
+  actions: Resolved[]
+}
+
+export const estimateSeconds = (say: string) => Math.max(1.2, say.trim().split(/\s+/).length / WORDS_PER_SECOND + 0.4)
+
+/** Beat lengths: fixed `seconds` > measured narration (after trims) + gap > estimate. */
+export function timeBeats(spec: VideoSpec, narration?: NarrationManifest): BeatTiming[] {
+  const fps = spec.fps ?? 30
+  let t = 0
+  return spec.beats.map((beat) => {
+    const clip = narration?.beats[beat.id]
+    const trimStart = beat.audio?.trimStart ?? 0
+    const trimEnd = beat.audio?.trimEnd ?? 0
+    const spoken = clip ? Math.max(0.2, clip.seconds - trimStart - trimEnd) : undefined
+    const seconds = beat.seconds ?? (spoken !== undefined ? spoken + (beat.gapAfter ?? DEFAULT_GAP) : estimateSeconds(beat.say))
+    const from = Math.round(t * fps)
+    t += seconds
+    const to = Math.round(t * fps)
+    const file = beat.audio?.file ?? clip?.file
+    return {
+      id: beat.id,
+      from,
+      to,
+      beat,
+      audio: file
+        ? { file, startFrom: Math.round(trimStart * fps), endAt: clip ? Math.round((clip.seconds - trimEnd) * fps) : undefined, volume: beat.audio?.volume ?? 1 }
+        : undefined,
+    }
+  })
+}
+
+export class SpecError extends Error {}
+
+/** Resolve a time reference to a frame. */
+export function frameOf(ref: TimeRef, beats: BeatTiming[], fps: number, total: number, base = 0): number {
+  if (typeof ref === 'number') return Math.round(base + ref * fps)
+  const s = ref.trim()
+  if (s === 'end') return total
+  const m = s.match(/^([A-Za-z0-9_-]+?)(:end|@(\d+(?:\.\d+)?)%)?([+-]\d+(?:\.\d+)?)?$/)
+  if (!m) throw new SpecError(`Bad time "${ref}". Use a number of seconds, "beat", "beat+1.5", "beat@50%" or "beat:end".`)
+  const b = beats.find((x) => x.id === m[1])
+  if (!b) throw new SpecError(`Time "${ref}" names unknown beat "${m[1]}".`)
+  let f = b.from
+  if (m[2] === ':end') f = b.to
+  else if (m[3] !== undefined) f = b.from + ((b.to - b.from) * Number(m[3])) / 100
+  if (m[4]) f += Number(m[4]) * fps
+  return Math.round(f)
+}
+
+const substitute = (v: unknown, args: Record<string, unknown>): unknown => {
+  if (typeof v === 'string') {
+    const whole = v.match(/^\$(\w+)$/)
+    if (whole) {
+      if (!(whole[1] in args)) throw new SpecError(`Recipe argument "$${whole[1]}" was not given.`)
+      return args[whole[1]]
+    }
+    return v.replace(/\$(\w+)/g, (_, k) => (k in args ? String(args[k]) : `$${k}`))
+  }
+  if (Array.isArray(v)) return v.map((x) => substitute(x, args))
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, substitute(x, args)]))
+  return v
+}
+
+/** Expand recipe actions into plain actions with absolute frames. */
+function expand(actions: Action[], recipes: Record<string, Recipe>, beats: BeatTiming[], fps: number, total: number, base = 0, depth = 0): Resolved[] {
+  if (depth > 5) throw new SpecError('Recipes nest more than 5 levels deep.')
+  const out: Resolved[] = []
+  const at = (ref: TimeRef) => frameOf(ref, beats, fps, total, base)
+  for (const a of actions) {
+    if (a.do === 'recipe') {
+      const r = recipes[a.name]
+      if (!r) throw new SpecError(`Unknown recipe "${a.name}". See studio/library/CATALOG.md.`)
+      const missing = Object.keys(r.params).filter((p) => !(p in (a.args ?? {})))
+      if (missing.length) throw new SpecError(`Recipe "${a.name}" needs ${missing.map((m) => `"${m}"`).join(', ')}.`)
+      const body = substitute(r.actions, a.args ?? {}) as Action[]
+      out.push(...expand(body, recipes, beats, fps, total, at(a.at), depth + 1))
+      continue
+    }
+    const start = at(a.at)
+    const dur = (s: number | undefined, d: number) => Math.max(1, Math.round((s ?? d) * fps))
+    let end = start
+    let untilFrame: number | undefined
+    switch (a.do) {
+      case 'enter':
+        end = start + dur(undefined, MOTION.enter)
+        break
+      case 'exit':
+        end = start + dur(a.over, MOTION.exit)
+        break
+      case 'move':
+        end = start + dur(a.over, MOTION.move)
+        break
+      case 'set':
+        end = start + (a.over === undefined ? 0 : dur(a.over, MOTION.set))
+        if (a.for !== undefined) untilFrame = start + dur(a.for, 1)
+        break
+      case 'pulse':
+        end = start + dur(a.for, 0.4)
+        break
+      case 'draw':
+        end = start + dur(a.over, MOTION.draw)
+        break
+      case 'highlight':
+        untilFrame = a.until === undefined ? total : frameOf(a.until, beats, fps, total, base)
+        end = untilFrame
+        break
+      case 'send':
+        end = start + dur(a.over, MOTION.send)
+        break
+      case 'stream':
+        untilFrame = frameOf(a.until, beats, fps, total, base)
+        end = untilFrame + dur(a.over, MOTION.send)
+        break
+      case 'badge':
+        untilFrame = a.until !== undefined ? frameOf(a.until, beats, fps, total, base) : start + dur(a.for, MOTION.badgeHold)
+        end = untilFrame
+        break
+      case 'write':
+        untilFrame = a.until === undefined ? total : frameOf(a.until, beats, fps, total, base)
+        end = untilFrame
+        break
+    }
+    out.push({ ...a, start, end, untilFrame } as Resolved)
+  }
+  return out
+}
+
+export function compile(spec: VideoSpec, recipes: Record<string, Recipe>, narration?: NarrationManifest): Plan {
+  const fps = spec.fps ?? 30
+  const { width, height } = FORMATS[spec.format] ?? FORMATS['9:16']
+  const beats = timeBeats(spec, narration)
+  const last = beats.length ? beats[beats.length - 1].to : 0
+  const durationInFrames = Math.max(1, last + Math.round((spec.tail ?? 0) * fps))
+  const actions = expand(spec.timeline, recipes, beats, fps, durationInFrames).sort((a, b) => a.start - b.start)
+  return { fps, width, height, durationInFrames, beats, actions }
+}
