@@ -12,7 +12,7 @@ import { ASPECT_CANVAS } from './pipeline'
 /**
  * Hands a plain teaching script to an AI agent CLI that writes the lesson spec.
  * Nothing here interprets the script: the agent does, guided by
- * docs/AUTHORING_GUIDE.md. Our part is the loop around it: validate and lint
+ * tools/lesson/AUTHORING_GUIDE.md. Our part is the loop around it: validate and lint
  * the spec, and give the agent concrete errors to correct, a few times.
  */
 export interface AuthorOptions {
@@ -47,7 +47,7 @@ function runAgent(root: string, agent: string, prompt: string, log: (line: strin
     child.stdout.on('data', (chunk: Buffer) => { for (const line of chunk.toString().split('\n')) if (line.trim()) log(`  [${agent}] ${line.slice(0, 160)}`) })
     let stderr = ''
     child.stderr.on('data', (chunk: Buffer) => { stderr += chunk.toString() })
-    child.on('error', (error) => fail(new Error(`Could not start the authoring agent "${agent}": ${error.message}. Install it, or write the spec by hand following docs/AUTHORING_GUIDE.md and run produce on the JSON file.`)))
+    child.on('error', (error) => fail(new Error(`Could not start the authoring agent "${agent}": ${error.message}. Install it, or write the spec by hand following tools/lesson/AUTHORING_GUIDE.md and run produce on the JSON file.`)))
     child.on('close', (code) => (code === 0 ? done() : fail(new Error(`The authoring agent "${agent}" exited with code ${code}.\n${stderr.trim().split('\n').slice(-8).join('\n')}`))))
     child.stdin.end(prompt)
   })
@@ -80,7 +80,7 @@ export async function specProblems(root: string, specPath: string): Promise<stri
 
 export async function authorFromScript(options: AuthorOptions) {
   const script = await readFile(options.scriptPath, 'utf-8')
-  const guide = await readFile(resolve(options.root, 'docs', 'AUTHORING_GUIDE.md'), 'utf-8')
+  const guide = await readFile(resolve(options.root, 'tools', 'lesson', 'AUTHORING_GUIDE.md'), 'utf-8')
   let problems: string[] = []
   for (let attempt = 1; attempt <= options.maxAttempts; attempt += 1) {
     options.log(`[author] attempt ${attempt}/${options.maxAttempts}: asking ${options.agent} to ${problems.length ? 'correct the spec' : 'write the spec'}...`)

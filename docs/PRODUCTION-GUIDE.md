@@ -1,9 +1,20 @@
 # Production guide for agents
 
 How explainer videos are made in this repo, as of 2026-12-13. Read this first,
-then `studio/README.md` and `studio/library/CATALOG.md`. Where this guide and an
-older document disagree, this guide wins. History and reasoning are in
-`docs/HANDOFF-STUDIO-KIT.md`.
+then `studio/README.md` and `studio/library/CATALOG.md`. This guide wins over any
+other document.
+
+The documents that exist, and nothing else:
+
+| Document | What it is for |
+| --- | --- |
+| `docs/PRODUCTION-GUIDE.md` | this: intent, decisions, flow, limits, current state |
+| `docs/NARRATION_GUIDE.md` | how to write a script Emmanuel will approve (Gate A) |
+| `docs/visual-references/` | the seven references, `BENCHMARK.md` (the quality bar), `TECHNIQUES.md` (what to build next) |
+| `docs/hero-reference/` | the approved caching hero render |
+| `docs/videos/<nn>-<slug>/` | per video: `STATUS.md`, `storyboard.md` |
+| `studio/README.md`, `studio/library/CATALOG.md` | the kit and what is in its library |
+| `tools/local-tts/README.md` | installing and starting the voice worker |
 
 ## 1. What Emmanuel wants
 
@@ -101,8 +112,8 @@ npm run studio                       # Remotion Studio for Emmanuel: every video
 Before calling anything done, **check it yourself**:
 
 - Look at the stills (every beat, plus a frame decoded from the MP4).
-- Check the narration: transcribe each clip (wav2vec2 from `tools/local-tts`, see
-  `docs/HANDOFF-STUDIO-KIT.md`) and compare with `say`. Units, symbols and acronyms
+- Check the narration: `npm run studio:hear <video> [beat ...]` transcribes each
+  clip; compare with `say`. Units, symbols and acronyms
   are the usual failures ("ms" was read as "misses", fixed with `speak`).
 - Measure the render: `ffprobe` (size, duration), loudness (`ebur128`, target about
   -16 LUFS), pauses (`silencedetect`: even gaps, no dropouts).
@@ -200,11 +211,10 @@ is making videos. Change the kit only when a storyboard needs a missing library 
   Emmanuel still has to switch the GitHub default branch to `main` (remind him).
 - Done: kit engine, library, CLI, Studio entry, per-sentence narration, caching
   proof (`videos/01-how-caching-works`, narrated, rendered).
-- **Current video: `kodekloud-auth`**, built on the kit as
-  `videos/03-why-you-stay-signed-in` (narrated, rendered), waiting for Emmanuel's Gate C
-  review. Status and history: `docs/videos/01-kodekloud-auth/STATUS.md`. Do not start
-  another video until he signs it off.
-- **Next production: `videos/02-how-sso-works`**: narration approved (`script.md`, see
-  `docs/NARRATION_GUIDE.md`); starts at stage 2, the storyboard (Gate B).
+- `videos/03-why-you-stay-signed-in` (kodekloud-auth): narrated and rendered, waiting
+  for Emmanuel's Gate C review (`docs/videos/03-why-you-stay-signed-in/STATUS.md`).
+- **Current production: `videos/02-how-sso-works`**: narration approved (Gate A) and
+  storyboard approved with official logos where allowed (Gate B, 2026-12-13). Now at
+  stage 3: build the new pieces listed in `docs/videos/02-how-sso-works/storyboard.md`.
 - Re-roll any take whose transcription looks clipped or slurred
   (`studio:narrate <video> --beat <id>`); this caught two bad takes on the auth video.

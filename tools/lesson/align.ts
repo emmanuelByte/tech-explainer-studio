@@ -19,7 +19,7 @@ export function localAligner(root: string, log: (line: string) => void): AlignFn
   return async (items) => {
     if (!items.length) return []
     try { await access(python) } catch {
-      log(`  (aligner skipped: ${python} not found - see docs/LOCAL_TTS.md; captions will use estimated timing)`)
+      log(`  (aligner skipped: ${python} not found - see tools/local-tts/README.md; captions will use estimated timing)`)
       return undefined
     }
     const cache = resolve(root, 'tools', 'local-tts', '.cache')

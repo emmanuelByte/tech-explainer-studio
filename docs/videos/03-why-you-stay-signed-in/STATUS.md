@@ -17,7 +17,7 @@
 ## Gate B: storyboard
 
 - Status: approved 2026-10-22 — “approved”.
-- Storyboard: `docs/videos/01-kodekloud-auth/storyboard.md`.
+- Storyboard: `docs/videos/03-why-you-stay-signed-in/storyboard.md`.
 - New primitives awaiting approval: `appScreen`, `servicePanel`,
   `credentialCard`, `kvTable`, `lifetimeBars`, semantic action timeline.
 - Architectural constraint from the user: reusable capabilities and component

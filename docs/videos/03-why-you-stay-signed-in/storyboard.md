@@ -87,7 +87,7 @@ narration, so this storyboard does not add it.
    must produce the same actor states at any requested frame for player/export
    parity.
 4. New persisted actor/action fields require a schema version, migration,
-   `docs/PROJECT_SCHEMA.md`, pure timing/state tests, and 9:16 demo stills for
+   the project schema, pure timing/state tests, and 9:16 demo stills for
    every primitive state before the storyboard’s primitives are marked library.
 5. The approved narration says no generic app shell, so `appScreen` must have a
    neutral contract capable of a phone, browser or other surface. The video’s

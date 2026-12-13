@@ -17,7 +17,7 @@ Before authoring the spec, break the approved script into visual beats and
 record what the viewer sees **before, during and after** each operation: original
 fictional app UI, request/service/database behavior, counters/tables, failure
 and recovery, and the reason for the transition. See
-[the 2026-10-22 visual reference benchmark](2026-10-22-VISUAL-REFERENCE-BENCHMARK.md).
+[the 2026-10-22 visual reference benchmark](../../docs/visual-references/BENCHMARK.md).
 
 Prefer a coherent running application example over disconnected abstract
 slides. The existing declarative spec has a limited set of nodes and overlays;

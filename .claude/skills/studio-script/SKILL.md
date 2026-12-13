@@ -11,7 +11,7 @@ real problem with stakes, a mechanism you can see, and a lesson worth keeping.
 
 ## If narration is already approved
 
-Use it verbatim (see `docs/AUTHORING_GUIDE.md`). Do not polish it. If it contains a
+Use it verbatim (see `docs/NARRATION_GUIDE.md`). Do not polish it. If it contains a
 technical error, flag it and propose a fix; change nothing until the user agrees.
 
 ## The story contract

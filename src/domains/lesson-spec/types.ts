@@ -3,7 +3,7 @@ import type { ThemeId } from './theme'
 
 /**
  * The lesson spec is the AI-authored source of truth for a video
- * (docs/2026-10-19-AI-AUTHORED-PIVOT.md). It describes *what* the lesson shows;
+ * (legacy lesson compiler). It describes *what* the lesson shows;
  * the compiler decides positions, layers, keyframes, connectors and camera.
  * The AI never writes pixel coordinates or layer data.
  */

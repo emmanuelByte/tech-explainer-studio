@@ -1,6 +1,6 @@
 # Reference Video Screenshots (2026-10-22)
 
-**Purpose:** Visual-analysis evidence for Tech Explainer Studio. Use with [the visual benchmark](../2026-10-22-VISUAL-REFERENCE-BENCHMARK.md) and [the authoring guide](../AUTHORING_GUIDE.md).
+**Purpose:** Visual-analysis evidence for Tech Explainer Studio. Use with [the visual benchmark](BENCHMARK.md) and [the production guide](../PRODUCTION-GUIDE.md).
 
 **Reference:** User-provided vertical explainer *“Replication vs Partitioning vs Sharding: When to Use Each”*, credited in the source video to **CodewithIddris** (the source watermark also shows a TikTok handle). Approximately 9m39s; original upload was 576×1024 at 24 fps. These are **small, recompressed excerpts** for commentary and comparison, not the original media. The file was uploaded privately in our project conversation; no public canonical source URL has been independently verified.
 
@@ -80,7 +80,7 @@ These shots are kept separately so an agent can inspect scene composition at gre
 
 ## Where these files belong
 
-This entire folder is **design evidence only**. The lesson engine must not load from `docs/visual-references/` at runtime. New visuals must live in the project's normal, original, licensed asset/scene system. The original uploaded video is intentionally **not committed**.
+This entire folder is **design evidence only**. Nothing may load from `docs/visual-references/` at runtime. New visuals live in `studio/library`, original or openly licensed. The original uploaded video is intentionally **not committed**.
 
 ## Six additional reference videos (2026-10-22)
 

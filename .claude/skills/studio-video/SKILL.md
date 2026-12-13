@@ -15,7 +15,7 @@ one; parallel half-finished videos are what this process exists to prevent.
 Read, in this order: `docs/PRODUCTION-GUIDE.md`, `AGENTS.md`, `studio/README.md` and `studio/library/CATALOG.md`
 (the production kit: what can go on screen), `src/remotion/hero/README.md` (the house style and
 the approved visual bar), `docs/visual-references/TECHNIQUES.md` (techniques from all
-seven references, equal weight), `docs/2026-10-22-VISUAL-REFERENCE-BENCHMARK.md`.
+seven references, equal weight), `docs/visual-references/BENCHMARK.md`.
 Watch or scrub the hero (`npm run hero:studio`) if you have not this session.
 
 ## Find the current video
