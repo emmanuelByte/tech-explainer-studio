@@ -1,7 +1,6 @@
 {
   "id": "03-why-you-stay-signed-in",
   "title": "Why your app keeps you signed in",
-  "brand": "emmanuelbyte · why your app keeps you signed in",
   "voice": {
     "engine": "chatterbox",
     "voice": "baseVoice"

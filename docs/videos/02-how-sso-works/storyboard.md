@@ -13,7 +13,6 @@ and misses one. After SSO, one switch at the door locks all ten at once.
 ## Stage layout (portrait, one persistent stage)
 
 ```text
- y   80  emmanuelbyte · how single sign-on works
  y  190            handwritten chapter: "friday" / "day one" / "one front door" / "monday" / "friday again"
  y  380  [Sarah / Tom person card]                [calendar: FRI 13 DEC]
  y  700  ── act area ──  cold open: IT's offboarding checklist (panel, 10 rows)

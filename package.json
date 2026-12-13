@@ -7,6 +7,7 @@
   "scripts": {
     "start": "vite --port 3000",
     "dev": "vite --port 3005",
+    "prebuild": "node studio/scripts/gen-index.mjs",
     "build": "vite build",
     "lint": "eslint .",
     "render": "remotion render src/remotion/index.tsx EditorComposition",
@@ -15,6 +16,7 @@
     "hero:render": "remotion render src/remotion/hero/index.ts CachingHero out/caching-hero.mp4 --color-space=bt709",
     "preview": "vite preview",
     "test": "vitest run",
+    "pretypecheck": "node studio/scripts/gen-index.mjs",
     "typecheck": "tsc --noEmit",
     "test:watch": "vitest",
     "produce": "npm run -s lesson -- produce",

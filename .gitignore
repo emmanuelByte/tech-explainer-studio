@@ -48,3 +48,6 @@ out/*
 videos/*/audio/
 videos/*/narration.json
 .playwright-mcp/
+
+# generated per machine (imports local narration.json); made by studio/scripts/gen-index.mjs
+studio/videos.generated.ts

@@ -1,7 +1,6 @@
 {
   "id": "02-how-sso-works",
   "title": "How single sign-on works",
-  "brand": "emmanuelbyte · how single sign-on works",
   "voice": {
     "engine": "chatterbox",
     "voice": "baseVoice"
