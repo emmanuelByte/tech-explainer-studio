@@ -197,8 +197,10 @@ is making videos. Change the kit only when a storyboard needs a missing library 
 - Done: kit engine, library, CLI, Studio entry, per-sentence narration, caching
   proof (`videos/01-how-caching-works`, narrated, rendered).
 - **Current video: `kodekloud-auth`**, built on the kit as
-  `videos/02-why-you-stay-signed-in` (narrated, rendered), waiting for Emmanuel's Gate C
+  `videos/03-why-you-stay-signed-in` (narrated, rendered), waiting for Emmanuel's Gate C
   review. Status and history: `docs/videos/01-kodekloud-auth/STATUS.md`. Do not start
   another video until he signs it off.
+- **Next production: `videos/02-how-sso-works`**: narration approved (`script.md`, see
+  `docs/NARRATION_GUIDE.md`); starts at stage 2, the storyboard (Gate B).
 - Re-roll any take whose transcription looks clipped or slurred
   (`studio:narrate <video> --beat <id>`); this caught two bad takes on the auth video.
