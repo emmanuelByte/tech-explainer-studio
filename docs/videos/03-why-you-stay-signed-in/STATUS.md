@@ -9,7 +9,7 @@
 ## Gate A: narration
 
 - Status: approved 2026-10-22 — “approved”.
-- Script: `lessons/kodekloud-auth.script.md`.
+- Script: `videos/03-why-you-stay-signed-in/script.md` (moved from the deleted `lessons/` on 2026-12-14).
 - Fact-check: primary OAuth standards and OWASP sources recorded in the script.
 - Scenario: fictional Orbit app and Ada; session lookup compared with signed
   access tokens, then renewal and refresh-token reuse detection.
@@ -36,7 +36,7 @@
 
 ## Build
 
-- Spec: `lessons/kodekloud-auth.lesson.json`.
+- Video: `videos/03-why-you-stay-signed-in/video.json` (studio kit). The rows above and the old spec belong to the deleted lesson compiler; kept as history.
 - Render: 9:16 visual stills rendered and inspected (`data/exports/stills/lesson_kodekloud-auth-9x16/`); awaiting human visual review at `/review/lesson_kodekloud-auth-9x16`.
 - Preserve the repository's visual approval → narrated preview → final export
   gates. The skill's broad build/render stage does not bypass those approvals.

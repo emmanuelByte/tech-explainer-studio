@@ -1,7 +1,7 @@
 # Storyboard: Why your app keeps you signed in
 
 Format: 1080×1920 portrait, 60 s target. The narration in
-`lessons/kodekloud-auth.script.md` is approved verbatim. This is an original
+`videos/03-why-you-stay-signed-in/script.md` is approved verbatim. This is an original
 Orbit/Ada scenario that borrows teaching techniques, never third-party layouts,
 branding, names, or assets.
 

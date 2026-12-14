@@ -6,7 +6,7 @@
 
 ## Gate A: narration
 - Status: pending | approved <date>
-- Script: `lessons/<id>.script.md`
+- Script: `videos/<nn>-<slug>/script.md`
 
 ## Gate B: storyboard
 - Status: pending | approved <date>
@@ -18,8 +18,8 @@
 | --- | --- | --- |
 
 ## Build
-- Spec: `lessons/<id>.lesson.json`
-- Render: `data/exports/...` (not committed)
+- Video: `videos/<nn>-<slug>/video.json`
+- Render: `out/<nn>-<slug>.mp4` (not committed)
 
 ## Gate C: review
 - Scorecard: `docs/videos/<nn>-<slug>/review.md`

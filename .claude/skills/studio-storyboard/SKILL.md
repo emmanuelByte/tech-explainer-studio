@@ -10,7 +10,7 @@ what the viewer *sees change*, and which library piece makes that change.
 
 ## Inputs
 
-Approved `lessons/<id>.script.md`, `docs/visual-references/TECHNIQUES.md`, the hero
+Approved `videos/<nn>-<slug>/script.md`, `docs/visual-references/TECHNIQUES.md`, the hero
 (`src/remotion/hero/`), the reference frames for this topic, and
 `studio/library/CATALOG.md`: every component, recipe (stored animation) and icon the
 kit already has. Reuse first; a beat that the catalog can express needs no new code.

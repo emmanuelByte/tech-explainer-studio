@@ -18,7 +18,7 @@ npm run studio                          # Remotion Studio: every video, one-clic
 npm run studio:validate <video>         # check video.json
 npm run studio:narrate <video>          # record the narration (needs the voice worker)
 npm run studio:render <video>           # out/<video>.mp4
-npm run dev                             # then open /watch to review and pin notes to moments
+npm run studio:notes <video>            # the review notes left in the Studio (right-click the timeline)
 ```
 
 - How production works: [docs/PRODUCTION-GUIDE.md](docs/PRODUCTION-GUIDE.md)
@@ -26,5 +26,5 @@ npm run dev                             # then open /watch to review and pin not
 - The voice worker: [tools/local-tts/README.md](tools/local-tts/README.md)
 - The quality bar: [docs/visual-references/BENCHMARK.md](docs/visual-references/BENCHMARK.md)
 
-Built on the [MotionEditor](https://github.com/tomaslachmann/motion-editor)
-foundation; see `LICENSE` and `NOTICE`.
+Started as a fork of [MotionEditor](https://github.com/tomaslachmann/motion-editor);
+its editor was removed on 2026-12-14. See `LICENSE` and `NOTICE`.

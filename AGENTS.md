@@ -21,7 +21,8 @@ rules, known limits and the current state. Then read `studio/README.md` and
   `studio-storyboard` (Gate B), `studio-primitive`, `studio-review` (Gate C).
 - Commands: `npm run studio` (Remotion Studio, Render button), `studio:validate`,
   `studio:narrate`, `studio:hear`, `studio:stills`, `studio:render`, `studio:sync`,
-  `studio:notes`. Emmanuel reviews and pins notes at `/watch` (`npm run dev`, port 3005).
+  `studio:notes`. Emmanuel reviews in Remotion Studio and leaves notes by right-clicking the timeline
+  (saved to `videos/<video>/notes.json`; read them with `studio:notes`).
 
 ## Rules that never change
 
@@ -34,7 +35,7 @@ rules, known limits and the current state. Then read `studio/README.md` and
   narration audio stays local (git-ignored). No Blender.
 - **One video at a time.** Stop at every gate.
 - **Deterministic rendering:** no `Math.random` or wall-clock time in components.
-- Never commit secrets, `data/`, `out/`, or narration audio. Do not commit or push
+- Never commit secrets, `out/`, or narration audio. Do not commit or push
   unless asked.
 
 ## Where things are
@@ -43,17 +44,10 @@ rules, known limits and the current state. Then read `studio/README.md` and
 videos/<nn>-<slug>/        video.json (tracked), script.md, audio/ + narration.json (local)
 studio/engine/             spec types, compile (timing), state, composition, narration split
 studio/library/            tokens, components, recipes, icons, CATALOG.md (generated)
-studio/review/             the /watch review page (timeline notes)
+studio/review/             review notes inside Remotion Studio (right-click the timeline)
 studio/cli.ts              the studio:* commands
+studio/audio/              WAV, loudness, word alignment and mastering helpers used by narrate
 tools/local-tts/           Chatterbox worker, aligner, transcriber (README.md: setup)
 src/remotion/hero/         the hand-built caching hero (reference; do not edit to fit the kit)
-server/                    Vite middleware for the /watch page and legacy screens
-docs/                      production guide, narration guide, references, per-video status
+docs/                      production guide, narration guide, ADRs, references, per-video status, backlog
 ```
-
-## Legacy (do not start new videos on it)
-
-The lesson compiler (`lessons/`, `src/domains/`, `tools/lesson/`, `npm run lesson`,
-`npm run produce`, the `/review` screen and the inherited editor) is kept until the
-studio path has shipped one approved video, then gets archived. Its authoring notes
-are in `tools/lesson/AUTHORING_GUIDE.md`.

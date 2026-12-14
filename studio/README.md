@@ -36,15 +36,45 @@ Types and comments: `studio/engine/types.ts`. Example: `videos/01-how-caching-wo
 
 ## Review notes (Emmanuel's timeline)
 
-`npm run dev`, then open `http://localhost:3005/watch` and pick a video. It plays with
-narration; the timeline under it shows every beat and its clip. Click a moment on the
-timeline (or press **N** while watching), type what is wrong, press Enter. Notes are
-saved with their time and beat in `videos/<video>/notes.json`.
+In Remotion Studio (`npm run studio`), open a video and **right-click the timeline** at
+the moment that is wrong: the playhead jumps there and a note box opens. Type the note,
+press **Add note** (or ⌘↵). Notes collect in the **Notes** panel (top right; click a
+time to jump back to it, ✓ to mark done, ✕ to delete). Press **Save notes** to write
+them, with their time, frame and beat, to `videos/<video>/notes.json`.
+(`studio/review/StudioNotes.tsx`; only shown in the Studio, never in renders.)
 
 The agent reads them with `npm run studio:notes <video>` (time, beat, the narration
 at that moment, the note), fixes `video.json` (or re-records that beat), and closes
 each with `npm run studio:notes <video> --done <id>`. Emmanuel can also tick or
-delete notes on the page.
+delete notes in the panel.
+
+No right-click needed: **+ Note** in the panel, or **⌥N**, adds a note at the playhead.
+
+### If right-click notes stop working
+
+Remotion Studio has no API for timeline menus, so right-click reads Studio internals
+(class names and padding), all kept in `studio/review/studioTimeline.ts`. A Remotion
+upgrade can change them. You will notice in one of three ways: the test
+`studio/review/studioTimeline.test.ts` fails (locally or in CI), the Notes panel shows
+"Right-click on the timeline is unavailable", or a right-click lands on the wrong time.
+Notes keep working meanwhile with **+ Note** / **⌥N**.
+
+To repair (about 15 minutes):
+
+1. Find the new values in the installed Studio:
+   `grep -n "VERTICAL_SCROLLBAR_CLASSNAME\|HORIZONTAL_SCROLLBAR_CLASSNAME\|TIMELINE_PADDING =" node_modules/@remotion/studio/dist/esm/*.js`
+   - the timeline root is the element built with `ref: timelineVerticalScroll`;
+   - the tracks are the element with `ref: scrollableRef`;
+   - the frame maths is `getFrameFromX` (it should still be padding-based).
+2. Update `TIMELINE_SELECTOR`, `TRACKS_SELECTOR`, `TIMELINE_PADDING` (and `frameFromX`
+   if the maths changed) in `studioTimeline.ts`, and the contract checks in its test.
+3. Set `VERIFIED_STUDIO_VERSION` to the new version; `npx vitest run studio/review`.
+4. Check by hand in `npm run studio`: right-click the timeline at a ruler mark; the
+   note box must show that time and the playhead must jump there; Save notes, then
+   `npm run studio:notes <video>`.
+
+Upgrade Remotion on purpose only: all `remotion` / `@remotion/*` packages are pinned to
+one exact version in `package.json`; bump them together, then run the steps above.
 
 ## Audio review
 

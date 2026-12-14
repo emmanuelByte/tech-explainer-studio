@@ -1,7 +1,6 @@
 # Hero shot: How caching works (9:16, 30 s)
 
-A hand-built reference shot that sets the visual bar before any of this goes into the
-lesson compiler. Fictional app (Orbit) and illustrative numbers.
+A hand-built reference shot that set the visual bar for the studio kit (`studio/`). Fictional app (Orbit) and illustrative numbers.
 
 ```bash
 npx remotion studio src/remotion/hero/index.ts            # preview and scrub

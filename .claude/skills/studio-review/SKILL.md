@@ -10,7 +10,7 @@ A benchmark is only useful if the review is honest. The point is to find the gap
 ## 1. Look at it properly
 
 - Extract frames across the whole video, not just a few hand-picked moments:
-  `npm run lesson -- stills <spec> --aspect 9:16`, plus frames from the MP4 at the
+  `npm run studio:stills <video> --frames a,b,c`, plus frames from the MP4 at the
   moments of every state change (before / during / after). Read them all.
 - Check the cue/narration agreement beat by beat: is the thing that changes the thing
   being said?
@@ -21,7 +21,7 @@ A benchmark is only useful if the review is honest. The point is to find the gap
 
 ```bash
 python3 .claude/skills/studio-review/scripts/side_by_side.py \
-  --ours data/exports/stills/<project id>/ \
+  --ours out/stills/<video>/ \
   --ref docs/visual-references/extra-six/<nn>-<slug>/ \
   --out docs/videos/<nn>-<slug>/side-by-side.webp
 ```

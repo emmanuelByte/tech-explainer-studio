@@ -57,8 +57,6 @@ always go back through Gate A.
 - **video.json is the source of truth.** Narration in `beats[].say` is the approved
   text, verbatim. Audio fixes from review go in `beats[].audio` (trims, volume) or a
   re-record of one beat (`studio:narrate <video> --beat <id>`).
-- The old lesson compiler (`lessons/`, `npm run produce`) stays until the new path
-  has shipped one approved video; do not start new videos on it.
 - **Teach correctly.** A beautiful wrong mechanism is a failed video.
 - **Be honest in the review.** Gaps are the useful output of a benchmark.
 

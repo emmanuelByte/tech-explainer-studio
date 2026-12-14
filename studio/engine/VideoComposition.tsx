@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from 'remo
 import { COMPONENTS } from '../library/registry'
 import { RECIPES } from '../library/recipes/index.generated'
 import { Outro } from '../library/brand/Outro'
+import { StudioNotes } from '../review/StudioNotes'
 import { Background, Caption, Chip, Handwriting, Link } from '../library/overlays'
 import { T, color, easeInOut, lerp, pop, type Pt } from '../library/tokens'
 import { compile, type Plan, type Resolved } from './compile'
@@ -195,11 +196,12 @@ export const VideoComposition = ({ spec, narration, dir }: VideoProps) => {
         <Caption frame={frame} fps={fps} y={capY} size={capSize} cue={{ from: beat.from, to: beat.to, text: beat.beat.say, key: beat.beat.key, color: beat.beat.keyColor ? color(beat.beat.keyColor) : undefined }} />
       ) : null}
 
+      <StudioNotes dir={dir} plan={plan} />
       {plan.actions
         .filter((a): a is Sfx => a.do === 'sfx')
         .map((a, i) => (
-          <Sequence key={`sfx${i}`} name={`sfx: ${a.sound}`} from={a.start} durationInFrames={Math.round(fps * 1.5)} layout="none">
-            <Audio src={staticFile(soundFile(a.sound))} volume={a.volume ?? 0.5} />
+          <Sequence key={`sfx${i}`} name={`sfx: ${a.sound}`} from={a.start} durationInFrames={Math.round(fps * 1.5)} layout="none" showInTimeline={false}>
+            <Audio src={staticFile(soundFile(a.sound))} volume={a.volume ?? 0.5} showInTimeline={false} />
           </Sequence>
         ))}
       {plan.beats.map((b) =>

@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['dist', 'build', 'node_modules', 'out', 'data', 'tools/local-tts/**'] },
+  { ignores: ['node_modules', 'out', 'tools/local-tts/**'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -41,9 +41,6 @@ export default tseslint.config(
       '@typescript-eslint/no-explicit-any': 'warn',
       'no-empty': ['warn', { allowEmptyCatch: true }],
       'prefer-const': 'warn',
-      // These React Compiler diagnostics expose useful debt in inherited UI
-      // code. Keep them visible while Phase 0 establishes a passing baseline;
-      // address them component-by-component rather than in an unsafe rewrite.
       'react-hooks/refs': 'warn',
       'react-hooks/set-state-in-effect': 'warn',
       'react-hooks/static-components': 'warn',

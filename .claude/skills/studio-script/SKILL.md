@@ -54,7 +54,7 @@ needs-source. Search for anything not certain (protocol details, token lifetimes
 defaults, numbers that look real). Prefer RFCs, official docs and vendor docs. If a
 simplification could teach something false, fix the line.
 
-## Output: `lessons/<id>.script.md`
+## Output: `videos/<nn>-<slug>/script.md`
 
 ```markdown
 # <title>

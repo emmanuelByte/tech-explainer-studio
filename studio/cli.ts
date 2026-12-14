@@ -19,11 +19,11 @@ import { COLOR_ROLES, MOTION } from './library/tokens'
 import { compile } from './engine/compile'
 import { validateRecipe, validateVideo, type Problem } from './engine/validate'
 import type { NarrationManifest, Recipe, VideoSpec } from './engine/types'
-import { parseWav, encodeWav, wavSeconds, type Wav } from '../tools/lesson/wav'
-import { activeRmsDb, fromSamples, normalizeLoudness, samples, trimSilence } from '../tools/lesson/audio'
-import { localAligner } from '../tools/lesson/align'
+import { parseWav, encodeWav, wavSeconds, type Wav } from './audio/wav'
+import { activeRmsDb, fromSamples, normalizeLoudness, samples, trimSilence } from './audio/audio'
+import { localAligner } from './audio/align'
 import { cutFrames, spokenText, takeGroups, takeText } from './engine/narration'
-import { ffmpegMaster } from '../tools/lesson/stretch'
+import { ffmpegMaster } from './audio/stretch'
 
 // npm runs scripts from the repository root; the bundled CLI itself lives in node_modules/.cache.
 const ROOT = resolve(process.cwd())
@@ -249,7 +249,7 @@ async function narrate(dir: string) {
   console.log(`${dir}: narration written; video is now ${(plan.durationInFrames / plan.fps).toFixed(1)} s. Run npm run studio:sync (or reopen the Studio) to pick it up.`)
 }
 
-// ── review notes (left at /watch/<video>) ─────────────────────
+// ── review notes (left in Remotion Studio: right-click the timeline) ──
 type Note = { id: string; t: number; frame: number; beat?: string; text: string; status: 'open' | 'done' }
 
 function notes(dir: string) {

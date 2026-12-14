@@ -11,6 +11,7 @@ The documents that exist, and nothing else:
 | `docs/PRODUCTION-GUIDE.md` | this: intent, decisions, flow, limits, current state |
 | `docs/NARRATION_GUIDE.md` | how to write a script Emmanuel will approve (Gate A) |
 | `docs/adr/` | decision records: what changed in how videos are made, and why (read them all) |
+| `docs/backlog/` | approved or draft scripts not yet in production |
 | `docs/branding/layerfathom/` | publishing identity, channel link and brand assets |
 | `docs/visual-references/` | the seven references, `BENCHMARK.md` (the quality bar), `TECHNIQUES.md` (what to build next) |
 | `docs/hero-reference/` | the approved caching hero render |
@@ -104,10 +105,11 @@ Driven by the project skills in `.claude/skills/` (`studio-video` conducts; stat
 | 2 | Storyboard | `studio-storyboard` | per beat: what changes on screen, which library pieces exist / must be built | **B:** approves plan and new pieces |
 | 3 | Library | `studio-primitive` | missing components / recipes / icons in `studio/library`, catalog synced | |
 | 4 | Build | (this guide) | `videos/<nn>-<slug>/video.json`, narration, stills checked, render | |
-| 5 | Review | `studio-review` | side-by-side with references, scores | **C:** Emmanuel reviews picture and sound at `/watch/<video>` and pins notes to moments |
+| 5 | Review | `studio-review` | side-by-side with references, scores | **C:** Emmanuel reviews picture and sound in Remotion Studio and right-clicks the timeline to leave notes |
 
-Emmanuel's notes: `npm run studio:notes <video>` lists each open note with its time, beat
-and narration. Fix them in `video.json`, re-render, check, then `--done <id>`. Never
+Emmanuel's notes: he right-clicks Studio's timeline, types a note and presses **Save
+notes** (`videos/<video>/notes.json`). `npm run studio:notes <video>` lists each open note
+with its time, beat and narration. Fix them in `video.json`, re-render, check, then `--done <id>`. Never
 delete his notes.
 
 At a gate: show the artefact, ask one clear question, stop. Notes after Gate C go
@@ -217,9 +219,9 @@ What the kit cannot do yet (build it when a storyboard needs it, not before):
 
 ## 8. Old paths (do not start new videos on them)
 
-- The lesson compiler (`lessons/`, `npm run lesson`, `npm run produce`, the
-  `/review` screen) stays until the kit has shipped one approved video, then gets
-  archived. Do not mix the two.
+- The old lesson compiler, its editor app, `lessons/` and the `/watch` and `/review`
+  pages were deleted on 2026-12-14 (Emmanuel's decision; they are in git history).
+  Only the audio helpers survived, moved to `studio/audio/`. Do not bring them back.
 - Blender work lives on `archive/blender-production`. Do not use it.
 
 ## 9. Where things stand
@@ -229,7 +231,7 @@ is making videos. Change the kit only when a storyboard needs a missing library 
 (stage 3), never as a side project.
 
 - `main` is the GitHub default branch (switched 2026-12-14); the kit was merged into it
-  via PR #3. Start new work on a branch from `main`.
+  via PR #3. Work directly on `main` (Emmanuel, 2026-12-14).
 - Done: kit engine, library, CLI, Studio entry, per-sentence narration, caching
   proof (`videos/01-how-caching-works`, narrated, rendered).
 - `videos/03-why-you-stay-signed-in` (kodekloud-auth): narrated and rendered, waiting
