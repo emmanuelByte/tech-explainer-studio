@@ -41,6 +41,7 @@ rules, known limits and the current state. Then read `studio/README.md` and
 ## Where things are
 
 ```text
+ideas/                     video ideas and inspiration, no script yet (one .md per idea)
 videos/<nn>-<slug>/        video.json (tracked), script.md, audio/ + narration.json (local)
 studio/engine/             spec types, compile (timing), state, composition, narration split
 studio/library/            tokens, components, recipes, icons, CATALOG.md (generated)

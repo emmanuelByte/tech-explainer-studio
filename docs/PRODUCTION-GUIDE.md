@@ -11,6 +11,7 @@ The documents that exist, and nothing else:
 | `docs/PRODUCTION-GUIDE.md` | this: intent, decisions, flow, limits, current state |
 | `docs/NARRATION_GUIDE.md` | how to write a script Emmanuel will approve (Gate A) |
 | `docs/adr/` | decision records: what changed in how videos are made, and why (read them all) |
+| `ideas/` | video ideas and inspiration, no script yet (one Markdown file per idea) |
 | `docs/backlog/` | approved or draft scripts not yet in production |
 | `docs/branding/layerfathom/` | publishing identity, channel link and brand assets |
 | `docs/visual-references/` | the seven references, `BENCHMARK.md` (the quality bar), `TECHNIQUES.md` (what to build next) |
