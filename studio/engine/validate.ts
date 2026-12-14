@@ -1,6 +1,7 @@
 import { COMPONENTS } from '../library/registry'
 import { ICONS } from '../library/icons/index.generated'
 import { COLOR_ROLES, isHex } from '../library/tokens'
+import { SOUNDS } from '../library/sounds'
 import { FORMATS, compile, SpecError } from './compile'
 import type { Action, NarrationManifest, Recipe, VideoSpec } from './types'
 
@@ -10,7 +11,7 @@ export interface Problem {
   message: string
 }
 
-const ACTIONS = ['enter', 'exit', 'move', 'set', 'pulse', 'draw', 'highlight', 'send', 'stream', 'badge', 'write', 'recipe', 'fx']
+const ACTIONS = ['enter', 'exit', 'move', 'set', 'pulse', 'draw', 'highlight', 'send', 'stream', 'badge', 'write', 'recipe', 'fx', 'shake', 'camera', 'sfx']
 const ID = /^[A-Za-z0-9_-]+$/
 
 /** Every problem in a video.json, with where it is and what to do. Errors stop a render; warnings do not. */
@@ -92,6 +93,9 @@ export function validateVideo(spec: VideoSpec, recipes: Record<string, Recipe>, 
       for (const t of a.targets ?? []) if (!isParam(t) && !(t in actors)) err(w, `targets: "${t}" is not an actor.`)
       for (const l of a.links ?? []) if (!isParam(l) && !(l in links)) err(w, `links: "${l}" is not a link.`)
       if (a.do === 'badge' && !a.target && !a.link && !a.targets && !a.links) err(w, 'badge needs a target (actor) or a link.')
+      if (a.do === 'camera' && a.focus !== undefined && !isParam(a.focus) && !(a.focus in actors)) err(w, `focus "${a.focus}" is not an actor.`)
+      if (a.do === 'camera' && a.zoom !== undefined && !(a.zoom >= 0.5 && a.zoom <= 4)) err(w, 'camera zoom must be between 0.5 and 4.')
+      if (a.do === 'sfx' && !isParam(a.sound) && !(SOUNDS as readonly string[]).includes(a.sound)) err(w, `Unknown sound "${a.sound}". Use one of ${SOUNDS.join(', ')}.`)
       if (a.do === 'fx' && !['rewind', 'flash'].includes(a.kind)) err(w, 'fx kind must be "rewind" or "flash".')
       if (a.do === 'stream' && !(a.every > 0)) err(w, 'stream needs every > 0 (seconds between chips).')
       if (a.do === 'set' && !inRecipe) {

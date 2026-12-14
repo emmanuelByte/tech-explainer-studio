@@ -10,6 +10,7 @@ The documents that exist, and nothing else:
 | --- | --- |
 | `docs/PRODUCTION-GUIDE.md` | this: intent, decisions, flow, limits, current state |
 | `docs/NARRATION_GUIDE.md` | how to write a script Emmanuel will approve (Gate A) |
+| `docs/adr/` | decision records: what changed in how videos are made, and why (read them all) |
 | `docs/branding/layerfathom/` | publishing identity, channel link and brand assets |
 | `docs/visual-references/` | the seven references, `BENCHMARK.md` (the quality bar), `TECHNIQUES.md` (what to build next) |
 | `docs/hero-reference/` | the approved caching hero render |
@@ -53,6 +54,10 @@ What he rejected, so never repeat it:
 - **Blender** (too slow, animation off). Do not revive it.
 - Audio with audible cuts between clips (fixed: see section 5).
 - Burned-in captions (he wants the frame for visuals).
+- **Dull, robotic videos** (SSO v1, 2026-12-14): one static layout, state flips
+  instead of motion, no camera, no sound effects, metronomic pauses, a spoken list
+  of ten names. See [ADR 0001](adr/0001-motion-camera-sound.md): camera, fly-ins,
+  impacts, sound, varied rhythm, and lists that name a few.
 
 ## 2. Standing decisions
 
@@ -195,8 +200,8 @@ What the kit cannot do yet (build it when a storyboard needs it, not before):
 - 20 components, 6 recipes, 21 icons (incl. 5 official app logos): see CATALOG.md.
   Techniques still to build are the *build* rows of TECHNIQUES.md (token cards,
   key/value tables with lookup, timer badges, protocol lanes, browser window, ...).
-- Links are straight lines; no elbows or curves. No whole-stage camera (pan or
-  zoom); move and scale actors instead.
+- Links are straight lines; no elbows or curves. The `camera` zooms and pans the
+  whole stage; there is no rotation or per-layer parallax.
 - Coordinates are absolute pixels for one format: a 16:9 version needs its own
   layout.
 - Only Chatterbox is wired (`voice.engine` "kokoro" is refused with a message).

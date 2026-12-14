@@ -16,8 +16,8 @@ Use the official logo files for the real apps; do not redraw them.
 | # | Part | Narration (keyword in braces) | ~s | What we see | Mute-test meaning |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Cold open | Friday. Sarah's last day at Lumen. IT opens the {offboarding list}. | 4 | A checklist slides in with ten real app logos | "Someone is leaving; there's a list" |
-| 2 | Cold open | {Ten apps} to clean up. Slack. Google Workspace. Zoom. Jira. | 4 | Each logo ticked as it is named | "Lots to clean up" |
-| 3 | Cold open | Notion. Figma. Salesforce. Workday. DocuSign. {AWS}. | 4 | More ticks; each app's padlock clicks shut | "Locking each one by hand" |
+| 2 | Cold open | {Ten apps} to clean up. Slack. Zoom. Salesforce… and seven more. | 4 | The grid flies in; Slack and Zoom tick and lock as named, the other seven race through | "Lots to clean up, by hand" |
+| 3 | (merged into 2, 2026-12-14: the list is shortened; approved by Emmanuel, ADR 0001) | | | | |
 | 4 | Cold open | Ten admin panels. Ten logins. {Ten deletions}. | 3 | Counter climbs to 10; admin panels flick past | "Tedious" |
 | 5 | Cold open | They close nine. {Salesforce stays open}. | 3 | Nine padlocks lock grey; Salesforce's stays open, glowing red | "One was missed" |
 | 6 | Cold open | Three months later, her account can still {export every customer}. | 4 | Calendar flips forward; a "customers.csv" file slides out of Salesforce | "Danger: data walking out" |

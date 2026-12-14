@@ -6,7 +6,8 @@ import { Outro } from '../library/brand/Outro'
 import { Background, Caption, Chip, Handwriting, Link } from '../library/overlays'
 import { T, color, easeInOut, lerp, pop, type Pt } from '../library/tokens'
 import { compile, type Plan, type Resolved } from './compile'
-import { actorState, arrivalFlash, linkEnds, linkState, type ActorState } from './state'
+import { actorState, arrivalFlash, cameraState, linkEnds, linkState, type ActorState } from './state'
+import { soundFile } from '../library/sounds'
 import type { NarrationManifest, VideoSpec } from './types'
 
 export interface VideoProps {
@@ -22,6 +23,7 @@ type Stream = Extract<Resolved, { do: 'stream' }>
 type Badge = Extract<Resolved, { do: 'badge' }>
 type Write = Extract<Resolved, { do: 'write' }>
 type Fx = Extract<Resolved, { do: 'fx' }>
+type Sfx = Extract<Resolved, { do: 'sfx' }>
 
 /** Whole-screen effects: a flashback "rewind" (tint, rolling scanlines, ◀◀) or a short flash. */
 const ScreenFx = ({ fx, frame }: { fx: Fx; frame: number }) => {
@@ -88,6 +90,7 @@ export const VideoComposition = ({ spec, narration, dir }: VideoProps) => {
   const frame = useCurrentFrame()
   const plan = usePlan(spec, narration)
   const { fps, width, height } = plan
+  const cam = cameraState(spec, plan, frame)
 
   const ids = Object.keys(spec.actors)
   const states: Record<string, ActorState> = {}
@@ -162,7 +165,8 @@ export const VideoComposition = ({ spec, narration, dir }: VideoProps) => {
         <div style={{ position: 'absolute', top: 56, left: 0, right: 0, textAlign: 'center', color: T.muted, fontSize: 26, letterSpacing: 1, opacity: 0.8 }}>{spec.brand}</div>
       ) : null}
 
-      <svg width={width} height={height} style={{ position: 'absolute', inset: 0 }}>
+      <AbsoluteFill style={{ transformOrigin: '0 0', transform: `translate(${width / 2 - cam.cx * cam.zoom}px, ${height / 2 - cam.cy * cam.zoom}px) scale(${cam.zoom})` }}>
+      <svg width={width} height={height} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
         {Object.keys(spec.links ?? {}).map((id) => {
           const st = linkState(spec, plan, id, frame)
           if (st.draw <= 0) return null
@@ -180,6 +184,7 @@ export const VideoComposition = ({ spec, narration, dir }: VideoProps) => {
       {badges}
       {flashes}
       {layer((z) => z > 0)}
+      </AbsoluteFill>
       {writes}
       {plan.actions.filter((a): a is Fx => a.do === 'fx').map((fx, i) => <ScreenFx key={`fx${i}`} fx={fx} frame={frame} />)}
       {plan.outro && frame >= plan.outro.from ? (
@@ -190,6 +195,13 @@ export const VideoComposition = ({ spec, narration, dir }: VideoProps) => {
         <Caption frame={frame} fps={fps} y={capY} size={capSize} cue={{ from: beat.from, to: beat.to, text: beat.beat.say, key: beat.beat.key, color: beat.beat.keyColor ? color(beat.beat.keyColor) : undefined }} />
       ) : null}
 
+      {plan.actions
+        .filter((a): a is Sfx => a.do === 'sfx')
+        .map((a, i) => (
+          <Sequence key={`sfx${i}`} name={`sfx: ${a.sound}`} from={a.start} durationInFrames={Math.round(fps * 1.5)} layout="none">
+            <Audio src={staticFile(soundFile(a.sound))} volume={a.volume ?? 0.5} />
+          </Sequence>
+        ))}
       {plan.beats.map((b) =>
         b.audio ? (
           <Sequence key={b.id} name={`voice: ${b.id}`} from={b.from} durationInFrames={Math.max(1, (b.audio.endAt ?? b.to - b.from + b.audio.startFrom) - b.audio.startFrom)} layout="none">

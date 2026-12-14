@@ -114,6 +114,12 @@ This is a 45 second script of about 110 words in the style of the approved hero 
 | 11 | Close | Fast reads come from memory. {The database only answers once}. | 4 | Handwritten note: "same question, same answer"; the whole system calm | "Remember the answer, don't ask twice" |
 | 12 | Tease | Next: what happens when the cache {goes down}? | 3 | Redis flickers to grey; chips pile up at the DB | "Uh oh, next time" |
 
+## Lists: name a few
+
+Do not read out a long list. Name two or three items and summarise the rest
+("Slack. Zoom. Salesforce… and seven more."); the picture shows the full set. If one
+item matters later in the story, make it one of the named ones.
+
 ## Checklist before handing to the agent
 
 Tick every item, then give the agent the script file with one line: "Make this video with the studio-video skill. The narration is approved word for word."

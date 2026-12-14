@@ -52,8 +52,15 @@ export function actorState(spec: VideoSpec, plan: Plan, id: string, frame: numbe
   // visibility
   let opacity = a.visible ? 1 : 0
   let appear = a.visible ? 1 : 0
+  let fly: Pt = { x: 0, y: 0 }
   for (const x of mine) {
-    if (x.do === 'enter') {
+    if (x.do === 'enter' && x.from) {
+      // fly in: slide from the offset, fading in over the first third
+      const t = lerp(frame, [x.start, x.end], [0, 1], EASINGS.ease)
+      fly = { x: x.from[0] * (1 - t), y: x.from[1] * (1 - t) }
+      appear = 1
+      opacity = Math.min(1, lerp(frame, [x.start, x.start + (x.end - x.start) / 3], [0, 1]))
+    } else if (x.do === 'enter') {
       appear = x.style === 'fade' ? lerp(frame, [x.start, x.end], [0, 1]) : pop(frame, x.start, plan.fps)
       opacity = x.style === 'fade' ? appear : Math.min(1, appear)
       if (x.style === 'fade') appear = 1
@@ -75,6 +82,13 @@ export function actorState(spec: VideoSpec, plan: Plan, id: string, frame: numbe
   for (const x of mine) {
     if (x.do !== 'pulse') continue
     scale *= 1 + (x.amount ?? 0.08) * Math.max(0, 1 - (frame - x.start) / Math.max(1, x.end - x.start))
+  }
+  pos = { x: pos.x + fly.x, y: pos.y + fly.y }
+  for (const x of mine) {
+    if (x.do !== 'shake' || frame > x.end) continue
+    const t = (frame - x.start) / Math.max(1, x.end - x.start)
+    const amp = (x.amount ?? 14) * (1 - t)
+    pos = { x: pos.x + amp * Math.sin(t * Math.PI * 9), y: pos.y + amp * 0.35 * Math.cos(t * Math.PI * 7) }
   }
 
   const sets = plan.actions.filter((x): x is SetAction => x.do === 'set' && x.target === id)
@@ -155,4 +169,34 @@ export function arrivalFlash(s: Extract<Resolved, { do: 'stream' }>, frame: numb
     if (frame >= a && frame < a + window) return 1 - (frame - a) / window
   }
   return 0
+}
+
+export interface CameraState {
+  zoom: number
+  cx: number
+  cy: number
+}
+
+/** Camera at `frame`: each `camera` action eases from the previous camera to its own. */
+export function cameraState(spec: VideoSpec, plan: Plan, frame: number): CameraState {
+  let cam: CameraState = { zoom: 1, cx: plan.width / 2, cy: plan.height / 2 }
+  for (const a of plan.actions) {
+    if (a.do !== 'camera' || a.start > frame) continue
+    const focus = a.focus ? spec.actors[a.focus] : undefined
+    const goal: CameraState = {
+      zoom: a.zoom ?? cam.zoom,
+      cx: a.center ? a.center[0] : focus ? focus.at[0] : a.zoom === 1 ? plan.width / 2 : cam.cx,
+      cy: a.center ? a.center[1] : focus ? focus.at[1] : a.zoom === 1 ? plan.height / 2 : cam.cy,
+    }
+    const t = lerp(frame, [a.start, a.end], [0, 1], EASINGS.easeInOut)
+    cam = { zoom: cam.zoom + (goal.zoom - cam.zoom) * t, cx: cam.cx + (goal.cx - cam.cx) * t, cy: cam.cy + (goal.cy - cam.cy) * t }
+  }
+  // never show past the stage edge
+  const halfW = plan.width / 2 / cam.zoom
+  const halfH = plan.height / 2 / cam.zoom
+  if (cam.zoom >= 1) {
+    cam.cx = Math.min(plan.width - halfW, Math.max(halfW, cam.cx))
+    cam.cy = Math.min(plan.height - halfH, Math.max(halfH, cam.cy))
+  }
+  return cam
 }

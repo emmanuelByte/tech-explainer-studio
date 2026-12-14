@@ -189,7 +189,7 @@ function expand(actions: Action[], recipes: Record<string, Recipe>, beats: BeatT
     let untilFrame: number | undefined
     switch (a.do) {
       case 'enter':
-        end = start + dur(undefined, MOTION.enter)
+        end = start + dur(a.over, a.from ? 0.55 : MOTION.enter)
         break
       case 'exit':
         end = start + dur(a.over, MOTION.exit)
@@ -225,6 +225,15 @@ function expand(actions: Action[], recipes: Record<string, Recipe>, beats: BeatT
       case 'write':
         untilFrame = a.until === undefined ? total : frameOf(a.until, beats, fps, total, base)
         end = untilFrame
+        break
+      case 'shake':
+        end = start + dur(a.for, 0.35)
+        break
+      case 'camera':
+        end = start + dur(a.over, 0.9)
+        break
+      case 'sfx':
+        end = start + 1
         break
       case 'fx':
         end = start + dur(a.for, a.kind === 'rewind' ? 0.9 : 0.25)

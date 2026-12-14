@@ -36,7 +36,16 @@ export interface VideoSpec {
   /** Burned-in captions. Off by default (the frame is kept for visuals); pass an object to turn them on. */
   captions?: false | { y?: number; size?: number }
   /** Narration engine settings, read by `npm run studio:narrate`. */
-  voice?: { engine?: 'chatterbox' | 'kokoro' | 'none'; voice?: string; worker?: string; speed?: number }
+  voice?: {
+    engine?: 'chatterbox' | 'kokoro' | 'none'
+    voice?: string
+    worker?: string
+    speed?: number
+    /** Chatterbox expressiveness, 0.25..1 (default 0.5; ~0.7 is livelier). Flags --exaggeration / --cfg override. */
+    exaggeration?: number
+    /** Chatterbox pacing guidance (default 0.5; lower is a little faster and freer). */
+    cfg?: number
+  }
   beats: Beat[]
   actors: Record<string, ActorSpec>
   links?: Record<string, LinkSpec>
@@ -104,7 +113,8 @@ interface Timed {
 }
 
 export type Action =
-  | (Timed & { do: 'enter'; target: string; style?: 'pop' | 'fade' })
+  /** `from`: fly in from this offset (px) to the actor's place, e.g. [0, 400] rises from below. */
+  | (Timed & { do: 'enter'; target: string; style?: 'pop' | 'fade'; from?: Vec; over?: number })
   | (Timed & { do: 'exit'; target: string; over?: number })
   | (Timed & { do: 'move'; target: string; to?: Vec; scale?: number; over?: number })
   | (Timed & { do: 'set'; target: string; props: Record<string, unknown>; over?: number; for?: number })
@@ -129,6 +139,16 @@ export type Action =
   | (Timed & { do: 'recipe'; name: string; args?: Record<string, unknown> })
   /** Whole-screen effect: "rewind" (flashback: blue tint, scanlines, ◀◀) or "flash" (a white blink). */
   | (Timed & { do: 'fx'; kind: 'rewind' | 'flash'; for?: number; color?: string })
+  /** A short decaying shake (a slam, an impact). `amount` in px, default 14. */
+  | (Timed & { do: 'shake'; target: string; amount?: number; for?: number })
+  /**
+   * Move the camera over the stage (actors, links, chips; not handwritten titles, fx or the outro).
+   * `zoom` 1 = whole frame. Aim with `center` (stage px) or `focus` (an actor). Eases over `over`
+   * (default 0.9 s) from wherever the camera was. Default camera: zoom 1, centred.
+   */
+  | (Timed & { do: 'camera'; zoom?: number; center?: Vec; focus?: string; over?: number })
+  /** A sound effect from studio/library/sounds (see CATALOG.md). `volume` default 0.5. */
+  | (Timed & { do: 'sfx'; sound: string; volume?: number })
 
 export interface Recipe {
   name: string

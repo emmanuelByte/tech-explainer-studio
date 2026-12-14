@@ -4,50 +4,53 @@
   "outro": true,
   "voice": {
     "engine": "chatterbox",
-    "voice": "baseVoice"
+    "voice": "baseVoice",
+    "exaggeration": 0.7,
+    "cfg": 0.4
   },
   "beats": [
     {
       "id": "lastday",
       "say": "Friday. Sarah's last day at Lumen. IT opens the offboarding list.",
-      "seconds": 4
+      "seconds": 4,
+      "gapAfter": 0.25
     },
     {
       "id": "apps",
-      "say": "Ten apps to clean up. Slack. Google Workspace. Zoom. Jira.",
+      "say": "Ten apps to clean up. Slack. Zoom. Salesforce… and seven more.",
       "seconds": 4,
-      "speak": "Ten apps to clean up. Slack. Google Workspace. Zoom. Jee-ra."
-    },
-    {
-      "id": "more",
-      "say": "Notion. Figma. Salesforce. Workday. DocuSign. AWS.",
-      "seconds": 4,
-      "speak": "Notion. Figma. Salesforce. Workday. Doc-you-sign. A W S."
+      "speak": "Ten apps to clean up. Slack. Zoom. Salesforce... and seven more.",
+      "gapAfter": 0.3
     },
     {
       "id": "tedious",
       "say": "Ten admin panels. Ten logins. Ten deletions.",
-      "seconds": 3
+      "seconds": 3,
+      "gapAfter": 0.2
     },
     {
       "id": "missed",
       "say": "They close nine. Salesforce stays open.",
-      "seconds": 3
+      "seconds": 3,
+      "gapAfter": 0.55
     },
     {
       "id": "leak",
       "say": "Three months later, her account can still export every customer.",
-      "seconds": 4
+      "seconds": 4,
+      "gapAfter": 0.5
     },
     {
       "id": "rewind",
       "say": "It started on her first day.",
-      "seconds": 2
+      "seconds": 2,
+      "gapAfter": 0.2
     },
     {
       "id": "logins",
       "say": "Ten apps. Ten accounts. Ten passwords.",
-      "seconds": 3
+      "seconds": 3,
+      "gapAfter": 0.2
     },
     {
       "id": "sticky",
@@ -57,12 +60,14 @@
     {
       "id": "breach",
       "say": "One breach, and every app is open.",
-      "seconds": 3
+      "seconds": 3,
+      "gapAfter": 0.8
     },
     {
       "id": "turn",
       "say": "Too many doors. Too many keys. What if there was one front door?",
-      "seconds": 5
+      "seconds": 5,
+      "gapAfter": 0.6
     },
     {
       "id": "idp",
@@ -77,18 +82,21 @@
     {
       "id": "once",
       "say": "She signs in there, once, with a code from her phone.",
-      "seconds": 4
+      "seconds": 4,
+      "gapAfter": 0.25
     },
     {
       "id": "pass",
       "say": "The provider hands Slack a signed pass. Slack checks the seal. Her password never touches Slack.",
-      "seconds": 6
+      "seconds": 6,
+      "gapAfter": 0.45
     },
     {
       "id": "knows",
       "say": "Then Jira, Salesforce, Figma. The provider already knows her.",
       "seconds": 4,
-      "speak": "Then Jee-ra, Salesforce, Figma. The provider already knows her."
+      "speak": "Then Jee-ra, Salesforce, Figma. The provider already knows her.",
+      "gapAfter": 0.6
     },
     {
       "id": "tom",
@@ -98,7 +106,8 @@
     {
       "id": "coffee",
       "say": "Slack, Google Workspace and Salesforce are ready before his coffee.",
-      "seconds": 4
+      "seconds": 4,
+      "gapAfter": 0.25
     },
     {
       "id": "teams",
@@ -109,17 +118,20 @@
     {
       "id": "again",
       "say": "Friday again. This time, IT disables one account.",
-      "seconds": 3
+      "seconds": 3,
+      "gapAfter": 0.2
     },
     {
       "id": "closed",
       "say": "All ten apps stop letting her in. Salesforce too.",
-      "seconds": 3
+      "seconds": 3,
+      "gapAfter": 0.6
     },
     {
       "id": "catch",
       "say": "One catch: sessions already open last until their pass expires. So keep passes short.",
-      "seconds": 5
+      "seconds": 5,
+      "gapAfter": 0.5
     },
     {
       "id": "close",
@@ -134,7 +146,7 @@
       "use": "appTile",
       "at": [
         132,
-        1350
+        1260
       ],
       "props": {
         "name": "Slack",
@@ -143,24 +155,11 @@
         "tone": "teal"
       }
     },
-    "t_google": {
-      "use": "appTile",
-      "at": [
-        336,
-        1350
-      ],
-      "props": {
-        "name": "Google Workspace",
-        "logo": "logo-google",
-        "lock": 0,
-        "tone": "teal"
-      }
-    },
     "t_zoom": {
       "use": "appTile",
       "at": [
-        540,
-        1350
+        336,
+        1260
       ],
       "props": {
         "name": "Zoom",
@@ -169,11 +168,37 @@
         "tone": "teal"
       }
     },
-    "t_jira": {
+    "t_sf": {
+      "use": "appTile",
+      "at": [
+        540,
+        1260
+      ],
+      "props": {
+        "name": "Salesforce",
+        "logo": "",
+        "lock": 0,
+        "tone": "teal"
+      }
+    },
+    "t_google": {
       "use": "appTile",
       "at": [
         744,
-        1350
+        1260
+      ],
+      "props": {
+        "name": "Google Workspace",
+        "logo": "logo-google",
+        "lock": 0,
+        "tone": "teal"
+      }
+    },
+    "t_jira": {
+      "use": "appTile",
+      "at": [
+        948,
+        1260
       ],
       "props": {
         "name": "Jira",
@@ -185,8 +210,8 @@
     "t_notion": {
       "use": "appTile",
       "at": [
-        948,
-        1350
+        132,
+        1525
       ],
       "props": {
         "name": "Notion",
@@ -198,8 +223,8 @@
     "t_figma": {
       "use": "appTile",
       "at": [
-        132,
-        1630
+        336,
+        1525
       ],
       "props": {
         "name": "Figma",
@@ -208,24 +233,11 @@
         "tone": "teal"
       }
     },
-    "t_sf": {
-      "use": "appTile",
-      "at": [
-        336,
-        1630
-      ],
-      "props": {
-        "name": "Salesforce",
-        "logo": "",
-        "lock": 0,
-        "tone": "teal"
-      }
-    },
     "t_workday": {
       "use": "appTile",
       "at": [
         540,
-        1630
+        1525
       ],
       "props": {
         "name": "Workday",
@@ -238,7 +250,7 @@
       "use": "appTile",
       "at": [
         744,
-        1630
+        1525
       ],
       "props": {
         "name": "DocuSign",
@@ -251,7 +263,7 @@
       "use": "appTile",
       "at": [
         948,
-        1630
+        1525
       ],
       "props": {
         "name": "AWS",
@@ -298,12 +310,12 @@
         "tint": "amber",
         "rows": [
           "Slack",
-          "Google Workspace",
           "Zoom",
+          "Salesforce",
+          "Google Workspace",
           "Jira",
           "Notion",
           "Figma",
-          "Salesforce",
           "Workday",
           "DocuSign",
           "AWS"
@@ -315,8 +327,8 @@
     "count": {
       "use": "bigNumber",
       "at": [
-        540,
-        1838
+        850,
+        1075
       ],
       "props": {
         "value": 0,
@@ -412,7 +424,7 @@
         600
       ],
       "props": {
-        "title": "Google Workspace sign-in",
+        "title": "Zoom sign-in",
         "lines": [
           "sarah@lumen.co",
           "••••••••"
@@ -428,7 +440,7 @@
         640
       ],
       "props": {
-        "title": "Zoom sign-in",
+        "title": "Salesforce sign-in",
         "lines": [
           "sarah@lumen.co",
           "••••••••"
@@ -444,7 +456,7 @@
         680
       ],
       "props": {
-        "title": "Jira sign-in",
+        "title": "Google Workspace sign-in",
         "lines": [
           "sarah@lumen.co",
           "••••••••"
@@ -460,7 +472,7 @@
         720
       ],
       "props": {
-        "title": "Notion sign-in",
+        "title": "Jira sign-in",
         "lines": [
           "sarah@lumen.co",
           "••••••••"
@@ -476,7 +488,7 @@
         760
       ],
       "props": {
-        "title": "Figma sign-in",
+        "title": "Notion sign-in",
         "lines": [
           "sarah@lumen.co",
           "••••••••"
@@ -492,7 +504,7 @@
         800
       ],
       "props": {
-        "title": "Salesforce sign-in",
+        "title": "Figma sign-in",
         "lines": [
           "sarah@lumen.co",
           "••••••••"
@@ -746,17 +758,6 @@
       "to": "t_slack",
       "color": "teal"
     },
-    "k_google": {
-      "from": "key",
-      "to": "t_google",
-      "color": "amber",
-      "dashed": true
-    },
-    "d_google": {
-      "from": "door",
-      "to": "t_google",
-      "color": "teal"
-    },
     "k_zoom": {
       "from": "key",
       "to": "t_zoom",
@@ -766,6 +767,28 @@
     "d_zoom": {
       "from": "door",
       "to": "t_zoom",
+      "color": "teal"
+    },
+    "k_sf": {
+      "from": "key",
+      "to": "t_sf",
+      "color": "amber",
+      "dashed": true
+    },
+    "d_sf": {
+      "from": "door",
+      "to": "t_sf",
+      "color": "teal"
+    },
+    "k_google": {
+      "from": "key",
+      "to": "t_google",
+      "color": "amber",
+      "dashed": true
+    },
+    "d_google": {
+      "from": "door",
+      "to": "t_google",
       "color": "teal"
     },
     "k_jira": {
@@ -799,17 +822,6 @@
     "d_figma": {
       "from": "door",
       "to": "t_figma",
-      "color": "teal"
-    },
-    "k_sf": {
-      "from": "key",
-      "to": "t_sf",
-      "color": "amber",
-      "dashed": true
-    },
-    "d_sf": {
-      "from": "door",
-      "to": "t_sf",
       "color": "teal"
     },
     "k_workday": {
@@ -898,36 +910,108 @@
       "until": "rewind"
     },
     {
+      "at": 0,
+      "do": "camera",
+      "zoom": 1.12,
+      "center": [
+        540,
+        700
+      ],
+      "over": 0.1
+    },
+    {
       "at": "lastday",
       "do": "enter",
-      "target": "sarah"
+      "target": "sarah",
+      "from": [
+        -520,
+        0
+      ]
+    },
+    {
+      "at": "lastday",
+      "do": "sfx",
+      "sound": "whoosh",
+      "volume": 0.35
     },
     {
       "at": "lastday+0.3",
       "do": "enter",
-      "target": "cal"
+      "target": "cal",
+      "from": [
+        520,
+        0
+      ]
     },
     {
-      "at": "lastday+0.6",
-      "do": "enter",
-      "targets": [
-        "t_slack",
-        "t_google",
-        "t_zoom",
-        "t_jira",
-        "t_notion",
-        "t_figma",
-        "t_sf",
-        "t_workday",
-        "t_docusign",
-        "t_aws"
-      ],
-      "stagger": 0.06
+      "at": "lastday/Friday+0.05",
+      "do": "pulse",
+      "target": "cal",
+      "amount": 0.12
+    },
+    {
+      "at": "lastday+0.35",
+      "do": "sfx",
+      "sound": "pop",
+      "volume": 0.4
     },
     {
       "at": "lastday/offboarding",
       "do": "enter",
-      "target": "offboard"
+      "target": "offboard",
+      "from": [
+        0,
+        700
+      ]
+    },
+    {
+      "at": "lastday/offboarding",
+      "do": "sfx",
+      "sound": "whoosh",
+      "volume": 0.4
+    },
+    {
+      "at": "lastday/offboarding",
+      "do": "camera",
+      "zoom": 1.3,
+      "center": [
+        540,
+        760
+      ],
+      "over": 1.0
+    },
+    {
+      "at": "apps",
+      "do": "camera",
+      "zoom": 1,
+      "over": 0.7
+    },
+    {
+      "at": "apps/Ten",
+      "do": "enter",
+      "targets": [
+        "t_slack",
+        "t_zoom",
+        "t_sf",
+        "t_google",
+        "t_jira",
+        "t_notion",
+        "t_figma",
+        "t_workday",
+        "t_docusign",
+        "t_aws"
+      ],
+      "stagger": 0.05,
+      "from": [
+        0,
+        520
+      ]
+    },
+    {
+      "at": "apps/Ten",
+      "do": "sfx",
+      "sound": "whoosh",
+      "volume": 0.4
     },
     {
       "at": "apps/Slack",
@@ -936,13 +1020,19 @@
       "props": {
         "checked": 1
       },
-      "over": 0.15
+      "over": 0.12
     },
     {
       "at": "apps/Slack",
       "do": "pulse",
       "target": "t_slack",
-      "amount": 0.1
+      "amount": 0.14
+    },
+    {
+      "at": "apps/Slack",
+      "do": "sfx",
+      "sound": "click",
+      "volume": 0.5
     },
     {
       "at": "apps/Slack+0.15",
@@ -952,47 +1042,34 @@
         "lock": 1,
         "tone": "grey"
       },
-      "over": 0.3
+      "over": 0.2
     },
     {
-      "at": "apps/Google",
+      "at": "apps/Slack+0.15",
+      "do": "sfx",
+      "sound": "lock",
+      "volume": 0.35
+    },
+    {
+      "at": "apps/Zoom",
       "do": "set",
       "target": "offboard",
       "props": {
         "checked": 2
       },
-      "over": 0.15
-    },
-    {
-      "at": "apps/Google",
-      "do": "pulse",
-      "target": "t_google",
-      "amount": 0.1
-    },
-    {
-      "at": "apps/Google+0.15",
-      "do": "set",
-      "target": "t_google",
-      "props": {
-        "lock": 1,
-        "tone": "grey"
-      },
-      "over": 0.3
-    },
-    {
-      "at": "apps/Zoom",
-      "do": "set",
-      "target": "offboard",
-      "props": {
-        "checked": 3
-      },
-      "over": 0.15
+      "over": 0.12
     },
     {
       "at": "apps/Zoom",
       "do": "pulse",
       "target": "t_zoom",
-      "amount": 0.1
+      "amount": 0.14
+    },
+    {
+      "at": "apps/Zoom",
+      "do": "sfx",
+      "sound": "click",
+      "volume": 0.5
     },
     {
       "at": "apps/Zoom+0.15",
@@ -1002,177 +1079,272 @@
         "lock": 1,
         "tone": "grey"
       },
-      "over": 0.3
+      "over": 0.2
     },
     {
-      "at": "apps/Jira",
+      "at": "apps/Zoom+0.15",
+      "do": "sfx",
+      "sound": "lock",
+      "volume": 0.35
+    },
+    {
+      "at": "apps/Salesforce",
+      "do": "set",
+      "target": "offboard",
+      "props": {
+        "checked": 3
+      },
+      "over": 0.12
+    },
+    {
+      "at": "apps/Salesforce",
+      "do": "pulse",
+      "target": "t_sf",
+      "amount": 0.14
+    },
+    {
+      "at": "apps/Salesforce",
+      "do": "sfx",
+      "sound": "click",
+      "volume": 0.5
+    },
+    {
+      "at": "apps/seven+0.00",
       "do": "set",
       "target": "offboard",
       "props": {
         "checked": 4
       },
-      "over": 0.15
+      "over": 0.08
     },
     {
-      "at": "apps/Jira",
-      "do": "pulse",
-      "target": "t_jira",
-      "amount": 0.1
-    },
-    {
-      "at": "apps/Jira+0.15",
+      "at": "apps/seven+0.00",
       "do": "set",
-      "target": "t_jira",
+      "target": "t_google",
       "props": {
         "lock": 1,
         "tone": "grey"
       },
-      "over": 0.3
+      "over": 0.15
     },
     {
-      "at": "more/Notion",
+      "at": "apps/seven+0.00",
+      "do": "pulse",
+      "target": "t_google",
+      "amount": 0.1
+    },
+    {
+      "at": "apps/seven+0.00",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.4
+    },
+    {
+      "at": "apps/seven+0.11",
       "do": "set",
       "target": "offboard",
       "props": {
         "checked": 5
       },
-      "over": 0.15
+      "over": 0.08
     },
     {
-      "at": "more/Notion",
-      "do": "pulse",
-      "target": "t_notion",
-      "amount": 0.1
-    },
-    {
-      "at": "more/Notion+0.15",
+      "at": "apps/seven+0.11",
       "do": "set",
-      "target": "t_notion",
+      "target": "t_jira",
       "props": {
         "lock": 1,
         "tone": "grey"
       },
-      "over": 0.3
+      "over": 0.15
     },
     {
-      "at": "more/Figma",
+      "at": "apps/seven+0.11",
+      "do": "pulse",
+      "target": "t_jira",
+      "amount": 0.1
+    },
+    {
+      "at": "apps/seven+0.11",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.4
+    },
+    {
+      "at": "apps/seven+0.22",
       "do": "set",
       "target": "offboard",
       "props": {
         "checked": 6
       },
-      "over": 0.15
+      "over": 0.08
     },
     {
-      "at": "more/Figma",
-      "do": "pulse",
-      "target": "t_figma",
-      "amount": 0.1
-    },
-    {
-      "at": "more/Figma+0.15",
+      "at": "apps/seven+0.22",
       "do": "set",
-      "target": "t_figma",
+      "target": "t_notion",
       "props": {
         "lock": 1,
         "tone": "grey"
       },
-      "over": 0.3
+      "over": 0.15
     },
     {
-      "at": "more/Salesforce",
+      "at": "apps/seven+0.22",
+      "do": "pulse",
+      "target": "t_notion",
+      "amount": 0.1
+    },
+    {
+      "at": "apps/seven+0.22",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.4
+    },
+    {
+      "at": "apps/seven+0.33",
       "do": "set",
       "target": "offboard",
       "props": {
         "checked": 7
       },
+      "over": 0.08
+    },
+    {
+      "at": "apps/seven+0.33",
+      "do": "set",
+      "target": "t_figma",
+      "props": {
+        "lock": 1,
+        "tone": "grey"
+      },
       "over": 0.15
     },
     {
-      "at": "more/Salesforce",
+      "at": "apps/seven+0.33",
       "do": "pulse",
-      "target": "t_sf",
+      "target": "t_figma",
       "amount": 0.1
     },
     {
-      "at": "more/Workday",
+      "at": "apps/seven+0.33",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.4
+    },
+    {
+      "at": "apps/seven+0.44",
       "do": "set",
       "target": "offboard",
       "props": {
         "checked": 8
       },
-      "over": 0.15
+      "over": 0.08
     },
     {
-      "at": "more/Workday",
-      "do": "pulse",
-      "target": "t_workday",
-      "amount": 0.1
-    },
-    {
-      "at": "more/Workday+0.15",
+      "at": "apps/seven+0.44",
       "do": "set",
       "target": "t_workday",
       "props": {
         "lock": 1,
         "tone": "grey"
       },
-      "over": 0.3
+      "over": 0.15
     },
     {
-      "at": "more/DocuSign",
+      "at": "apps/seven+0.44",
+      "do": "pulse",
+      "target": "t_workday",
+      "amount": 0.1
+    },
+    {
+      "at": "apps/seven+0.44",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.4
+    },
+    {
+      "at": "apps/seven+0.55",
       "do": "set",
       "target": "offboard",
       "props": {
         "checked": 9
       },
-      "over": 0.15
+      "over": 0.08
     },
     {
-      "at": "more/DocuSign",
-      "do": "pulse",
-      "target": "t_docusign",
-      "amount": 0.1
-    },
-    {
-      "at": "more/DocuSign+0.15",
+      "at": "apps/seven+0.55",
       "do": "set",
       "target": "t_docusign",
       "props": {
         "lock": 1,
         "tone": "grey"
       },
-      "over": 0.3
+      "over": 0.15
     },
     {
-      "at": "more/AWS",
+      "at": "apps/seven+0.55",
+      "do": "pulse",
+      "target": "t_docusign",
+      "amount": 0.1
+    },
+    {
+      "at": "apps/seven+0.55",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.4
+    },
+    {
+      "at": "apps/seven+0.66",
       "do": "set",
       "target": "offboard",
       "props": {
         "checked": 10
       },
-      "over": 0.15
+      "over": 0.08
     },
     {
-      "at": "more/AWS",
-      "do": "pulse",
-      "target": "t_aws",
-      "amount": 0.1
-    },
-    {
-      "at": "more/AWS+0.15",
+      "at": "apps/seven+0.66",
       "do": "set",
       "target": "t_aws",
       "props": {
         "lock": 1,
         "tone": "grey"
       },
-      "over": 0.3
+      "over": 0.15
+    },
+    {
+      "at": "apps/seven+0.66",
+      "do": "pulse",
+      "target": "t_aws",
+      "amount": 0.1
+    },
+    {
+      "at": "apps/seven+0.66",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.4
+    },
+    {
+      "at": "tedious",
+      "do": "camera",
+      "zoom": 1.15,
+      "center": [
+        640,
+        800
+      ],
+      "over": 0.6
     },
     {
       "at": "tedious",
       "do": "enter",
       "target": "count"
+    },
+    {
+      "at": "tedious",
+      "do": "sfx",
+      "sound": "pop",
+      "volume": 0.35
     },
     {
       "at": "tedious",
@@ -1188,7 +1360,23 @@
       "at": "tedious/panels",
       "do": "enter",
       "target": "adm0",
-      "style": "pop"
+      "from": [
+        420,
+        0
+      ],
+      "over": 0.3
+    },
+    {
+      "at": "tedious/panels",
+      "do": "sfx",
+      "sound": "click",
+      "volume": 0.55
+    },
+    {
+      "at": "tedious/panels+0.3",
+      "do": "shake",
+      "target": "adm0",
+      "amount": 8
     },
     {
       "at": "tedious/panels+0.9",
@@ -1200,7 +1388,23 @@
       "at": "tedious/logins",
       "do": "enter",
       "target": "adm1",
-      "style": "pop"
+      "from": [
+        420,
+        0
+      ],
+      "over": 0.3
+    },
+    {
+      "at": "tedious/logins",
+      "do": "sfx",
+      "sound": "click",
+      "volume": 0.55
+    },
+    {
+      "at": "tedious/logins+0.3",
+      "do": "shake",
+      "target": "adm1",
+      "amount": 8
     },
     {
       "at": "tedious/logins+0.9",
@@ -1212,7 +1416,23 @@
       "at": "tedious/deletions",
       "do": "enter",
       "target": "adm2",
-      "style": "pop"
+      "from": [
+        420,
+        0
+      ],
+      "over": 0.3
+    },
+    {
+      "at": "tedious/deletions",
+      "do": "sfx",
+      "sound": "click",
+      "volume": 0.55
+    },
+    {
+      "at": "tedious/deletions+0.3",
+      "do": "shake",
+      "target": "adm2",
+      "amount": 8
     },
     {
       "at": "tedious:end",
@@ -1221,17 +1441,30 @@
       "over": 0.25
     },
     {
-      "at": "missed",
+      "at": "missed/nine",
       "do": "pulse",
       "target": "offboard",
-      "amount": 0.03
+      "amount": 0.04
+    },
+    {
+      "at": "missed/Salesforce-0.3",
+      "do": "camera",
+      "zoom": 1.8,
+      "focus": "t_sf",
+      "over": 0.6
+    },
+    {
+      "at": "missed/Salesforce-0.3",
+      "do": "sfx",
+      "sound": "whoosh",
+      "volume": 0.3
     },
     {
       "at": "missed/Salesforce",
       "do": "set",
       "target": "offboard",
       "props": {
-        "failed": 6
+        "failed": 2
       }
     },
     {
@@ -1245,9 +1478,15 @@
     },
     {
       "at": "missed/Salesforce",
-      "do": "pulse",
+      "do": "shake",
       "target": "t_sf",
-      "amount": 0.14
+      "amount": 16
+    },
+    {
+      "at": "missed/Salesforce",
+      "do": "sfx",
+      "sound": "alarm",
+      "volume": 0.45
     },
     {
       "at": "missed/Salesforce+0.3",
@@ -1260,6 +1499,12 @@
         -128
       ],
       "until": "rewind"
+    },
+    {
+      "at": "leak",
+      "do": "camera",
+      "zoom": 1,
+      "over": 0.7
     },
     {
       "at": "leak",
@@ -1285,7 +1530,13 @@
       "at": "leak",
       "do": "pulse",
       "target": "cal",
-      "amount": 0.12
+      "amount": 0.16
+    },
+    {
+      "at": "leak",
+      "do": "sfx",
+      "sound": "whoosh",
+      "volume": 0.35
     },
     {
       "at": "leak+0.2",
@@ -1298,7 +1549,27 @@
     {
       "at": "leak+0.4",
       "do": "enter",
-      "target": "laptop"
+      "target": "laptop",
+      "from": [
+        0,
+        -400
+      ]
+    },
+    {
+      "at": "leak+0.4",
+      "do": "sfx",
+      "sound": "pop",
+      "volume": 0.35
+    },
+    {
+      "at": "leak/export-0.2",
+      "do": "camera",
+      "zoom": 1.3,
+      "center": [
+        540,
+        1000
+      ],
+      "over": 0.8
     },
     {
       "at": "leak/export",
@@ -1306,15 +1577,39 @@
       "link": "laptopLink",
       "label": "customers.csv",
       "color": "red",
-      "every": 0.45,
-      "until": "leak:end-0.6",
-      "over": 0.9
+      "every": 0.3,
+      "until": "leak:end-0.4",
+      "over": 0.8
+    },
+    {
+      "at": "leak/customer",
+      "do": "shake",
+      "target": "laptop",
+      "amount": 8
+    },
+    {
+      "at": "leak/customer",
+      "do": "sfx",
+      "sound": "alarm",
+      "volume": 0.35
+    },
+    {
+      "at": "rewind",
+      "do": "camera",
+      "zoom": 1,
+      "over": 0.5
     },
     {
       "at": "rewind",
       "do": "fx",
       "kind": "rewind",
       "for": 1.2
+    },
+    {
+      "at": "rewind",
+      "do": "sfx",
+      "sound": "rewind",
+      "volume": 0.5
     },
     {
       "at": "rewind",
@@ -1359,12 +1654,12 @@
       "do": "set",
       "targets": [
         "t_slack",
-        "t_google",
         "t_zoom",
+        "t_sf",
+        "t_google",
         "t_jira",
         "t_notion",
         "t_figma",
-        "t_sf",
         "t_workday",
         "t_docusign",
         "t_aws"
@@ -1375,6 +1670,16 @@
         "glow": ""
       },
       "stagger": 0.04
+    },
+    {
+      "at": "logins",
+      "do": "camera",
+      "zoom": 1.15,
+      "center": [
+        540,
+        820
+      ],
+      "over": 0.8
     },
     {
       "at": "logins",
@@ -1391,7 +1696,72 @@
         "login8",
         "login9"
       ],
-      "stagger": 0.2
+      "stagger": 0.17,
+      "from": [
+        600,
+        0
+      ],
+      "over": 0.35
+    },
+    {
+      "at": "logins+0.00",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.35
+    },
+    {
+      "at": "logins+0.17",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.35
+    },
+    {
+      "at": "logins+0.34",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.35
+    },
+    {
+      "at": "logins+0.51",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.35
+    },
+    {
+      "at": "logins+0.68",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.35
+    },
+    {
+      "at": "logins+0.85",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.35
+    },
+    {
+      "at": "logins+1.02",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.35
+    },
+    {
+      "at": "logins+1.19",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.35
+    },
+    {
+      "at": "logins+1.36",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.35
+    },
+    {
+      "at": "logins+1.53",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.35
     },
     {
       "at": "logins/passwords",
@@ -1407,6 +1777,12 @@
       "at": "logins/passwords",
       "do": "enter",
       "target": "count"
+    },
+    {
+      "at": "logins/passwords",
+      "do": "sfx",
+      "sound": "pop",
+      "volume": 0.4
     },
     {
       "at": "sticky",
@@ -1428,7 +1804,37 @@
     {
       "at": "sticky/sticky",
       "do": "enter",
-      "target": "sticky"
+      "target": "sticky",
+      "from": [
+        300,
+        -500
+      ],
+      "over": 0.35
+    },
+    {
+      "at": "sticky/sticky+0.3",
+      "do": "sfx",
+      "sound": "slam",
+      "volume": 0.45
+    },
+    {
+      "at": "sticky/sticky+0.35",
+      "do": "shake",
+      "target": "sticky",
+      "amount": 12
+    },
+    {
+      "at": "sticky/sticky",
+      "do": "camera",
+      "zoom": 1.45,
+      "focus": "sticky",
+      "over": 0.6
+    },
+    {
+      "at": "sticky/worse",
+      "do": "camera",
+      "zoom": 1,
+      "over": 0.7
     },
     {
       "at": "sticky/worse",
@@ -1436,16 +1842,22 @@
       "target": "key"
     },
     {
+      "at": "sticky/worse",
+      "do": "sfx",
+      "sound": "pop",
+      "volume": 0.4
+    },
+    {
       "at": "sticky/everywhere",
       "do": "send",
       "links": [
         "k_slack",
-        "k_google",
         "k_zoom",
+        "k_sf",
+        "k_google",
         "k_jira",
         "k_notion",
         "k_figma",
-        "k_sf",
         "k_workday",
         "k_docusign",
         "k_aws"
@@ -1457,12 +1869,30 @@
       "scale": 0.7
     },
     {
+      "at": "sticky/everywhere",
+      "do": "sfx",
+      "sound": "whoosh",
+      "volume": 0.35
+    },
+    {
       "at": "breach",
       "do": "set",
       "target": "key",
       "props": {
         "tint": "red"
       }
+    },
+    {
+      "at": "breach",
+      "do": "shake",
+      "target": "key",
+      "amount": 14
+    },
+    {
+      "at": "breach",
+      "do": "sfx",
+      "sound": "alarm",
+      "volume": 0.45
     },
     {
       "at": "breach",
@@ -1477,12 +1907,12 @@
       "do": "send",
       "links": [
         "k_slack",
-        "k_google",
         "k_zoom",
+        "k_sf",
+        "k_google",
         "k_jira",
         "k_notion",
         "k_figma",
-        "k_sf",
         "k_workday",
         "k_docusign",
         "k_aws"
@@ -1498,12 +1928,12 @@
       "do": "set",
       "targets": [
         "t_slack",
-        "t_google",
         "t_zoom",
+        "t_sf",
+        "t_google",
         "t_jira",
         "t_notion",
         "t_figma",
-        "t_sf",
         "t_workday",
         "t_docusign",
         "t_aws"
@@ -1512,7 +1942,31 @@
         "tone": "red",
         "glow": "red"
       },
-      "stagger": 0.04
+      "stagger": 0.05
+    },
+    {
+      "at": "breach/every+0.6",
+      "do": "shake",
+      "targets": [
+        "t_slack",
+        "t_zoom",
+        "t_sf",
+        "t_google",
+        "t_jira",
+        "t_notion",
+        "t_figma",
+        "t_workday",
+        "t_docusign",
+        "t_aws"
+      ],
+      "stagger": 0.05,
+      "amount": 10
+    },
+    {
+      "at": "breach/open",
+      "do": "sfx",
+      "sound": "slam",
+      "volume": 0.4
     },
     {
       "at": "turn",
@@ -1529,12 +1983,12 @@
       "do": "set",
       "targets": [
         "t_slack",
-        "t_google",
         "t_zoom",
+        "t_sf",
+        "t_google",
         "t_jira",
         "t_notion",
         "t_figma",
-        "t_sf",
         "t_workday",
         "t_docusign",
         "t_aws"
@@ -1546,6 +2000,22 @@
       },
       "stagger": 0.03,
       "over": 0.5
+    },
+    {
+      "at": "turn/doors",
+      "do": "camera",
+      "zoom": 1.2,
+      "center": [
+        540,
+        1390
+      ],
+      "over": 0.8
+    },
+    {
+      "at": "turn/front-0.2",
+      "do": "camera",
+      "zoom": 1,
+      "over": 0.8
     },
     {
       "at": "turn/front",
@@ -1563,25 +2033,42 @@
     {
       "at": "turn/front",
       "do": "enter",
-      "target": "door"
+      "target": "door",
+      "from": [
+        0,
+        420
+      ],
+      "over": 0.7
+    },
+    {
+      "at": "turn/front-0.6",
+      "do": "sfx",
+      "sound": "swell",
+      "volume": 0.4
     },
     {
       "at": "idp/identity",
       "do": "pulse",
       "target": "door",
-      "amount": 0.08
+      "amount": 0.1
+    },
+    {
+      "at": "idp/identity",
+      "do": "sfx",
+      "sound": "ding",
+      "volume": 0.35
     },
     {
       "at": "idp/identity",
       "do": "draw",
       "links": [
         "d_slack",
-        "d_google",
         "d_zoom",
+        "d_sf",
+        "d_google",
         "d_jira",
         "d_notion",
         "d_figma",
-        "d_sf",
         "d_workday",
         "d_docusign",
         "d_aws"
@@ -1593,12 +2080,12 @@
       "do": "set",
       "targets": [
         "t_slack",
-        "t_google",
         "t_zoom",
+        "t_sf",
+        "t_google",
         "t_jira",
         "t_notion",
         "t_figma",
-        "t_sf",
         "t_workday",
         "t_docusign",
         "t_aws"
@@ -1610,10 +2097,70 @@
       "over": 0.4
     },
     {
+      "at": "idp/identity+0.00",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.25
+    },
+    {
+      "at": "idp/identity+0.09",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.25
+    },
+    {
+      "at": "idp/identity+0.18",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.25
+    },
+    {
+      "at": "idp/identity+0.27",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.25
+    },
+    {
+      "at": "idp/identity+0.36",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.25
+    },
+    {
+      "at": "idp/identity+0.45",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.25
+    },
+    {
+      "at": "idp/identity+0.54",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.25
+    },
+    {
+      "at": "idp/identity+0.63",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.25
+    },
+    {
+      "at": "idp/identity+0.72",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.25
+    },
+    {
+      "at": "idp/identity+0.81",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.25
+    },
+    {
       "at": "idp/every",
       "do": "pulse",
       "target": "door",
-      "amount": 0.06
+      "amount": 0.08
     },
     {
       "at": "redirect",
@@ -1626,13 +2173,39 @@
     {
       "at": "redirect",
       "do": "enter",
-      "target": "phone"
+      "target": "phone",
+      "from": [
+        -500,
+        0
+      ]
+    },
+    {
+      "at": "redirect",
+      "do": "sfx",
+      "sound": "whoosh",
+      "volume": 0.4
+    },
+    {
+      "at": "redirect",
+      "do": "camera",
+      "zoom": 1.25,
+      "center": [
+        420,
+        900
+      ],
+      "over": 0.8
     },
     {
       "at": "redirect/Slack",
       "do": "pulse",
       "target": "t_slack",
-      "amount": 0.1
+      "amount": 0.12
+    },
+    {
+      "at": "redirect/Slack",
+      "do": "sfx",
+      "sound": "click",
+      "volume": 0.4
     },
     {
       "at": "redirect/sends",
@@ -1655,6 +2228,16 @@
       "over": 0.4
     },
     {
+      "at": "once",
+      "do": "camera",
+      "zoom": 1.9,
+      "center": [
+        270,
+        905
+      ],
+      "over": 0.7
+    },
+    {
       "at": "once/once",
       "do": "set",
       "target": "phone",
@@ -1674,12 +2257,54 @@
       "easing": "linear"
     },
     {
+      "at": "once/code+0.00",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.4
+    },
+    {
+      "at": "once/code+0.18",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.4
+    },
+    {
+      "at": "once/code+0.36",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.4
+    },
+    {
+      "at": "once/code+0.54",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.4
+    },
+    {
+      "at": "once/code+0.72",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.4
+    },
+    {
+      "at": "once/code+0.90",
+      "do": "sfx",
+      "sound": "tick",
+      "volume": 0.4
+    },
+    {
       "at": "once:end-0.7",
       "do": "set",
       "target": "phone",
       "props": {
         "codeDone": true
       }
+    },
+    {
+      "at": "once:end-0.7",
+      "do": "sfx",
+      "sound": "ding",
+      "volume": 0.45
     },
     {
       "at": "once:end-0.7",
@@ -1697,8 +2322,18 @@
     },
     {
       "at": "pass",
+      "do": "camera",
+      "zoom": 1,
+      "over": 0.8
+    },
+    {
+      "at": "pass",
       "do": "enter",
-      "target": "slackCheck"
+      "target": "slackCheck",
+      "from": [
+        400,
+        0
+      ]
     },
     {
       "at": "pass/signed",
@@ -1707,6 +2342,12 @@
       "label": "signed pass ✓",
       "color": "teal",
       "over": 0.9
+    },
+    {
+      "at": "pass/signed",
+      "do": "sfx",
+      "sound": "whoosh",
+      "volume": 0.35
     },
     {
       "at": "pass/checks",
@@ -1718,6 +2359,18 @@
         "tone": "teal"
       },
       "over": 0.9
+    },
+    {
+      "at": "pass/checks+0.9",
+      "do": "sfx",
+      "sound": "stamp",
+      "volume": 0.5
+    },
+    {
+      "at": "pass/checks+0.9",
+      "do": "shake",
+      "target": "slackCheck",
+      "amount": 6
     },
     {
       "at": "pass/checks+0.9",
@@ -1767,7 +2420,13 @@
       "at": "knows/Jira+0.5",
       "do": "pulse",
       "target": "t_jira",
-      "amount": 0.1
+      "amount": 0.14
+    },
+    {
+      "at": "knows/Jira+0.5",
+      "do": "sfx",
+      "sound": "pop",
+      "volume": 0.4
     },
     {
       "at": "knows/Salesforce",
@@ -1790,7 +2449,13 @@
       "at": "knows/Salesforce+0.5",
       "do": "pulse",
       "target": "t_sf",
-      "amount": 0.1
+      "amount": 0.14
+    },
+    {
+      "at": "knows/Salesforce+0.5",
+      "do": "sfx",
+      "sound": "pop",
+      "volume": 0.4
     },
     {
       "at": "knows/Figma",
@@ -1813,7 +2478,13 @@
       "at": "knows/Figma+0.5",
       "do": "pulse",
       "target": "t_figma",
-      "amount": 0.1
+      "amount": 0.14
+    },
+    {
+      "at": "knows/Figma+0.5",
+      "do": "sfx",
+      "sound": "pop",
+      "volume": 0.4
     },
     {
       "at": "knows/already",
@@ -1830,7 +2501,13 @@
       "at": "knows/already+0.8",
       "do": "pulse",
       "target": "count",
-      "amount": 0.15
+      "amount": 0.2
+    },
+    {
+      "at": "knows/already+0.8",
+      "do": "sfx",
+      "sound": "chime",
+      "volume": 0.4
     },
     {
       "at": "tom",
@@ -1860,12 +2537,12 @@
       "do": "set",
       "targets": [
         "t_slack",
-        "t_google",
         "t_zoom",
+        "t_sf",
+        "t_google",
         "t_jira",
         "t_notion",
         "t_figma",
-        "t_sf",
         "t_workday",
         "t_docusign",
         "t_aws"
@@ -1898,7 +2575,13 @@
       "at": "tom",
       "do": "pulse",
       "target": "cal",
-      "amount": 0.12
+      "amount": 0.16
+    },
+    {
+      "at": "tom",
+      "do": "sfx",
+      "sound": "whoosh",
+      "volume": 0.35
     },
     {
       "at": "tom",
@@ -1918,7 +2601,27 @@
     {
       "at": "tom/Tom",
       "do": "enter",
-      "target": "tom"
+      "target": "tom",
+      "from": [
+        -520,
+        0
+      ]
+    },
+    {
+      "at": "tom/Tom",
+      "do": "sfx",
+      "sound": "pop",
+      "volume": 0.4
+    },
+    {
+      "at": "tom/Tom",
+      "do": "camera",
+      "zoom": 1.3,
+      "center": [
+        540,
+        620
+      ],
+      "over": 0.8
     },
     {
       "at": "tom/account",
@@ -1929,7 +2632,7 @@
       "at": "tom/account",
       "do": "pulse",
       "target": "door",
-      "amount": 0.05
+      "amount": 0.06
     },
     {
       "at": "tom/Sales#2",
@@ -1943,11 +2646,27 @@
     },
     {
       "at": "tom/Sales#2",
+      "do": "sfx",
+      "sound": "click",
+      "volume": 0.4
+    },
+    {
+      "at": "tom/Sales#2",
       "do": "set",
       "target": "tom",
       "props": {
         "group": "Sales"
       }
+    },
+    {
+      "at": "coffee",
+      "do": "camera",
+      "zoom": 1.15,
+      "center": [
+        540,
+        1085
+      ],
+      "over": 0.7
     },
     {
       "at": "coffee/Slack",
@@ -1967,6 +2686,18 @@
       }
     },
     {
+      "at": "coffee/Slack+0.5",
+      "do": "pulse",
+      "target": "t_slack",
+      "amount": 0.14
+    },
+    {
+      "at": "coffee/Slack+0.5",
+      "do": "sfx",
+      "sound": "pop",
+      "volume": 0.35
+    },
+    {
       "at": "coffee/Google",
       "do": "send",
       "link": "d_google",
@@ -1982,6 +2713,18 @@
       "props": {
         "glow": "blue"
       }
+    },
+    {
+      "at": "coffee/Google+0.5",
+      "do": "pulse",
+      "target": "t_google",
+      "amount": 0.14
+    },
+    {
+      "at": "coffee/Google+0.5",
+      "do": "sfx",
+      "sound": "pop",
+      "volume": 0.35
     },
     {
       "at": "coffee/Salesforce",
@@ -2001,9 +2744,37 @@
       }
     },
     {
+      "at": "coffee/Salesforce+0.5",
+      "do": "pulse",
+      "target": "t_sf",
+      "amount": 0.14
+    },
+    {
+      "at": "coffee/Salesforce+0.5",
+      "do": "sfx",
+      "sound": "pop",
+      "volume": 0.35
+    },
+    {
       "at": "coffee/coffee",
       "do": "enter",
-      "target": "coffee"
+      "target": "coffee",
+      "from": [
+        0,
+        -300
+      ]
+    },
+    {
+      "at": "coffee/coffee",
+      "do": "sfx",
+      "sound": "ding",
+      "volume": 0.4
+    },
+    {
+      "at": "teams",
+      "do": "camera",
+      "zoom": 1,
+      "over": 0.8
     },
     {
       "at": "teams/Engineering",
@@ -2014,6 +2785,12 @@
       "at": "teams/Engineering",
       "do": "draw",
       "link": "engDoor"
+    },
+    {
+      "at": "teams/Engineering",
+      "do": "sfx",
+      "sound": "click",
+      "volume": 0.4
     },
     {
       "at": "teams/Jira",
@@ -2039,6 +2816,16 @@
       "stagger": 0.25
     },
     {
+      "at": "teams/Jira",
+      "do": "pulse",
+      "targets": [
+        "t_jira",
+        "t_aws"
+      ],
+      "stagger": 0.25,
+      "amount": 0.12
+    },
+    {
       "at": "teams/Finance",
       "do": "enter",
       "target": "fin"
@@ -2047,6 +2834,12 @@
       "at": "teams/Finance",
       "do": "draw",
       "link": "finDoor"
+    },
+    {
+      "at": "teams/Finance",
+      "do": "sfx",
+      "sound": "click",
+      "volume": 0.4
     },
     {
       "at": "teams/Workday",
@@ -2064,10 +2857,22 @@
       }
     },
     {
+      "at": "teams/Workday",
+      "do": "pulse",
+      "target": "t_workday",
+      "amount": 0.12
+    },
+    {
       "at": "teams/Every",
       "do": "pulse",
       "target": "door",
-      "amount": 0.08
+      "amount": 0.1
+    },
+    {
+      "at": "teams/Every",
+      "do": "sfx",
+      "sound": "ding",
+      "volume": 0.35
     },
     {
       "at": "again",
@@ -2087,12 +2892,12 @@
       "do": "set",
       "targets": [
         "t_slack",
-        "t_google",
         "t_zoom",
+        "t_sf",
+        "t_google",
         "t_jira",
         "t_notion",
         "t_figma",
-        "t_sf",
         "t_workday",
         "t_docusign",
         "t_aws"
@@ -2120,7 +2925,13 @@
       "at": "again",
       "do": "pulse",
       "target": "cal",
-      "amount": 0.12
+      "amount": 0.16
+    },
+    {
+      "at": "again",
+      "do": "sfx",
+      "sound": "whoosh",
+      "volume": 0.35
     },
     {
       "at": "again/disables",
@@ -2132,9 +2943,15 @@
     },
     {
       "at": "again/disables",
-      "do": "pulse",
+      "do": "shake",
       "target": "sarah",
-      "amount": 0.06
+      "amount": 10
+    },
+    {
+      "at": "again/disables",
+      "do": "sfx",
+      "sound": "click",
+      "volume": 0.55
     },
     {
       "at": "again/disables",
@@ -2156,12 +2973,22 @@
       "until": "closed:end"
     },
     {
+      "at": "closed",
+      "do": "camera",
+      "zoom": 1.3,
+      "center": [
+        540,
+        1390
+      ],
+      "over": 0.6
+    },
+    {
       "at": "closed/ten",
       "do": "set",
       "targets": [
         "t_slack",
-        "t_google",
         "t_zoom",
+        "t_google",
         "t_jira",
         "t_notion",
         "t_figma",
@@ -2174,7 +3001,61 @@
         "tone": "grey"
       },
       "stagger": 0.06,
-      "over": 0.25
+      "over": 0.2
+    },
+    {
+      "at": "closed/ten+0.00",
+      "do": "sfx",
+      "sound": "lock",
+      "volume": 0.3
+    },
+    {
+      "at": "closed/ten+0.06",
+      "do": "sfx",
+      "sound": "lock",
+      "volume": 0.3
+    },
+    {
+      "at": "closed/ten+0.12",
+      "do": "sfx",
+      "sound": "lock",
+      "volume": 0.3
+    },
+    {
+      "at": "closed/ten+0.18",
+      "do": "sfx",
+      "sound": "lock",
+      "volume": 0.3
+    },
+    {
+      "at": "closed/ten+0.24",
+      "do": "sfx",
+      "sound": "lock",
+      "volume": 0.3
+    },
+    {
+      "at": "closed/ten+0.30",
+      "do": "sfx",
+      "sound": "lock",
+      "volume": 0.3
+    },
+    {
+      "at": "closed/ten+0.36",
+      "do": "sfx",
+      "sound": "lock",
+      "volume": 0.3
+    },
+    {
+      "at": "closed/ten+0.42",
+      "do": "sfx",
+      "sound": "lock",
+      "volume": 0.3
+    },
+    {
+      "at": "closed/ten+0.48",
+      "do": "sfx",
+      "sound": "lock",
+      "volume": 0.3
     },
     {
       "at": "closed/Salesforce",
@@ -2184,13 +3065,31 @@
         "lock": 1,
         "tone": "grey"
       },
-      "over": 0.25
+      "over": 0.2
     },
     {
-      "at": "closed/Salesforce",
-      "do": "pulse",
-      "target": "t_sf",
-      "amount": 0.14
+      "at": "closed/Salesforce+0.15",
+      "do": "shake",
+      "targets": [
+        "t_slack",
+        "t_zoom",
+        "t_sf",
+        "t_google",
+        "t_jira",
+        "t_notion",
+        "t_figma",
+        "t_workday",
+        "t_docusign",
+        "t_aws"
+      ],
+      "amount": 9,
+      "stagger": 0.0
+    },
+    {
+      "at": "closed/Salesforce+0.15",
+      "do": "sfx",
+      "sound": "slam",
+      "volume": 0.55
     },
     {
       "at": "closed/too",
@@ -2199,6 +3098,12 @@
       "text": "closed too",
       "color": "teal",
       "until": "catch+1"
+    },
+    {
+      "at": "catch",
+      "do": "camera",
+      "zoom": 1,
+      "over": 0.7
     },
     {
       "at": "catch",
@@ -2213,12 +3118,26 @@
     {
       "at": "catch+0.3",
       "do": "enter",
-      "target": "oldPass"
+      "target": "oldPass",
+      "from": [
+        420,
+        0
+      ]
     },
     {
       "at": "catch+0.5",
       "do": "enter",
-      "target": "life"
+      "target": "life",
+      "from": [
+        420,
+        0
+      ]
+    },
+    {
+      "at": "catch+0.3",
+      "do": "sfx",
+      "sound": "whoosh",
+      "volume": 0.3
     },
     {
       "at": "catch/last",
@@ -2237,6 +3156,12 @@
       "props": {
         "state": "expired"
       }
+    },
+    {
+      "at": "catch/last+2.4",
+      "do": "sfx",
+      "sound": "click",
+      "volume": 0.45
     },
     {
       "at": "catch/short",
@@ -2266,12 +3191,12 @@
       "do": "highlight",
       "links": [
         "d_slack",
-        "d_google",
         "d_zoom",
+        "d_sf",
+        "d_google",
         "d_jira",
         "d_notion",
         "d_figma",
-        "d_sf",
         "d_workday",
         "d_docusign",
         "d_aws"
@@ -2281,16 +3206,32 @@
       "stagger": 0.03
     },
     {
+      "at": "close",
+      "do": "camera",
+      "zoom": 1.1,
+      "center": [
+        560,
+        900
+      ],
+      "over": 4
+    },
+    {
       "at": "close/door",
       "do": "pulse",
       "target": "door",
-      "amount": 0.08
+      "amount": 0.1
+    },
+    {
+      "at": "close/door",
+      "do": "sfx",
+      "sound": "click",
+      "volume": 0.35
     },
     {
       "at": "close/switch",
       "do": "pulse",
       "target": "sarah",
-      "amount": 0.05
+      "amount": 0.06
     },
     {
       "at": "close/That's",
@@ -2303,6 +3244,12 @@
       "color": "teal",
       "size": 72,
       "rotate": -2
+    },
+    {
+      "at": "close/That's",
+      "do": "sfx",
+      "sound": "chime",
+      "volume": 0.45
     }
   ]
 }

@@ -7,6 +7,7 @@
  *   npm run studio:render <video> [--out file.mp4]
  * <video> is the folder name under videos/ (= the video id).
  */
+import { SOUNDS, SOUND_NOTES } from './library/sounds'
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -108,6 +109,7 @@ function catalog() {
     for (const [k, v] of Object.entries(r.params)) L.push(`- \`${k}\`: ${v}`)
     L.push('', `Actions: ${r.actions.map((a) => a.do).join(', ')}.`, '')
   }
+  L.push('## Sounds (`{"do": "sfx", "sound": ...}`)', '', 'Generated in code (`node studio/scripts/make-sounds.mjs`), in `videos/_sfx/`. Quiet under the voice; they punctuate actions.', '', '| sound | use |', '| --- | --- |', ...SOUNDS.map((s) => `| \`${s}\` | ${SOUND_NOTES[s]} |`), '')
   L.push('## Icons (`service.icon`, `icon.name`)', '', Object.keys(ICONS).map((k) => `\`${k}\``).join(', '), '', 'Sources and licences: `studio/library/icons/SOURCES.md`.', '')
   L.push(
     '## Actions (timeline)',
@@ -119,7 +121,7 @@ function catalog() {
     '',
     '| do | fields | effect |',
     '| --- | --- | --- |',
-    '| `enter` | target, style pop\\|fade | actor appears (springy pop by default) |',
+    '| `enter` | target, style pop\\|fade, from [dx,dy] (fly in from that offset), over | actor appears (springy pop by default; flies in with from) |',
     '| `exit` | target, over | actor fades out |',
     '| `move` | target, to [x,y], scale, over | camera-like reposition / resize |',
     '| `set` | target, props, over, for | tween numbers and colours; strings switch; `for` reverts |',
@@ -132,6 +134,9 @@ function catalog() {
     '| `write` | text, pos, color, size, rotate, until | handwritten note with underline |',
     '| `recipe` | name, args | stored animation from the library |',
     '| `fx` | kind rewind\\|flash, for, color | whole-screen effect: flashback rewind (tint, scanlines, ◀◀) or a blink |',
+    '| `shake` | target(s), amount (px, 14), for (0.35) | a decaying shake: a slam, an impact |',
+    '| `camera` | zoom (1 = whole frame), center [x,y] or focus (actor), over (0.9) | push in, pan, pull back; eases from the previous camera. Handwritten titles, fx and the outro stay fixed |',
+    '| `sfx` | sound, volume (0.5) | a sound effect (list below) |',
     '',
   )
   const out = join(LIB, 'CATALOG.md')
@@ -163,7 +168,7 @@ async function narrate(dir: string) {
   if (engine !== 'chatterbox') throw new Error(`Voice engine "${engine}" is not wired up yet. Chatterbox is the configured engine (tools/local-tts).`)
   const worker = flag('worker', spec.voice?.worker ?? 'http://127.0.0.1:8123')!
   const voice = spec.voice?.voice ?? 'baseVoice'
-  const settings = { exaggeration: Number(flag('exaggeration', '0.5')), cfg_weight: Number(flag('cfg', '0.5')) }
+  const settings = { exaggeration: Number(flag('exaggeration', String(spec.voice?.exaggeration ?? 0.5))), cfg_weight: Number(flag('cfg', String(spec.voice?.cfg ?? 0.5))) }
   const only = flag('beat')
   const force = has('force') || !!only
   try {

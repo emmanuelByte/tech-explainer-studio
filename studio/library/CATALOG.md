@@ -390,6 +390,25 @@ Single sign-on hop: the app sends the user to the identity provider (redirect ch
 
 Actions: send, pulse, send, set, pulse.
 
+## Sounds (`{"do": "sfx", "sound": ...}`)
+
+Generated in code (`node studio/scripts/make-sounds.mjs`), in `videos/_sfx/`. Quiet under the voice; they punctuate actions.
+
+| sound | use |
+| --- | --- |
+| `click` | a short UI click (a tick on a checklist, a button) |
+| `tick` | a lighter, higher click for fast runs (list items racing) |
+| `pop` | something appears (a card, a badge) |
+| `whoosh` | something flies or the camera moves fast |
+| `lock` | a padlock snaps shut |
+| `slam` | a heavy impact (a door, many locks at once) |
+| `stamp` | a seal or approval lands |
+| `alarm` | a warning: something is wrong |
+| `ding` | a small success |
+| `chime` | a bigger success / resolution (two notes) |
+| `rewind` | a tape-rewind sweep (flashbacks) |
+| `swell` | a soft rising swell into a reveal |
+
 ## Icons (`service.icon`, `icon.name`)
 
 `api-gateway`, `application-server`, `attacker`, `auth-server`, `cache`, `cdn`, `client-group`, `coffee`, `database`, `file`, `key`, `laptop`, `load-balancer`, `logo-figma`, `logo-google`, `logo-jira`, `logo-notion`, `logo-zoom`, `object-storage`, `queue`, `worker`
@@ -405,7 +424,7 @@ Fan-out: any action may take `targets: [actors]` (or `links: [links]`) instead o
 
 | do | fields | effect |
 | --- | --- | --- |
-| `enter` | target, style pop\|fade | actor appears (springy pop by default) |
+| `enter` | target, style pop\|fade, from [dx,dy] (fly in from that offset), over | actor appears (springy pop by default; flies in with from) |
 | `exit` | target, over | actor fades out |
 | `move` | target, to [x,y], scale, over | camera-like reposition / resize |
 | `set` | target, props, over, for | tween numbers and colours; strings switch; `for` reverts |
@@ -418,3 +437,6 @@ Fan-out: any action may take `targets: [actors]` (or `links: [links]`) instead o
 | `write` | text, pos, color, size, rotate, until | handwritten note with underline |
 | `recipe` | name, args | stored animation from the library |
 | `fx` | kind rewind\|flash, for, color | whole-screen effect: flashback rewind (tint, scanlines, ◀◀) or a blink |
+| `shake` | target(s), amount (px, 14), for (0.35) | a decaying shake: a slam, an impact |
+| `camera` | zoom (1 = whole frame), center [x,y] or focus (actor), over (0.9) | push in, pan, pull back; eases from the previous camera. Handwritten titles, fx and the outro stay fixed |
+| `sfx` | sound, volume (0.5) | a sound effect (list below) |
