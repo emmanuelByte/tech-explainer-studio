@@ -400,6 +400,7 @@ Sources and licences: `studio/library/icons/SOURCES.md`.
 
 Times: seconds, `"beat"`, `"beat+1.5"`, `"beat-0.3"`, `"beat@50%"`, `"beat:end"`, `"end"`, `"end-1"`, and `"beat/word"` (when that word is spoken; `"beat/word#2"` for its second time, `"beat/word-0.2"` just before). In a recipe, numbers are offsets from the recipe's `at`.
 
+Outro: `"outro": true` at the top of video.json appends the silent LayerFathom closing card (3.5 s) after the last beat; `{ line, handle, seconds }` overrides it. "end" in times still means the end of the story.
 Fan-out: any action may take `targets: [actors]` (or `links: [links]`) instead of `target` / `link`, plus `stagger` (seconds between copies, default 0.12): ten padlocks, ten ticks, ten passes in one line.
 
 | do | fields | effect |

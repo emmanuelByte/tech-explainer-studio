@@ -1,6 +1,7 @@
 {
   "id": "03-why-you-stay-signed-in",
   "title": "Why your app keeps you signed in",
+  "outro": true,
   "voice": {
     "engine": "chatterbox",
     "voice": "baseVoice"

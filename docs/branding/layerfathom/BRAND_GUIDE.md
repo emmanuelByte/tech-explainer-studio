@@ -60,7 +60,8 @@ Use real weights (600–700 for headlines, 400–500 for body), legible sizes an
 - [Channel banner](youtube-banner.jpg): keep key content within mobile-safe center; preview crop in YouTube Studio before accepting.
 - Thumbnails: navy base; one bold diagram or recognizable focal visual; 2–5 words of large title text where helpful; cyan highlights; avoid decorative clutter.
 - Video intro: prioritize the lesson hook; do not insert a branded intro by default.
-- Video outro: branding is reserved for an approved closing remark; avoid unnecessary animation.
+- Video outro: branding is reserved for an approved closing remark; avoid unnecessary animation. The studio's outro card is `studio/library/brand/Outro.tsx` (`"outro": true` in `video.json`).
+- Platforms: YouTube, Facebook and TikTok; one portrait render serves all three.
 - Standard delivery: 1080×1920 portrait by default; 1920×1080 landscape only on request, with its own layout.
 
 ## Vector masters and transparent exports
