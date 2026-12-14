@@ -1,6 +1,7 @@
 {
   "id": "01-how-caching-works",
   "title": "How caching works",
+  "outro": true,
   "fps": 30,
   "voice": {
     "engine": "chatterbox",

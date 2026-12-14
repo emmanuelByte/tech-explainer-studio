@@ -61,6 +61,15 @@ What he rejected, so never repeat it:
 - **No channel brand line on screen** (removed 2026-12-13). The publishing brand is
   [LayerFathom](https://www.youtube.com/@layerfathom); see the [brand kit](branding/layerfathom/BRAND_GUIDE.md).
   Keep branding to an approved outro (closing remark). Leave `brand` out of `video.json`.
+- **Platforms:** YouTube (Shorts), Facebook (Reels) and TikTok, one 9:16 render for all
+  three. Keep key content out of the bottom ~25% and the right edge, where each app's
+  buttons and caption sit.
+- **Outro:** `"outro": true` in `video.json` appends the LayerFathom closing card
+  (`studio/library/brand/Outro.tsx`, silent, 3.5 s): the scene dims to brand navy,
+  the emblem builds, then the wordmark, the tagline and `@layerfathom`. Override with
+  `{ "line": …, "handle": …, "seconds": … }`. A spoken closing remark is narration
+  and goes through Gate A as the last beat. The brand geometry lives in
+  `studio/library/brand/layerfathom.ts`, copied from the brand kit.
 - **No burned-in captions.** Captions are off by default; do not turn them on or
   reserve a caption zone.
 - **Voice:** Chatterbox, local (`tools/local-tts`, voice `baseVoice`). Keep narration

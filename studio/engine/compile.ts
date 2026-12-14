@@ -2,6 +2,9 @@ import type { Action, Beat, NarrationManifest, Recipe, SpokenWord, TimeRef, Vide
 import { spokenText } from './narration'
 import { MOTION } from '../library/tokens'
 
+/** Default LayerFathom outro length (seconds); the card itself is studio/library/brand/Outro.tsx. */
+export const OUTRO_SECONDS = 3.5
+
 export const FORMATS = {
   '9:16': { width: 1080, height: 1920 },
   '16:9': { width: 1920, height: 1080 },
@@ -32,6 +35,8 @@ export interface Plan {
   width: number
   height: number
   durationInFrames: number
+  /** The LayerFathom outro's frames, when the video has one. */
+  outro?: { from: number; to: number; line?: string; handle?: string | false }
   beats: BeatTiming[]
   actions: Resolved[]
 }
@@ -235,7 +240,10 @@ export function compile(spec: VideoSpec, recipes: Record<string, Recipe>, narrat
   const { width, height } = FORMATS[spec.format ?? '9:16'] ?? FORMATS['9:16']
   const beats = timeBeats(spec, narration)
   const last = beats.length ? beats[beats.length - 1].to : 0
-  const durationInFrames = Math.max(1, last + Math.round((spec.tail ?? 0) * fps))
-  const actions = expand(spec.timeline, recipes, beats, fps, durationInFrames).sort((a, b) => a.start - b.start)
-  return { fps, width, height, durationInFrames, beats, actions }
+  const story = Math.max(1, last + Math.round((spec.tail ?? 0) * fps))
+  // "end" in the timeline means the end of the story, not of the outro.
+  const actions = expand(spec.timeline, recipes, beats, fps, story).sort((a, b) => a.start - b.start)
+  const o = spec.outro === true ? {} : spec.outro || undefined
+  const outro = o ? { from: story, to: story + Math.round((o.seconds ?? OUTRO_SECONDS) * fps), line: o.line, handle: o.handle } : undefined
+  return { fps, width, height, durationInFrames: outro ? outro.to : story, outro, beats, actions }
 }

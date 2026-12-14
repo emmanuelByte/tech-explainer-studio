@@ -25,8 +25,14 @@ export interface VideoSpec {
   fps?: number
   /** Seconds of picture after the last beat. */
   tail?: number
-  /** Small line at the top (channel + topic). */
+  /** Small line at the top (channel + topic). Not used: no brand line on screen. */
   brand?: string
+  /**
+   * The LayerFathom closing card, appended after the last beat (and `tail`). Silent.
+   * `true` for the default; or set the closing `line` (default: the tagline), the
+   * `handle` (default "@layerfathom", false hides it) and `seconds` (default 3.5).
+   */
+  outro?: boolean | { line?: string; handle?: string | false; seconds?: number }
   /** Burned-in captions. Off by default (the frame is kept for visuals); pass an object to turn them on. */
   captions?: false | { y?: number; size?: number }
   /** Narration engine settings, read by `npm run studio:narrate`. */

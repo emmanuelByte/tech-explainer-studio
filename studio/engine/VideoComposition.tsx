@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from 'remotion'
 import { COMPONENTS } from '../library/registry'
 import { RECIPES } from '../library/recipes/index.generated'
+import { Outro } from '../library/brand/Outro'
 import { Background, Caption, Chip, Handwriting, Link } from '../library/overlays'
 import { T, color, easeInOut, lerp, pop, type Pt } from '../library/tokens'
 import { compile, type Plan, type Resolved } from './compile'
@@ -181,6 +182,9 @@ export const VideoComposition = ({ spec, narration, dir }: VideoProps) => {
       {layer((z) => z > 0)}
       {writes}
       {plan.actions.filter((a): a is Fx => a.do === 'fx').map((fx, i) => <ScreenFx key={`fx${i}`} fx={fx} frame={frame} />)}
+      {plan.outro && frame >= plan.outro.from ? (
+        <Outro frame={frame - plan.outro.from} fps={fps} width={width} height={height} line={plan.outro.line} handle={plan.outro.handle} />
+      ) : null}
 
       {captionsOn && beat && beat.beat.caption !== false ? (
         <Caption frame={frame} fps={fps} y={capY} size={capSize} cue={{ from: beat.from, to: beat.to, text: beat.beat.say, key: beat.beat.key, color: beat.beat.keyColor ? color(beat.beat.keyColor) : undefined }} />

@@ -1,6 +1,7 @@
 {
   "id": "02-how-sso-works",
   "title": "How single sign-on works",
+  "outro": true,
   "voice": {
     "engine": "chatterbox",
     "voice": "baseVoice"

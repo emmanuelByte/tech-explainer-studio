@@ -22,6 +22,14 @@ export function validateVideo(spec: VideoSpec, recipes: Record<string, Recipe>, 
   if (!spec.id || !ID.test(spec.id)) err('id', 'id must use only letters, digits, "-" and "_".')
   if (dir && spec.id !== dir) err('id', `id "${spec.id}" must equal its folder name "${dir}".`)
   if (spec.format !== undefined && !(spec.format in FORMATS)) err('format', `format must be one of ${Object.keys(FORMATS).join(', ')}.`)
+  if (spec.outro !== undefined && typeof spec.outro !== 'boolean') {
+    const o = spec.outro
+    if (typeof o !== 'object' || o === null) err('outro', 'outro must be true, false or { line?, handle?, seconds? }.')
+    else {
+      if (o.seconds !== undefined && !(o.seconds >= 2)) err('outro.seconds', 'outro.seconds must be at least 2 (the card needs ~2 s to build).')
+      if (o.line !== undefined && (typeof o.line !== 'string' || o.line.length > 60)) err('outro.line', 'outro.line must be a short line (60 characters at most).')
+    }
+  }
   if (!Array.isArray(spec.beats) || spec.beats.length === 0) err('beats', 'A video needs at least one beat.')
 
   const beatIds = new Set<string>()
