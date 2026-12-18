@@ -1,6 +1,6 @@
 # Why Deleted Data Can Come Back From the Dead
 
-- Status: picked ([Episode 05](../videos/05-why-did-my-deleted-note-come-back/script.md), narration pending review)
+- Status: picked ([Episode 05](../videos/05-why-did-my-deleted-note-come-back/script.md), narration approved 18 December 2026)
 - Added: 2026-12-18
 - Topic: Distributed data / synchronization
 
