@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Remotion only for lesson production; frame-deterministic motion, purposeful state changes and existing engine actions. No Blender or arbitrary tool migration.
+
+
 # Motion Design
 
 Motion is meaning over time. A senior motion designer decides what the eye sees first, how long it stays, and how each change should feel: heavy or light, sure or nervous, funny or serious. Juniors animate properties. Seniors animate intent, then pick the properties that carry it.

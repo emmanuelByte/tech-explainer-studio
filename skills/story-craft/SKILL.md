@@ -9,11 +9,16 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Use one fictional running scenario with causal state changes, conditions, trade-offs and a transferable mental model. Technical correctness beats dramatic convenience.
+
+
 # Story Craft
 
 A story is someone who wants something, something in the way, and a change. Without the change you have a list of events. Your job is to find the change and build every beat so it pushes toward it.
 
-You hand off a **beat sheet**, not prose. `hook-craft` writes the opening, `script-writing` writes the words.
+You hand off a **beat sheet**, not prose. `hook-craft` writes the opening, `studio-script` writes the words.
 
 ## The floor
 

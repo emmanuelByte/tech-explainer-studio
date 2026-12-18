@@ -3,6 +3,11 @@ name: studio-primitive
 description: Adds a reusable visual component or action to the Tech Explainer Studio library (for example tokenCard, protocolLanes, kvTable lookup, browserWindow) in house style, with states, tests and a demo still, and updates the technique catalog. Use this whenever a storyboard needs something the lesson spec cannot express yet, when the user asks for a new component, state or animation, or when promoting a hero primitive into the spec.
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Use motion-design, illustration, typography and color-design as needed; existing library contract, tests and Gate B remain authoritative.
+
+
 # Studio primitive
 
 A primitive is a permanent library piece that every future video can use. Build it

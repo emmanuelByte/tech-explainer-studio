@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. AGENTS.md, production guide, editorial guide and brand guide are the canonical bible; do not create a competing .creator bible. Record approved changes in canonical docs.
+
+
 # Series Bible
 
 Consistency is what turns videos into a show. Viewers come back for a format they recognize, a voice they trust, and a look they can spot in the feed. The bible writes all of that down once, so every skill (and every collaborator) makes the same show.

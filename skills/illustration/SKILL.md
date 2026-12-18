@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Use original fictional characters and reusable library components, recipes or licensed icons. No one-off React per video or copied reference assets.
+
+
 # Illustration
 
 An illustrator draws *ideas* through *forms*. Amateur and AI drawings copy surfaces: outlines, gradients, shine. Senior drawings start from the gesture (what the pose is doing), build volumes you could hold, and then spend detail only where the eye should go. The result reads at thumbnail size and still rewards a close look.

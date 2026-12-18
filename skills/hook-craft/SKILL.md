@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Concrete technical stakes within three seconds; no generic definitions or misleading curiosity gaps. The payoff must answer the hook.
+
+
 # Hook Craft
 
 A hook has one job: make a stranger need the next sentence. It does that by opening a question the viewer wants answered, fast, with something specific enough to believe.

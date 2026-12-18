@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Use lesson tokens and phone-safe labels; no burned-in captions by default. Publishing typography: Space Grotesk, Inter, JetBrains Mono as specified in the brand guide.
+
+
 # Typography
 
 Type is the voice of the words before anyone reads them. A typographer picks a face for what it *says*, then sets it so it reads without effort: the right size, spacing, line breaks and contrast. In motion, type also has to survive compression, small phone screens, moving backgrounds and a hold time of about a second.

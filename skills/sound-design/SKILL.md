@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Use purposeful cues and silence; narration intelligibility first. Follow the local studio audio pipeline; do not introduce external audio services or unlicensed music by default.
+
+
 # Sound Design
 
 Sound tells the viewer how to feel about what they see, and it does it before they've decided anything. Michel Chion calls this *added value*: sound changes what we think we saw (*Audio-Vision*, 1990) [C]. A senior sound designer's main skill is choosing **which few moments** get a sound, **what that sound is made of**, and **where silence does more**.

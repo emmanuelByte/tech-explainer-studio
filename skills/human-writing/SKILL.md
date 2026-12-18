@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Clear, conversational, globally accessible technical English; no gratuitous profanity or manufactured personal anecdotes. Edit drafts only, never approved narration.
+
+
 # Human Writing
 
 The job: words a real person would say out loud, to one other person, about something that matters to them. Plain words. Concrete things. No padding. If a line wouldn't survive being said across a table to a friend, it doesn't survive the edit.

@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Sole color specialist. Preserve lesson tokens in studio/library/tokens.ts; use brand palette only for publishing assets. Use value, chroma, contrast and semantic roles; pair state colors with labels or shapes. HSB harmony and 60/30/10 are optional heuristics, not overrides of measured contrast or existing tokens.
+
+
 # Color Design
 
 A color theorist doesn't pick pretty colors. They decide three things, in this order:
@@ -112,3 +117,7 @@ Related skills: `art-direction` (school and look sheet), `typography` (text colo
 ## Voice floor
 
 Concrete words and numbers. "Shadows toward blue, saturation down 15%, skin natural" beats "moody cinematic vibe". Full rules: the `human-writing` skill.
+
+## Supplemental specialist techniques
+
+Read [the imported color-theory techniques](references/source-color-theory/GUIDE.md) selectively for unique methods and supporting assets. This is reference material, not a second workflow; the canonical skill and project rules override conflicting formats, gates and defaults.

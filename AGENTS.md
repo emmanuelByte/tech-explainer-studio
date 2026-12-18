@@ -18,6 +18,8 @@ Read [the LayerFathom editorial guide](docs/EDITORIAL-GUIDE.md) before proposing
 
 `AGENTS.md` is the authoritative project rulebook for every agent. Before starting work, inspect `skills/` and read the applicable `SKILL.md` files. Shared skills are agent-neutral; do not duplicate their instructions in agent-specific folders. Project rules and production gates take precedence over generic skill guidance.
 
+Read [the shared skill index](skills/README.md) for routing and consolidation decisions.
+
 ## How a video is made
 
 - A video is one file, `videos/<nn>-<slug>/video.json` (beats with the approved

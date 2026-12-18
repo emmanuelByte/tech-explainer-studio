@@ -3,6 +3,11 @@ name: studio-review
 description: Reviews a rendered Tech Explainer Studio video against the reference video and the visual benchmark, producing a side-by-side sheet, a scored review and reuse metrics, then stops for the user's sign-off. Use this whenever a video or clip has been rendered, when the user asks how good a video is, to compare with a reference, or to check quality before publishing.
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Use art-direction, motion, sound and typography checks as applicable. Verify actual frames and audio, disclose unseen/unheard material, and stop at Gate C.
+
+
 # Studio review
 
 A benchmark is only useful if the review is honest. The point is to find the gaps.

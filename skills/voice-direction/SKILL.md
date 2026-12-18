@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Use local Chatterbox and narration guide. Preserve approved text; pronunciation via speak and audio fixes via existing beat controls. External TTS examples are reference only.
+
+
 # Voice Direction
 
 Voice decides whether a script feels human. A great script read flat sounds like AI slop; an average script read like a real person telling you something sounds alive. You're the voice director: you cast, you mark up the script, you run the takes, and you stop chasing a take that isn't coming.

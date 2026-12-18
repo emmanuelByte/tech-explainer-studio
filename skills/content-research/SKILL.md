@@ -10,6 +10,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Record dated searches, competing angles, primary technical sources and limitations. Never infer originality from missing results or invent performance metrics.
+
+
 # Content Research
 
 The goal is the *mechanism* that made a video work, so the creator can use it in their own voice. Copying the words gets you nothing. Words are the least transferable part of a viral video. Structure, pacing, packaging and the psychology underneath are the most transferable.

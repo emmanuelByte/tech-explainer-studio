@@ -3,6 +3,11 @@ name: studio-video
 description: Runs the Tech Explainer Studio pipeline for ONE explainer video at a time, from topic to approved render, with approval gates and a status file. Use this whenever the user asks to make, recreate, benchmark, continue or check on an explainer video or lesson ("do the next video", "recreate the KodeKloud auth video", "where are we on TCP/TLS", "start video 3"), even if they don't say "pipeline". It coordinates the studio-script, studio-storyboard, studio-primitive and studio-review skills.
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Sole production conductor. Apply creative-ideation, content-research and packaging before Emmanuel selects a topic; no script before selection. Use story-craft and hook-craft before Gate A. Specialist guidance cannot waive Gates A/B/C or the one-video rule. Log director notes in STATUS.md; never publish automatically.
+
+
 # Studio video: one video at a time
 
 This is the conductor. It decides which stage a video is in, runs that stage with
@@ -70,3 +75,7 @@ resumes without asking the user to repeat themselves.
 
 Follow `AGENTS.md`: do not commit or push unless the user asks. When asked, use one
 commit per stage, message prefixed with the video slug.
+
+## Supplemental specialist techniques
+
+Read [the imported creator techniques](references/source-creator/GUIDE.md) selectively for unique methods and supporting assets. This is reference material, not a second workflow; the canonical skill and project rules override conflicting formats, gates and defaults.

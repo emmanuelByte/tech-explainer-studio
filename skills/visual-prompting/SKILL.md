@@ -9,11 +9,16 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Use for optional original publishing assets or approved references, not a substitute for deterministic Remotion lesson visuals. Never copy reference footage or branding.
+
+
 # Visual Prompting
 
 A prompt is a brief to a very fast, very literal illustrator who has seen everything and has no taste of its own. Vague briefs get the average of everything, which is the "AI look". Specific briefs get specific images.
 
-Input: a storyboard row (from `storyboarding`) and the bible's style block. Output: a prompt pack per shot.
+Input: a storyboard row (from `studio-storyboard`) and the bible's style block. Output: a prompt pack per shot.
 
 ## The floor
 

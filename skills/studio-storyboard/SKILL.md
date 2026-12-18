@@ -3,6 +3,11 @@ name: studio-storyboard
 description: Turns approved narration into a beat-by-beat visual storyboard for a Tech Explainer Studio video, choosing techniques from all seven references and listing which library primitives exist and which must be built. Use this after narration is approved, whenever the user asks what a video will look like, for a shot list or beat plan, or when deciding which primitives a video needs.
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Own the approved beat plan and Gate B. Every visual must show, prove, contrast, reveal or orient; avoid stock metaphors. Use persistent stage, cause before effect, phone-safe labels, meaningful camera and sound. Generic shot tables are optional planning aids, never a replacement for the studio storyboard.
+
+
 # Studio storyboard
 
 The storyboard is where the video stops being a slideshow. For every beat, decide
@@ -69,3 +74,7 @@ copy the source's look.
 Show the stage sketch, the beat table and the new-primitive list. Ask: "Approve this
 storyboard and these new primitives?" Then stop and record the result in `STATUS.md`.
 Keep the new-primitive list as short as the teaching allows; each one is permanent.
+
+## Supplemental specialist techniques
+
+Read [the imported storyboarding techniques](references/source-storyboarding/GUIDE.md) selectively for unique methods and supporting assets. This is reference material, not a second workflow; the canonical skill and project rules override conflicting formats, gates and defaults.

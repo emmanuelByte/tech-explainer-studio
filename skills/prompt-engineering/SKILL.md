@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Agent instructions must reference AGENTS.md and shared skills, preserve gates and require evidence and verification. Never invent tool capabilities.
+
+
 # Prompt Engineering
 
 A prompt is a brief to a colleague who is brilliant, fast, has read everything, knows nothing about your project, and fills every gap with the most average possible answer. Good prompts close the gaps that matter.

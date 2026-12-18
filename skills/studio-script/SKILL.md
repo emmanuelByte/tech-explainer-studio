@@ -3,6 +3,11 @@ name: studio-script
 description: Writes and fact-checks the narration for a Tech Explainer Studio video in Emmanuel's narrative style, then stops for word-for-word approval. Use this whenever a video needs a script, a narration draft, a hook, a rewrite of narration, or a fact-check of a teaching claim, including when the studio-video skill reaches the script stage. Never use it to change narration that is already approved without asking.
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Own all narration and script output. Use story-craft, hook-craft and human-writing for drafts only. The existing beat table, fact-check, 2.5–3 words/sec and Gate A override generic production formats. Never alter approved words; technical claims require primary evidence and explicit assumptions. End with a transferable engineering decision or verification test.
+
+
 # Studio script
 
 The script decides whether the video is elementary or sharp. Visuals cannot rescue
@@ -76,3 +81,7 @@ Target: 9:16, <n> s, reference topic: <...> (original script)
 Show the narration table and the fact-check summary. Ask: "Approve this narration
 word for word, or send changes?" Then stop. Record the outcome in the video's
 `STATUS.md`. After approval the words are frozen.
+
+## Supplemental specialist techniques
+
+Read [the imported script-writing techniques](references/source-script-writing/GUIDE.md) selectively for unique methods and supporting assets. This is reference material, not a second workflow; the canonical skill and project rules override conflicting formats, gates and defaults.

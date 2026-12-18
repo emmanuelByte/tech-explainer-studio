@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Optional restrained humor only when it clarifies the mechanism; never ridicule learners or invent technical facts.
+
+
 # Comedy Writing
 
 A joke is a surprise that makes sense backwards. The setup makes the audience assume one thing; the punchline reveals that the setup meant something else, and the gap between the two is the laugh.
@@ -64,7 +69,7 @@ Wordplay and puns rarely land on video unless the visual sells them.
 
 ## Output
 
-Jokes as lines ready to drop into a script, each with a one-word mechanism tag, then two or three alternates for the strongest. If writing a full comedic script, use the production format from `script-writing`.
+Jokes as lines ready to drop into a script, each with a one-word mechanism tag, then two or three alternates for the strongest. If writing a full comedic script, use the production format from `studio-script`.
 
 ## Voice floor
 

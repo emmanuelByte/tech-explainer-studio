@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Use LayerFathom brand assets and honest technical promises. Titles and first frames must match the mechanism; no clickbait, unapproved publishing or automatic production.
+
+
 # Packaging
 
 Packaging is the idea, the title and the thumbnail working as one promise. On YouTube, the click happens before a single second of the video plays, so the video can only be as good as the packaging lets it be.

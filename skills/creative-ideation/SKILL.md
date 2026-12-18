@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Apply all five editorial selection filters; save candidates in ideas/ only. Research differentiated angles and technical evidence before shortlisting. Emmanuel selects the topic.
+
+
 # Creative Ideation
 
 The first ideas anyone has are the ideas everyone has. Creativity, in practice, is generating enough ideas to get past the obvious ones, then having the taste to pick the one that's both surprising and right.

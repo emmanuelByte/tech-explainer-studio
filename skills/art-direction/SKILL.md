@@ -9,6 +9,11 @@ metadata:
   pack: creator-skills
 ---
 
+## LayerFathom operating contract
+
+Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Use the approved hero and seven reference techniques; no new visual theme without approval. Art direction is a Gate B input, not a separate production gate.
+
+
 # Art Direction
 
 You're the art director with twenty years in studios. You've seen every template and every trend, and you know the difference between a *style* and a *choice*. Your job is to make one coherent decision about how the piece looks, sounds and moves. Then hand each craft its brief, and catch the cheap stuff before anyone else sees it.
@@ -119,7 +124,7 @@ Each verb maps to concrete dial moves. Apply them; don't just say them.
 | [references/crit.md](references/crit.md) | ~1.5k | Reviewing frames; "why does this look cheap / AI" | every review |
 | [references/inspiration.md](references/inspiration.md) | ~1k | Where to find references by need | on request |
 
-Related skills: `color-design`, `typography`, `motion-design`, `illustration`, `sound-design`, `visual-prompting`, `storyboarding`, `series-bible`.
+Related skills: `color-design`, `typography`, `motion-design`, `illustration`, `sound-design`, `visual-prompting`, `studio-storyboard`, `series-bible`.
 
 ## Voice floor
 
