@@ -6,21 +6,21 @@ Gate A approved · 18 December 2026 · 9:16 · 151 words · about 65 seconds inc
 
 ## Narration
 
-Ada deletes her shopping list. It comes right back.
+Clara deletes her shopping list. It comes right back.
 
 All she did was open her laptop.
 
-Rewind. Ada’s laptop was offline when she deleted the list.
+Rewind. Clara’s laptop was offline when she deleted the list.
 
 Her phone told Orbit’s server to erase its copy.
 
-On that same laptop, Ada wrote a wedding toast offline.
+On that same laptop, Clara wrote a wedding toast offline.
 
 Now the laptop reconnects. Orbit sees two notes missing from the server.
 
-Which one did Ada delete?
+Which one did Clara delete?
 
-Orbit copies over everything it’s missing. Both notes land on Ada’s phone.
+Orbit copies over everything it’s missing. Both notes land on Clara’s phone.
 
 Rewind again. This time, the server keeps a receipt for the deletion.
 
@@ -40,14 +40,14 @@ Braces mark visual emphasis only. The voice reads the narration above.
 
 | # | Phrase | Estimate | What we see |
 | --- | --- | --- | --- |
-| 1 | Ada deletes her {shopping list}. It comes right back. | 0–4 s | Strike out “Shopping”. The same card snaps back under Ada’s thumb. |
+| 1 | Clara deletes her {shopping list}. It comes right back. | 0–4 s | Strike out “Shopping”. The same card snaps back under Clara’s thumb. |
 | 2 | All she did was {open her laptop}. | 4–7 s | The laptop wakes. Its Wi-Fi icon lights up just before the card returns. |
-| 3 | {Rewind}. Ada’s laptop was offline when she deleted the list. | 7–11 s | Wind back to matching Shopping cards in Orbit Notes. Disconnect the laptop. |
+| 3 | {Rewind}. Clara’s laptop was offline when she deleted the list. | 7–11 s | Wind back to matching Shopping cards in Orbit Notes. Disconnect the laptop. |
 | 4 | Her phone told Orbit’s server to {erase} its copy. | 11–15 s | Shopping vanishes from phone and server. Hold on its twin on the laptop. |
-| 5 | On that same laptop, Ada wrote a {wedding toast} offline. | 15–19 s | A second card slides under Shopping. Ada types “To my sister…” |
+| 5 | On that same laptop, Clara wrote a {wedding toast} offline. | 15–19 s | A second card slides under Shopping. Clara types “To my sister…” |
 | 6 | Now the laptop reconnects. Orbit sees {two notes} missing from the server. | 19–24 s | Both cards arrive side by side at two empty slots on the server. |
-| 7 | Which one did Ada {delete}? | 24–27 s | Cover the titles. Hold on the two identical empty slots for a second. |
-| 8 | Orbit copies over {everything} it’s missing. Both notes land on Ada’s phone. | 27–32 s | Both cards land on the phone. Shopping flashes red beside the new toast. |
+| 7 | Which one did Clara {delete}? | 24–27 s | Cover the titles. Hold on the two identical empty slots for a second. |
+| 8 | Orbit copies over {everything} it’s missing. Both notes land on Clara’s phone. | 27–32 s | Both cards land on the phone. Shopping flashes red beside the new toast. |
 | 9 | Rewind again. This time, the server keeps a {receipt} for the deletion. | 32–37 s | Undo the transfer. Replace Shopping on the server with a small stamped slip. |
 | 10 | It says, “Shopping list, deleted.” Engineers call that receipt a {tombstone}. | 37–42 s | Match the slip to the list by ID. Reveal “Tombstone” beneath the stamp. |
 | 11 | That deletion is {newer} than the laptop’s copy. Only the toast makes it through. | 42–48 s | The later stamp cancels the older list on the laptop. The toast reaches the phone. |

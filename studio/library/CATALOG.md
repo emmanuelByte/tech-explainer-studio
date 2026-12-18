@@ -103,6 +103,21 @@ Box 560×1000 px at scale 1 (centred on `at`).
 | `codeHint` | line above the code boxes | `"Enter the code from your phone"` |
 | `codeDone` | true shows a green "Verified" line | `false` |
 
+### notesDevice
+
+Phone or laptop outline displaying a notes app (e.g. Orbit Notes) with online/offline status and syncable note cards (ID, title, optional preview, revision, normal/struck/flash/new state).
+
+Box 360×460 px at scale 1 (centred on `at`).
+
+| prop | meaning | default |
+| --- | --- | --- |
+| `device` | "phone" \| "laptop" | `"phone"` |
+| `app` | app label, e.g. "Orbit Notes" | `"Orbit Notes"` |
+| `connected` | true = online (teal Wi-Fi), false = offline (slashed Wi-Fi) | `true` |
+| `awake` | true = screen lit, false = sleeping laptop screen | `true` |
+| `rows` | array of { id, title, preview?, rev?, state? ("normal"\|"struck"\|"flash"\|"new") } | `[{"id":"S","title":"Shopping list","rev":"v1","state":"norma` |
+| `active` | id of highlighted row ("" for none) | `""` |
+
 ### meter
 
 Labelled bar with a live percentage. tone "load" goes teal -> amber -> red as it fills; tone "good" stays teal. Use for DB load, CPU, hit rate, queue depth.

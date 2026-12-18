@@ -21,7 +21,7 @@ Show the real technology. If the video is about Redis, the viewer should see Red
 Every video follows one running scenario from pain to payoff. A 60 to 90 second video has 8 to 14 beats, and each beat is one sentence or two short ones.
 
 1. **Hook (0 to 3 s).** A concrete situation with a visible number or visible pain. "Your profile page takes 900 milliseconds to load." Never a definition, and never "In this video".
-2. **The world.** A fictional app and person (Orbit, Ada) and the real parts behind them: phone, app server, database. Name each part as it appears on screen.
+2. **The world.** A fictional app and person (Orbit, Clara, Daniel) and the real parts behind them: phone, app server, database. Name each part as it appears on screen.
 3. **The pain, shown.** Make the problem physical. A meter fills red, requests pile up, the database glows, the spinner keeps spinning.
 4. **Why the obvious answer fails** (optional). Bigger server, more retries. Show it not working in one beat.
 5. **The mechanism, step by step.** Follow one request through the system in order: who sends what, to whom, and what changes. This is the heart of the video, so give it the most beats.

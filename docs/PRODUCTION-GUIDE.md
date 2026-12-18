@@ -90,10 +90,8 @@ What he rejected, so never repeat it:
 - **Approved words are sacred.** `say` is the approved narration verbatim. Fix
   pronunciation with `speak` (same words, spelled for the voice); never reword
   without his approval.
-- **Names are pronounced Emmanuel's way.** Ada is "AH-da" (like *harder*), never
-  "AY-da": put `"speak"` with **Aada** on every beat that says her name. The voice is
-  random per take, so transcribe those beats and re-roll (`--beat`) any that drift.
-- **Original work.** Fictional apps and people (Orbit, Ada Okafor), illustrative but
+- **Stop using "Ada".** Pick clear, natural English names (e.g. Clara, Daniel, Maya, Sam) so TTS pronounces them cleanly without workarounds.
+- **Original work.** Fictional apps and people (Orbit, Clara, Daniel), illustrative but
   consistent numbers, technically correct mechanisms. A beautiful wrong mechanism is
   a failed video.
 - No commits or pushes unless he asks. No secrets in git.

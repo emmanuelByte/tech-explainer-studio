@@ -37,7 +37,7 @@ Read [the shared skill index](skills/README.md) for routing and consolidation de
 ## Rules that never change
 
 - **Approved narration is verbatim.** Fix pronunciation with `speak`; never reword
-  without approval. Ada is pronounced "AH-da" (`speak`: "Aada").
+  without approval. Stop using the name Ada in new scripts — pick natural English names (e.g. Clara, Daniel, Maya, Sam).
 - **The look:** the caching hero (`src/remotion/hero/`, `docs/hero-reference/`) and
   the seven equally weighted references (`docs/visual-references/`). Take techniques,
   never footage, branding or app designs. Fictional apps and people.

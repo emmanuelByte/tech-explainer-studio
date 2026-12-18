@@ -1,0 +1,310 @@
+{
+  "id": "05-why-did-my-deleted-note-come-back",
+  "title": "Why Did My Deleted Note Come Back?",
+  "brandFooter": "LayerFathom  ·  @layerfathom",
+  "outro": true,
+  "fps": 30,
+  "voice": {
+    "engine": "chatterbox",
+    "voice": "baseVoice",
+    "exaggeration": 0.7,
+    "cfg": 0.4
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "say": "Clara deletes her shopping list. It comes right back.",
+      "key": "shopping list",
+      "keyColor": "red",
+      "gapAfter": 0.3
+    },
+    {
+      "id": "wake",
+      "say": "All she did was open her laptop.",
+      "key": "open her laptop",
+      "keyColor": "amber",
+      "gapAfter": 0.35
+    },
+    {
+      "id": "rewind",
+      "say": "Rewind. Clara’s laptop was offline when she deleted the list.",
+      "key": "Rewind",
+      "keyColor": "blue",
+      "gapAfter": 0.3
+    },
+    {
+      "id": "erase",
+      "say": "Her phone told Orbit’s server to erase its copy.",
+      "key": "erase",
+      "keyColor": "amber",
+      "gapAfter": 0.3
+    },
+    {
+      "id": "toast",
+      "say": "On that same laptop, Clara wrote a wedding toast offline.",
+      "key": "wedding toast",
+      "keyColor": "teal",
+      "gapAfter": 0.35
+    },
+    {
+      "id": "missing",
+      "say": "Now the laptop reconnects. Orbit sees two notes missing from the server.",
+      "key": "two notes",
+      "keyColor": "amber",
+      "gapAfter": 0.35
+    },
+    {
+      "id": "guess",
+      "say": "Which one did Clara delete?",
+      "key": "delete",
+      "keyColor": "red",
+      "gapAfter": 0.7
+    },
+    {
+      "id": "resurrect",
+      "say": "Orbit copies over everything it’s missing. Both notes land on Clara’s phone.",
+      "key": "everything",
+      "keyColor": "red",
+      "gapAfter": 0.4
+    },
+    {
+      "id": "receipt",
+      "say": "Rewind again. This time, the server keeps a receipt for the deletion.",
+      "key": "receipt",
+      "keyColor": "teal",
+      "gapAfter": 0.3
+    },
+    {
+      "id": "tombstone",
+      "say": "It says, “Shopping list, deleted.” Engineers call that receipt a tombstone.",
+      "key": "tombstone",
+      "keyColor": "amber",
+      "gapAfter": 0.35
+    },
+    {
+      "id": "newer",
+      "say": "That deletion is newer than the laptop’s copy. Only the toast makes it through.",
+      "key": "newer",
+      "keyColor": "teal",
+      "gapAfter": 0.45
+    },
+    {
+      "id": "expiry",
+      "say": "But say Orbit throws away the receipt after thirty days.",
+      "key": "thirty days",
+      "keyColor": "amber",
+      "gapAfter": 0.35
+    },
+    {
+      "id": "day31",
+      "say": "On day thirty-one, the laptop reconnects. We’re back to two empty slots.",
+      "key": "day thirty-one",
+      "keyColor": "red",
+      "gapAfter": 0.55
+    },
+    {
+      "id": "test",
+      "say": "Ask your agent to test day thirty-one. Can it save the toast and keep the shopping list deleted?",
+      "key": "test",
+      "keyColor": "red",
+      "hold": 1.2
+    }
+  ],
+  "actors": {
+    "dayCounter": {
+      "use": "bigNumber",
+      "at": [540, 200],
+      "z": 3,
+      "props": {
+        "value": 1,
+        "unit": "day",
+        "label": "Tombstone retention",
+        "color": "amber",
+        "size": 86
+      }
+    },
+    "statusPill": {
+      "use": "pill",
+      "at": [540, 230],
+      "scale": 0.86,
+      "z": 3,
+      "props": {
+        "text": "Laptop offline",
+        "icon": "",
+        "tone": "amber",
+        "filled": false
+      }
+    },
+    "serverTable": {
+      "use": "kvTable",
+      "at": [540, 500],
+      "z": 2,
+      "props": {
+        "title": "Orbit server",
+        "columns": ["id", "record"],
+        "rows": [
+          ["S", "Shopping list · v1"]
+        ],
+        "lit": -1,
+        "litTone": "teal",
+        "struck": [],
+        "width": 540
+      }
+    },
+    "tombstonePill": {
+      "use": "pill",
+      "at": [540, 745],
+      "scale": 0.84,
+      "z": 3,
+      "props": {
+        "text": "TOMBSTONE · S deleted · v2",
+        "icon": "",
+        "tone": "amber",
+        "filled": true
+      }
+    },
+    "phone": {
+      "use": "notesDevice",
+      "at": [260, 1085],
+      "z": 2,
+      "props": {
+        "device": "phone",
+        "app": "Orbit Notes",
+        "connected": true,
+        "awake": true,
+        "rows": [
+          { "id": "S", "title": "Shopping list", "rev": "v1", "state": "normal" }
+        ],
+        "active": "S"
+      }
+    },
+    "laptop": {
+      "use": "notesDevice",
+      "at": [720, 1085],
+      "z": 2,
+      "props": {
+        "device": "laptop",
+        "app": "Orbit Notes",
+        "connected": false,
+        "awake": false,
+        "rows": [
+          { "id": "S", "title": "Shopping list", "rev": "v1", "state": "normal" }
+        ],
+        "active": ""
+      }
+    },
+    "day31Test": {
+      "use": "panel",
+      "at": [540, 1345],
+      "scale": 0.9,
+      "z": 3,
+      "props": {
+        "title": "Day 31 test",
+        "icon": "application-server",
+        "tint": "amber",
+        "rows": ["Toast saved", "Shopping stays deleted"],
+        "checked": 0,
+        "failed": -1,
+        "status": "RUNNING",
+        "tone": "amber",
+        "width": 560
+      }
+    }
+  },
+  "links": {
+    "phoneServer": {
+      "from": "phone",
+      "to": "serverTable",
+      "fromAt": [0, -230],
+      "toAt": [-140, 95]
+    },
+    "laptopServer": {
+      "from": "laptop",
+      "to": "serverTable",
+      "fromAt": [0, -175],
+      "toAt": [140, 95]
+    }
+  },
+  "timeline": [
+    { "at": "hook", "do": "enter", "target": "phone", "from": [0, 60] },
+    { "at": "hook", "do": "camera", "zoom": 1.35, "center": [260, 1060], "over": 0.8 },
+    { "at": "hook+0.8", "do": "set", "target": "phone", "props": { "rows": [{ "id": "S", "title": "Shopping list", "rev": "v1", "state": "struck" }] }, "over": 0.35 },
+    { "at": "hook+1.8", "do": "set", "target": "phone", "props": { "rows": [{ "id": "S", "title": "Shopping list", "rev": "v1", "state": "flash" }] }, "over": 0.3 },
+    { "at": "hook+1.8", "do": "pulse", "target": "phone", "amount": 1.05, "for": 0.35 },
+
+    { "at": "wake", "do": "enter", "target": "laptop", "from": [80, 0] },
+    { "at": "wake+0.2", "do": "camera", "zoom": 1, "center": [540, 760], "over": 0.8 },
+    { "at": "wake+0.9", "do": "set", "target": "laptop", "props": { "awake": true, "connected": true }, "over": 0.3 },
+    { "at": "wake+1.2", "do": "enter", "target": "serverTable", "from": [0, -40] },
+    { "at": "wake+1.3", "do": "draw", "link": "phoneServer", "over": 0.4 },
+    { "at": "wake+1.3", "do": "draw", "link": "laptopServer", "over": 0.4 },
+
+    { "at": "rewind", "do": "fx", "kind": "rewind", "for": 0.85 },
+    { "at": "rewind+0.2", "do": "set", "target": "phone", "props": { "rows": [{ "id": "S", "title": "Shopping list", "rev": "v1", "state": "normal" }], "active": "S" }, "over": 0.3 },
+    { "at": "rewind+0.2", "do": "set", "target": "laptop", "props": { "awake": true, "connected": false, "rows": [{ "id": "S", "title": "Shopping list", "rev": "v1", "state": "normal" }] }, "over": 0.3 },
+    { "at": "rewind+0.3", "do": "enter", "target": "statusPill", "from": [0, -30] },
+
+    { "at": "erase", "do": "camera", "zoom": 1.08, "center": [460, 740], "over": 0.8 },
+    { "at": "erase+0.2", "do": "set", "target": "phone", "props": { "rows": [], "active": "" }, "over": 0.3 },
+    { "at": "erase+0.3", "do": "send", "link": "phoneServer", "label": "DELETE S", "color": "amber", "over": 0.65 },
+    { "at": "erase+1.0", "do": "set", "target": "serverTable", "props": { "rows": [["S", "— missing —"]], "lit": 0, "litTone": "red" }, "over": 0.35 },
+
+    { "at": "toast", "do": "camera", "zoom": 1.24, "center": [700, 1070], "over": 0.8 },
+    { "at": "toast+0.4", "do": "set", "target": "laptop", "props": { "rows": [{ "id": "S", "title": "Shopping list", "rev": "v1", "state": "normal" }, { "id": "T", "title": "Wedding toast", "preview": "To my sister…", "rev": "v1", "state": "new" }], "active": "T" }, "over": 0.4 },
+
+    { "at": "missing", "do": "camera", "zoom": 1.05, "center": [540, 740], "over": 0.8 },
+    { "at": "missing+0.2", "do": "set", "target": "laptop", "props": { "connected": true, "active": "" }, "over": 0.3 },
+    { "at": "missing+0.2", "do": "set", "target": "statusPill", "props": { "text": "Laptop online", "tone": "teal" }, "over": 0.3 },
+    { "at": "missing+0.5", "do": "send", "link": "laptopServer", "label": "SYNC S, T", "color": "blue", "over": 0.65 },
+    { "at": "missing+1.2", "do": "set", "target": "serverTable", "props": { "rows": [["S", "— missing —"], ["T", "— missing —"]], "lit": -1 }, "over": 0.35 },
+
+    { "at": "guess", "do": "camera", "zoom": 1.25, "center": [540, 500], "over": 0.6 },
+    { "at": "guess+0.3", "do": "set", "target": "serverTable", "props": { "rows": [["S", "??? (missing)"], ["T", "??? (missing)"]], "lit": 0, "litTone": "amber" }, "over": 0.3 },
+
+    { "at": "resurrect", "do": "camera", "zoom": 1, "center": [540, 760], "over": 0.7 },
+    { "at": "resurrect+0.2", "do": "set", "target": "serverTable", "props": { "rows": [["S", "Shopping list · v1"], ["T", "Wedding toast · v1"]], "lit": 0, "litTone": "red" }, "over": 0.35 },
+    { "at": "resurrect+0.6", "do": "send", "link": "phoneServer", "label": "S + T", "color": "red", "reverse": true, "over": 0.7 },
+    { "at": "resurrect+1.35", "do": "set", "target": "phone", "props": { "rows": [{ "id": "S", "title": "Shopping list", "rev": "v1", "state": "flash" }, { "id": "T", "title": "Wedding toast", "preview": "To my sister…", "rev": "v1", "state": "new" }], "active": "" }, "over": 0.4 },
+    { "at": "resurrect+1.4", "do": "shake", "target": "phone", "amount": 10, "for": 0.35 },
+
+    { "at": "receipt", "do": "fx", "kind": "rewind", "for": 0.8 },
+    { "at": "receipt+0.2", "do": "set", "target": "phone", "props": { "rows": [] }, "over": 0.3 },
+    { "at": "receipt+0.2", "do": "set", "target": "laptop", "props": { "connected": false, "rows": [{ "id": "S", "title": "Shopping list", "rev": "v1", "state": "normal" }, { "id": "T", "title": "Wedding toast", "preview": "To my sister…", "rev": "v1", "state": "new" }] }, "over": 0.3 },
+    { "at": "receipt+0.2", "do": "set", "target": "statusPill", "props": { "text": "Laptop offline", "tone": "amber" }, "over": 0.3 },
+    { "at": "receipt+0.5", "do": "set", "target": "serverTable", "props": { "rows": [["S", "DELETED · v2"], ["T", "— missing —"]], "lit": 0, "litTone": "amber", "struck": [0] }, "over": 0.35 },
+
+    { "at": "tombstone", "do": "enter", "target": "tombstonePill", "from": [0, -30] },
+    { "at": "tombstone+0.2", "do": "camera", "zoom": 1.22, "center": [540, 620], "over": 0.7 },
+    { "at": "tombstone+0.5", "do": "pulse", "target": "tombstonePill", "amount": 1.07, "for": 0.4 },
+
+    { "at": "newer", "do": "camera", "zoom": 1, "center": [540, 760], "over": 0.7 },
+    { "at": "newer+0.2", "do": "set", "target": "laptop", "props": { "connected": true }, "over": 0.3 },
+    { "at": "newer+0.2", "do": "set", "target": "statusPill", "props": { "text": "v2 beats v1", "tone": "teal" }, "over": 0.3 },
+    { "at": "newer+0.5", "do": "send", "link": "laptopServer", "label": "S v1, T v1", "color": "blue", "over": 0.6 },
+    { "at": "newer+1.1", "do": "set", "target": "laptop", "props": { "rows": [{ "id": "S", "title": "Shopping list", "rev": "v1", "state": "struck" }, { "id": "T", "title": "Wedding toast", "preview": "To my sister…", "rev": "v1", "state": "new" }] }, "over": 0.35 },
+    { "at": "newer+1.2", "do": "set", "target": "serverTable", "props": { "rows": [["S", "DELETED · v2"], ["T", "Wedding toast · v1"]], "lit": 1, "litTone": "teal", "struck": [0] }, "over": 0.35 },
+    { "at": "newer+1.5", "do": "send", "link": "phoneServer", "label": "Toast only", "color": "teal", "reverse": true, "over": 0.6 },
+    { "at": "newer+2.15", "do": "set", "target": "phone", "props": { "rows": [{ "id": "T", "title": "Wedding toast", "preview": "To my sister…", "rev": "v1", "state": "new" }] }, "over": 0.35 },
+
+    { "at": "expiry", "do": "exit", "target": "statusPill", "over": 0.25 },
+    { "at": "expiry+0.1", "do": "enter", "target": "dayCounter", "from": [0, -30] },
+    { "at": "expiry+0.2", "do": "set", "target": "phone", "props": { "rows": [] }, "over": 0.3 },
+    { "at": "expiry+0.2", "do": "set", "target": "laptop", "props": { "connected": false, "rows": [{ "id": "S", "title": "Shopping list", "rev": "v1", "state": "normal" }, { "id": "T", "title": "Wedding toast", "preview": "To my sister…", "rev": "v1", "state": "new" }] }, "over": 0.3 },
+    { "at": "expiry+0.3", "do": "set", "target": "dayCounter", "props": { "value": 30, "color": "amber" }, "over": 1.4 },
+    { "at": "expiry+1.6", "do": "exit", "target": "tombstonePill", "over": 0.45 },
+    { "at": "expiry+1.7", "do": "set", "target": "serverTable", "props": { "rows": [["S", "— purged —"], ["T", "— missing —"]], "lit": 0, "litTone": "red", "struck": [] }, "over": 0.35 },
+
+    { "at": "day31", "do": "set", "target": "dayCounter", "props": { "value": 31, "color": "red" }, "over": 0.4 },
+    { "at": "day31+0.3", "do": "camera", "zoom": 1.18, "center": [540, 520], "over": 0.6 },
+    { "at": "day31+0.4", "do": "set", "target": "laptop", "props": { "connected": true }, "over": 0.3 },
+    { "at": "day31+0.5", "do": "set", "target": "serverTable", "props": { "rows": [["S", "??? (missing)"], ["T", "??? (missing)"]], "lit": 0, "litTone": "red" }, "over": 0.35 },
+    { "at": "day31+1.0", "do": "send", "link": "laptopServer", "label": "S + T return", "color": "red", "over": 0.7 },
+
+    { "at": "test", "do": "camera", "zoom": 1, "center": [540, 760], "over": 0.7 },
+    { "at": "test+0.3", "do": "enter", "target": "day31Test", "from": [0, 50] },
+    { "at": "test+0.5", "do": "set", "target": "phone", "props": { "rows": [{ "id": "S", "title": "Shopping list", "rev": "v1", "state": "flash" }, { "id": "T", "title": "Wedding toast", "preview": "To my sister…", "rev": "v1", "state": "new" }] }, "over": 0.35 },
+    { "at": "test+1.4", "do": "set", "target": "day31Test", "props": { "checked": 1 }, "over": 0.3 },
+    { "at": "test+2.8", "do": "set", "target": "day31Test", "props": { "failed": 1, "status": "FAILED", "tone": "red" }, "over": 0.3 },
+    { "at": "test+2.8", "do": "shake", "target": "day31Test", "amount": 10, "for": 0.35 }
+  ]
+}

@@ -184,3 +184,166 @@ const CodeScreen = ({ p, frame }: { p: Record<string, unknown>; frame: number })
     </div>
   )
 }
+
+export interface NoteRow {
+  id: string
+  title: string
+  preview?: string
+  rev?: string
+  state?: 'normal' | 'struck' | 'flash' | 'new'
+}
+
+const WifiBadge = ({ connected }: { connected: boolean }) => {
+  const c = connected ? T.teal : T.amber
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px', borderRadius: 12, background: `${c}20`, border: `1.5px solid ${c}88` }}>
+      <svg width={20} height={18} viewBox="0 0 24 20" fill="none">
+        <path d="M2 7C7.5 2 16.5 2 22 7" stroke={c} strokeWidth={2.4} strokeLinecap="round" />
+        <path d="M5.5 11C9.2 7.6 14.8 7.6 18.5 11" stroke={c} strokeWidth={2.4} strokeLinecap="round" />
+        <circle cx={12} cy={16} r={2} fill={c} />
+        {!connected ? <line x1={3} y1={17} x2={21} y2={3} stroke={T.red} strokeWidth={2.6} strokeLinecap="round" /> : null}
+      </svg>
+      <span style={{ fontSize: 16, fontWeight: 700, color: T.ink, letterSpacing: 0.4 }}>{connected ? 'ONLINE' : 'OFFLINE'}</span>
+    </div>
+  )
+}
+
+const NoteGlyph = ({ id }: { id: string }) => {
+  const isToast = id.toUpperCase() === 'T'
+  return isToast ? (
+    <svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+      <path d="M4 20h4l10.5-10.5a2 2 0 0 0-2.8-2.8L5.2 17.2 4 20z" stroke={T.blue} strokeWidth={2.2} strokeLinejoin="round" />
+    </svg>
+  ) : (
+    <svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+      <path d="M5 10h14l-1.5 9h-11L5 10z" stroke={T.amber} strokeWidth={2.2} strokeLinejoin="round" />
+      <path d="M9 10l3-5 3 5" stroke={T.amber} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+export const notesDevice: ComponentDef = {
+  name: 'notesDevice',
+  description:
+    'Phone or laptop outline displaying a notes app (e.g. Orbit Notes) with online/offline status and syncable note cards (ID, title, optional preview, revision, normal/struck/flash/new state).',
+  props: {
+    device: '"phone" | "laptop"',
+    app: 'app label, e.g. "Orbit Notes"',
+    connected: 'true = online (teal Wi-Fi), false = offline (slashed Wi-Fi)',
+    awake: 'true = screen lit, false = sleeping laptop screen',
+    rows: 'array of { id, title, preview?, rev?, state? ("normal"|"struck"|"flash"|"new") }',
+    active: 'id of highlighted row ("" for none)',
+  },
+  defaults: {
+    device: 'phone',
+    app: 'Orbit Notes',
+    connected: true,
+    awake: true,
+    rows: [{ id: 'S', title: 'Shopping list', rev: 'v1', state: 'normal' }],
+    active: '',
+  },
+  box: (p) => (p.device === 'laptop' ? { w: 460, h: 350 } : { w: 360, h: 460 }),
+  render: (p) => {
+    const isLaptop = p.device === 'laptop'
+    const w = isLaptop ? 460 : 360
+    const h = isLaptop ? 350 : 460
+    const connected = p.connected !== false
+    const awake = p.awake !== false
+    const rows = Array.isArray(p.rows) ? (p.rows as NoteRow[]) : []
+    const active = str(p.active)
+
+    const screenContent = !awake ? (
+      <div style={{ width: '100%', height: '100%', background: '#0A1328', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: T.muted, fontFamily: T.fonts.sans }}>
+        <div style={{ fontSize: 24, fontWeight: 600 }}>Laptop asleep</div>
+        <div style={{ fontSize: 18, marginTop: 6, opacity: 0.7 }}>closed · offline</div>
+      </div>
+    ) : (
+      <div style={{ width: '100%', height: '100%', background: T.paper, display: 'flex', flexDirection: 'column', fontFamily: T.fonts.sans }}>
+        {!isLaptop ? (
+          <div style={{ height: 30, display: 'flex', justifyContent: 'center', alignItems: 'center', flexShrink: 0 }}>
+            <div style={{ width: 78, height: 16, borderRadius: 10, background: '#050A16' }} />
+          </div>
+        ) : null}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: isLaptop ? '14px 18px 10px' : '6px 18px 10px', borderBottom: '1px solid #E2E7F0' }}>
+          <div style={{ fontWeight: 700, fontSize: 22, color: T.ink, letterSpacing: -0.3 }}>{str(p.app, 'Orbit Notes')}</div>
+          <WifiBadge connected={connected} />
+        </div>
+        <div style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
+          {rows.length === 0 ? (
+            <div style={{ margin: 'auto', color: '#7D8BA6', fontSize: 20, fontWeight: 600 }}>No notes</div>
+          ) : (
+            rows.map((r) => {
+              const st = r.state ?? 'normal'
+              const isStruck = st === 'struck'
+              const isFlash = st === 'flash'
+              const isNew = st === 'new'
+              const isActive = active !== '' && active === r.id
+              const borderColor = isFlash ? T.red : isNew ? T.teal : isActive ? T.blue : '#DCE3EF'
+              const bg = isFlash ? `${T.red}18` : isNew ? `${T.teal}18` : 'white'
+              return (
+                <div
+                  key={r.id}
+                  style={{
+                    borderRadius: 14,
+                    padding: '12px 14px',
+                    background: bg,
+                    border: `2px solid ${borderColor}`,
+                    boxShadow: isFlash ? `0 0 18px ${T.red}44` : isActive ? `0 0 16px ${T.blue}33` : '0 2px 8px rgba(15,27,51,0.06)',
+                    opacity: isStruck ? 0.55 : 1,
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                      <NoteGlyph id={r.id} />
+                      <span
+                        style={{
+                          fontSize: 23,
+                          fontWeight: 700,
+                          color: isFlash ? '#A81828' : T.ink,
+                          textDecoration: isStruck ? 'line-through' : 'none',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
+                        {r.title}
+                      </span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+                      <span style={{ fontFamily: T.fonts.mono, fontSize: 16, fontWeight: 700, color: T.ink, background: '#E8EEF8', padding: '2px 7px', borderRadius: 6 }}>{r.id}</span>
+                      {r.rev ? <span style={{ fontFamily: T.fonts.mono, fontSize: 15, color: '#5B6B88' }}>{r.rev}</span> : null}
+                    </div>
+                  </div>
+                  {r.preview ? (
+                    <div style={{ marginTop: 6, fontSize: 18, color: '#5B6B88', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {r.preview}
+                    </div>
+                  ) : null}
+                </div>
+              )
+            })
+          )}
+        </div>
+      </div>
+    )
+
+    if (isLaptop) {
+      return (
+        <div style={{ width: w, height: h, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div style={{ width: w - 24, height: h - 24, borderRadius: 22, background: '#050A16', padding: 12, boxSizing: 'border-box', boxShadow: '0 24px 60px rgba(0,0,0,0.5), 0 0 0 2px #22345A' }}>
+            <div style={{ width: '100%', height: '100%', borderRadius: 12, overflow: 'hidden' }}>{screenContent}</div>
+          </div>
+          <div style={{ width: w, height: 22, borderRadius: '4px 4px 14px 14px', background: 'linear-gradient(180deg, #2B3B5E 0%, #16233F 100%)', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', boxShadow: '0 10px 24px rgba(0,0,0,0.45)' }}>
+            <div style={{ width: 68, height: 6, borderRadius: '0 0 6px 6px', background: '#415580' }} />
+          </div>
+        </div>
+      )
+    }
+
+    return (
+      <div style={{ width: w, height: h, borderRadius: 44, background: '#050A16', padding: 12, boxSizing: 'border-box', boxShadow: '0 28px 70px rgba(0,0,0,0.55), 0 0 0 2px #22345A' }}>
+        <div style={{ width: '100%', height: '100%', borderRadius: 34, overflow: 'hidden' }}>{screenContent}</div>
+      </div>
+    )
+  },
+}
