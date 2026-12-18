@@ -9,6 +9,7 @@ The documents that exist, and nothing else:
 | Document | What it is for |
 | --- | --- |
 | `docs/PRODUCTION-GUIDE.md` | this: intent, decisions, flow, limits, current state |
+| `docs/EDITORIAL-GUIDE.md` | LayerFathom's topic-selection filter, research and transferable-knowledge standard |
 | `docs/NARRATION_GUIDE.md` | how to write a script Emmanuel will approve (Gate A) |
 | `docs/adr/` | decision records: what changed in how videos are made, and why (read them all) |
 | `ideas/` | video ideas and inspiration, no script yet (one Markdown file per idea) |
@@ -21,6 +22,8 @@ The documents that exist, and nothing else:
 | `tools/local-tts/README.md` | installing and starting the voice worker |
 
 ## 1. What Emmanuel wants
+
+For topic discovery and selection, apply the [LayerFathom editorial guide](EDITORIAL-GUIDE.md) before promoting a candidate from `ideas/`; it defines the content standard effective 2026-12-18. The production gates below remain unchanged.
 
 Emmanuel publishes short technical explainers on **backend engineering and system
 design** (YouTube Shorts, TikTok, Reels). The division of work:

@@ -10,6 +10,10 @@ the standing decisions, the flow with its three gates, the audio model, the libr
 rules, known limits and the current state. Then read `studio/README.md` and
 `studio/library/CATALOG.md`.
 
+## Choosing a video topic
+
+Read [the LayerFathom editorial guide](docs/EDITORIAL-GUIDE.md) before proposing or selecting content. Ideas must be useful, distinctive, judgment-building, transferable to people and AI agents, and visually demonstrable; validate coverage and technical claims before production. Store candidates in `ideas/`, one Markdown file per idea. The guide governs topic selection only, not the existing production gates.
+
 ## How a video is made
 
 - A video is one file, `videos/<nn>-<slug>/video.json` (beats with the approved
