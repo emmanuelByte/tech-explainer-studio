@@ -20,7 +20,7 @@ A benchmark is only useful if the review is honest. The point is to find the gap
 ## 2. Side-by-side with the reference
 
 ```bash
-python3 .claude/skills/studio-review/scripts/side_by_side.py \
+python3 skills/studio-review/scripts/side_by_side.py \
   --ours out/stills/<video>/ \
   --ref docs/visual-references/extra-six/<nn>-<slug>/ \
   --out docs/videos/<nn>-<slug>/side-by-side.webp

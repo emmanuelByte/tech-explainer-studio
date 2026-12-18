@@ -106,7 +106,7 @@ Studio picks up the new `narration.json`.
 
 ## Adding to the library
 
-See `.claude/skills/studio-primitive/SKILL.md`. In short: a component in
+See `skills/studio-primitive/SKILL.md`. In short: a component in
 `library/components` + `registry.ts`, a recipe JSON in `library/recipes`, or an SVG in
 `library/icons` (+ `icons/SOURCES.md`), then `npm run studio:sync`.
 

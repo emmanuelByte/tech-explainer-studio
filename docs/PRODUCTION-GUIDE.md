@@ -100,7 +100,7 @@ What he rejected, so never repeat it:
 
 ## 3. The production flow
 
-Driven by the project skills in `.claude/skills/` (`studio-video` conducts; status in
+Driven by the project skills in `skills/` (`studio-video` conducts; status in
 `docs/videos/<nn>-<slug>/STATUS.md`).
 
 | # | Stage | Skill | Output | Gate |

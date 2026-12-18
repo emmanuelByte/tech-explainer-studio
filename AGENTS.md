@@ -14,13 +14,17 @@ rules, known limits and the current state. Then read `studio/README.md` and
 
 Read [the LayerFathom editorial guide](docs/EDITORIAL-GUIDE.md) before proposing or selecting content. Ideas must be useful, distinctive, judgment-building, transferable to people and AI agents, and visually demonstrable; validate coverage and technical claims before production. Store candidates in `ideas/`, one Markdown file per idea. The guide governs topic selection only, not the existing production gates.
 
+## Shared agent skills
+
+`AGENTS.md` is the authoritative project rulebook for every agent. Before starting work, inspect `skills/` and read the applicable `SKILL.md` files. Shared skills are agent-neutral; do not duplicate their instructions in agent-specific folders. Project rules and production gates take precedence over generic skill guidance.
+
 ## How a video is made
 
 - A video is one file, `videos/<nn>-<slug>/video.json` (beats with the approved
   narration, actors, links, timeline). No React per video.
 - Missing visuals become reusable pieces in `studio/library` (components, recipes,
   icons). The library grows with every video.
-- The project skills in `.claude/skills/` run it, one video at a time: `studio-video`
+- The project skills in `skills/` run it, one video at a time: `studio-video`
   (conductor, `docs/videos/<nn>-<slug>/STATUS.md`), `studio-script` (Gate A),
   `studio-storyboard` (Gate B), `studio-primitive`, `studio-review` (Gate C).
 - Commands: `npm run studio` (Remotion Studio, Render button), `studio:validate`,
