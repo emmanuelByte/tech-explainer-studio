@@ -1,81 +1,34 @@
 ---
 name: studio-video
-description: Runs the Tech Explainer Studio pipeline for ONE explainer video at a time, from topic to approved render, with approval gates and a status file. Use this whenever the user asks to make, recreate, benchmark, continue or check on an explainer video or lesson ("do the next video", "recreate the KodeKloud auth video", "where are we on TCP/TLS", "start video 3"), even if they don't say "pipeline". It coordinates the studio-script, studio-storyboard, studio-primitive and studio-review skills.
+description: Conducts one LayerFathom explainer at a time. Use to start, continue, benchmark, or check a video, capture director notes, and maintain series consistency through the existing production gates.
 ---
 
-## LayerFathom operating contract
+# Studio video
 
-Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Sole production conductor. Apply creative-ideation, content-research and packaging before Emmanuel selects a topic; no script before selection. Use story-craft and hook-craft before Gate A. Specialist guidance cannot waive Gates A/B/C or the one-video rule. Log director notes in STATUS.md; never publish automatically.
-
-
-# Studio video: one video at a time
-
-This is the conductor. It decides which stage a video is in, runs that stage with
-the right skill, and stops at every gate for the user. **Work on exactly one video
-at a time.** Never start the next video until the user has signed off the current
-one; parallel half-finished videos are what this process exists to prevent.
-
-## Before anything else
-
-Read, in this order: `docs/PRODUCTION-GUIDE.md`, `AGENTS.md`, `studio/README.md` and `studio/library/CATALOG.md`
-(the production kit: what can go on screen), `src/remotion/hero/README.md` (the house style and
-the approved visual bar), `docs/visual-references/TECHNIQUES.md` (techniques from all
-seven references, equal weight), `docs/visual-references/BENCHMARK.md`.
-Watch or scrub the hero (`npm run hero:studio`) if you have not this session.
+Read the [production guide](../../docs/PRODUCTION-GUIDE.md), [AGENTS.md](../../AGENTS.md), [studio kit](../../studio/README.md), and [library catalog](../../studio/library/CATALOG.md). For visual work scrub the [approved caching hero](../../docs/hero-reference/caching-hero.mp4) or open it with `npm run hero:studio`. Use the [technique catalog](../../docs/visual-references/TECHNIQUES.md) and [visual benchmark](../../docs/visual-references/BENCHMARK.md) across all seven references.
 
 ## Find the current video
 
-Each video has a folder `docs/videos/<nn>-<slug>/` with a `STATUS.md`
-(template: `references/status-template.md`). The benchmark queue and the section
-of each reference to target are in `references/benchmark-queue.md`.
+- Read the relevant `docs/videos/<nn>-<slug>/STATUS.md` and compare its approvals and open notes with the production guide and actual artifacts. Follow the user's named video within the one-video rule. Otherwise resume the active video using those records. Resolve a material conflict in recorded status before advancing a gate.
+- For a new topic, use the [editorial guide](../../docs/EDITORIAL-GUIDE.md) and its [idea template](../../ideas/README.md). [Ideation](../creative-ideation/SKILL.md), [research](../content-research/SKILL.md) and a [package test](../packaging/SKILL.md) help shortlist. Emmanuel chooses which candidate enters production. For requested benchmark work, consult the [benchmark queue](references/benchmark-queue.md) after sign-off on the active video.
+- Name the video and stage before work. Use the [status template](references/status-template.md) for a new video. Capture the premise, viewer payoff, runtime, format, platforms, reference section if any, and consequential assumptions in the existing brief or status.
 
-- If the user names a video, use it.
-- Otherwise open the newest `STATUS.md` that is not `done`. Resume it.
-- Only if every video is `done` and the user asks for the next one, take the next
-  entry from the queue and create its folder and `STATUS.md`.
+## Conduct the stages
 
-Say in one line which video and stage you are on before doing work.
+Use the production guide's exact build sequence. This table routes each handoff.
 
-## Stages and gates
+| Stage | Owner and handoff |
+| --- | --- |
+| Script | [studio-script](../studio-script/SKILL.md). Gate A freezes the approved narration word for word. |
+| Storyboard | [studio-storyboard](../studio-storyboard/SKILL.md). Gate B approves the beat plan and any new library pieces. |
+| Library | [studio-primitive](../studio-primitive/SKILL.md). Sync and verify the approved reusable pieces. |
+| Build and render | [Production guide, stage 4](../../docs/PRODUCTION-GUIDE.md#stage-4-step-by-step). Build the spec, validate, inspect draft stills, record local narration, inspect retimed stills, render. |
+| Review | [studio-review](../studio-review/SKILL.md). At Gate C Emmanuel reviews picture and sound in Remotion Studio, then signs off or leaves notes. |
 
-| # | Stage | Skill | Ends with |
-| --- | --- | --- | --- |
-| 1 | Script | `studio-script` | **Gate A:** user approves narration word for word |
-| 2 | Storyboard | `studio-storyboard` | **Gate B:** user approves the beat plan and the list of new primitives |
-| 3 | Library | `studio-primitive` | every component, recipe or icon the storyboard marks *build* exists in `studio/library`, catalog synced |
-| 4 | Build and render | `videos/<nn>-<slug>/video.json` -> `studio:validate` -> `studio:narrate` -> `studio:stills` (look at them) -> `studio:render` | 9:16 render (16:9 only if asked); Emmanuel can also press Render in `npm run studio` |
-| 5 | Review | `studio-review` | scorecard, side-by-side, metrics; **Gate C:** user signs off or sends notes |
+At each gate, show the artifact, ask one clear approval question and stop. Record the date and decision in `STATUS.md`, including Emmanuel's words when short. Resume after explicit approval. Route revisions to the earliest affected stage. Changes to narration require Gate A again. Start the next video after current sign-off and user direction. Publishing requires explicit authorization.
 
-At a gate: show the artefact, ask one clear question, and stop. Do not continue on
-silence. Record the approval (date, and the user's words if short) in `STATUS.md`.
-Notes after Gate C loop back to the earliest stage they affect; narration changes
-always go back through Gate A.
+## Maintain continuity
 
-## Rules that apply at every stage
+Update status after each stage with outputs, reused and new primitives, validated evidence and open problems. Flag material changes in runtime, aspect, platform or premise in the handoff. If a workflow or model setting matters to reproduction, log the actual value from the app or run output, or mark it as unavailable.
 
-- **Original work.** Recreate a reference's *topic and techniques*, never its
-  narration, layout, logos, characters or app designs. Fictional apps and cast only.
-- **House style.** Tokens and type come from `studio/library/tokens.ts` (ported from the hero).
-- **Library, not one-offs.** Anything visual that does not exist becomes a reusable
-  component, recipe or icon in `studio/library` (stage 3). No React per video:
-  a video is only `videos/<nn>-<slug>/video.json`.
-- **video.json is the source of truth.** Narration in `beats[].say` is the approved
-  text, verbatim. Audio fixes from review go in `beats[].audio` (trims, volume) or a
-  re-record of one beat (`studio:narrate <video> --beat <id>`).
-- **Teach correctly.** A beautiful wrong mechanism is a failed video.
-- **Be honest in the review.** Gaps are the useful output of a benchmark.
-
-## Keep STATUS.md current
-
-Update it at the end of every stage: stage, gate decisions, files produced, new vs
-reused primitives, open problems. It is how the next session (or another agent)
-resumes without asking the user to repeat themselves.
-
-## Commits
-
-Follow `AGENTS.md`: do not commit or push unless the user asks. When asked, use one
-commit per stage, message prefixed with the video slug.
-
-## Supplemental specialist techniques
-
-Read [the imported creator techniques](references/source-creator/GUIDE.md) selectively for unique methods and supporting assets. This is reference material, not a second workflow; the canonical skill and project rules override conflicting formats, gates and defaults.
+For director feedback and proposed house-style changes, use [series consistency](references/series-consistency.md). When Emmanuel asks for commits, use one per stage prefixed with the video slug, following [AGENTS.md](../../AGENTS.md).

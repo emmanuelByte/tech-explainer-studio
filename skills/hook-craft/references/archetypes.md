@@ -1,110 +1,21 @@
-# Hook archetypes
+# Opening choices
 
-Each archetype works because of a specific mental mechanism. Know the mechanism and you can invent new hooks instead of filling templates. All examples are original and use the same story (the 1919 Boston molasses flood) where possible, so you can compare.
+Use one lead approach and add a second only if it makes the first clearer. The [story psychology reference](../../story-craft/references/psychology.md) explains curiosity and expectations. These are craft prompts. Check technical facts in the actual draft.
 
-Mechanism grades follow the pack standard. The archetype names and "this works" claims are practitioner knowledge [C] until the bank promotes them.
+| Approach | What to show or say | Failure to check |
+| --- | --- | --- |
+| Weird true fact | An empty queue while all workers are busy | The fact only makes sense after a long definition. |
+| Contradiction | A faster request and a slower end-to-end result | The expected outcome is unclear. |
+| Stakes first | Ada's checkout times out while payment is pending | Viewers lack the context to see what could be lost. |
+| In medias res | Start as many requests strike an expired cache, then reveal the previous state | The rewind delays the answer. |
+| Result first or before/after | Put the latency comparison on screen and reveal the condition that changes it | The example implies a universal guarantee. |
+| Specific question | Why can one logical item appear deleted and then return? | The question could open any generic glossary lesson. |
+| Experiment | Two runs differing by one verified condition, with a clear measurement | The result depends on an undisclosed variable. |
+| Behind the scenes | Expose the state hidden behind a familiar app screen | Manufactured secrecy replaces a real mechanism. |
+| Callout | Address a role by its actual situation, such as reviewing an agent's green tests | An impossibly broad audience dilutes the stake. |
+| Countdown | Use an ordered set only if the sequence explains the behavior | A list takes the place of a causal lesson. |
+| Decision with a cost | Show a documented choice and its consequence | Invented intent or unsupported blame. |
+| Confession | Use a real mistake shared by Emmanuel, or label a fictional scenario clearly | A fabricated personal account. |
+| Visual surprise | Let the counter, app or diagram do something visibly unexpected on frame one | A spectacle that has no payoff in the lesson. |
 
----
-
-### 1. The Weird True Fact
-**Mechanism:** prediction error. The brain flags things that don't fit its model of the world [A].
-**Template:** [specific fact that sounds impossible] + [proof it's real].
-**Example:** "In 1919, a wave of molasses killed twenty-one people in Boston."
-**Works best:** history, science, anything with a real absurd detail.
-**Fails when:** the fact needs explaining before it's weird.
-
-### 2. The Contradiction
-**Mechanism:** information gap, triggered by conflict with what the viewer believes [A].
-**Template:** [common belief] is wrong, and [specific reason].
-**Example:** "Molasses is slow, right? This wave moved at thirty-five miles an hour."
-**Fails when:** the "common belief" isn't actually common, or the twist is weak.
-
-### 3. Stakes First
-**Mechanism:** loss aversion (losses weigh more than gains, Kahneman & Tversky [A]) plus identification with a person.
-**Template:** [person] is about to lose [specific thing].
-**Example:** "At 12:30 that afternoon, everyone on Commercial Street had about ten seconds left."
-**Fails when:** we don't know who the person is fast enough to care.
-
-### 4. In Medias Res
-**Mechanism:** you drop in mid-action, so the brain starts building context on its own.
-**Template:** start at the most intense moment, then rewind.
-**Example:** "The sound came first. Rivets popping out of steel like machine-gun fire."
-**Fails when:** the rewind takes too long, and the viewer forgets why they cared.
-
-### 5. Result First
-**Mechanism:** curiosity about *how*. The end is known; the path is the gap.
-**Template:** [the outcome], then "here's how that happened."
-**Example:** "Boston changed its building rules because of a tank of syrup."
-**Works best:** transformations, experiments, business stories, how-it-happened.
-
-### 6. The Villain
-**Mechanism:** moral outrage pulls attention and sharing [C, consistent with research on emotion and virality: Berger & Milkman 2012 found high-arousal emotions like anger and awe predicted article sharing, A].
-**Template:** [someone] knew [the danger] and did [the wrong thing].
-**Example:** "The company knew the tank leaked. So they painted it brown."
-**Fails when:** the villain is cartoonish or the facts don't support blame.
-
-### 7. The Specific Question
-**Mechanism:** a direct gap, but only if the viewer actually wants the answer.
-**Template:** a question so specific it can't be answered by guessing.
-**Example:** "Why does part of Boston smell like caramel on hot days?" (only if sourced; it's a local legend)
-**Fails when:** it's a vague "have you ever wondered" question.
-
-### 8. The Challenge / Experiment
-**Mechanism:** uncertainty about the result plus identification with the person trying.
-**Template:** "I [did hard thing] for [time/amount]." + the first sign it might fail.
-**Works best:** personal channels, challenge formats.
-
-### 9. Behind the Curtain
-**Mechanism:** desire for insider or forbidden knowledge.
-**Template:** "Here's what [group] doesn't tell you about [thing]."
-**Fails when:** the "secret" is common knowledge. Viewers punish this fast.
-
-### 10. The Callout
-**Mechanism:** self-relevance. People orient to their name, role or problem (cocktail-party effect) [A].
-**Template:** "If you [specific situation], [specific consequence]."
-**Example:** "If you've ever signed off on something you didn't check, this story's for you."
-**Fails when:** the callout is broad ("If you're a human...").
-
-### 11. The Countdown
-**Mechanism:** a promised structure plus anticipation of the top item.
-**Template:** "[N] [things], and number one is [tease]."
-**Fails when:** the list items aren't connected by any story.
-
-### 12. Before / After
-**Mechanism:** the gap between two visible states.
-**Template:** show the after, then the before, then "here's what happened in between."
-**Works best:** visual transformations, edits, builds, glow-ups, restorations.
-
-### 13. The Confession
-**Mechanism:** vulnerability and social risk. People lean in when someone admits something.
-**Template:** "I [did something embarrassing / wrong / costly]."
-**Rule:** must be true. Fake vulnerability is one of the fastest ways to lose trust.
-
-### 14. The Visual Spectacle
-**Mechanism:** the orienting response: sudden motion, scale, impossibility [A].
-**Template:** no words needed. The first frame is the hook.
-**Works best:** Shorts, visual effects, animation, physical stunts.
-**Rule:** the spoken line then rides on top of the image, never describing what we already see.
-
----
-
-## Mixing archetypes
-
-The strongest hooks often stack two mechanisms:
-- Weird Fact + Villain: "Twenty-one people drowned in molasses because a company was too cheap to test a tank."
-- In Medias Res + Stakes: "The rivets were popping. It was half past noon on a weekday, and the street was full."
-
-Don't stack three. It gets crowded.
-
-## Picking the archetype
-
-| If the story has... | Lead with |
-|---|---|
-| A detail nobody would believe | Weird True Fact |
-| A belief to break | Contradiction |
-| A person in danger | Stakes First |
-| A dramatic moment | In Medias Res |
-| A surprising outcome | Result First |
-| Someone to blame | Villain |
-| A visual that stops thumbs | Visual Spectacle |
-| A personal mistake | Confession |
+For a longer format requested by Emmanuel, confirm the package in the opening moments. Give each chapter one concrete question and a turn that makes the next question worth asking. A brief flash-forward, shift in stakes or change of pace can renew attention when it belongs to the mechanism.

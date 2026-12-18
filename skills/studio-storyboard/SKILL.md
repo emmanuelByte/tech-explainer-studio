@@ -1,80 +1,24 @@
 ---
 name: studio-storyboard
-description: Turns approved narration into a beat-by-beat visual storyboard for a Tech Explainer Studio video, choosing techniques from all seven references and listing which library primitives exist and which must be built. Use this after narration is approved, whenever the user asks what a video will look like, for a shot list or beat plan, or when deciding which primitives a video needs.
+description: Turns approved LayerFathom narration into a beat-by-beat visual plan and reusable library list for Gate B. Use for the stage layout, camera, visual proof, and shot planning.
 ---
-
-## LayerFathom operating contract
-
-Read [AGENTS.md](../../AGENTS.md), [editorial guide](../../docs/EDITORIAL-GUIDE.md), [production guide](../../docs/PRODUCTION-GUIDE.md) and [brand guide](../../docs/branding/layerfathom/BRAND_GUIDE.md). These govern this skill; generic examples are illustrative, not project defaults. Own the approved beat plan and Gate B. Every visual must show, prove, contrast, reveal or orient; avoid stock metaphors. Use persistent stage, cause before effect, phone-safe labels, meaningful camera and sound. Generic shot tables are optional planning aids, never a replacement for the studio storyboard.
-
 
 # Studio storyboard
 
-The storyboard is where the video stops being a slideshow. For every beat, decide
-what the viewer *sees change*, and which library piece makes that change.
+Start with the Gate A approved script, the [approved hero](../../docs/hero-reference/README.md), the [seven-reference technique catalog](../../docs/visual-references/TECHNIQUES.md), and the [studio library catalog](../../studio/library/CATALOG.md). Credit the technique used per beat and apply it to LayerFathom's own fictional app and cast.
 
-## Inputs
+1. Sketch the portrait stage with persistent positions for the app, services, data and readouts. Keep key elements clear of the bottom quarter and right-side controls. Check labels at phone size (at least 22 px in the 1080 px frame). Reserve cards for exceptional moments, at most 20% of the runtime. Use short handwritten headings for sections as needed.
+2. Give each beat one visible before → after change and an intent: orient, show, prove, contrast, reveal, react, let the viewer read, or pay off a motif. Put real technical evidence in the picture. A miss badge, the empty key row, and the database request show more than a generic warning icon. The first frame should establish the hook on mute.
+3. Preserve cause before effect. Show an initiating tap, the travelling request, the change at the destination, then the UI consequence. Bring groups on stage when the viewer needs them. Reuse a meaningful object or visual motif when its state has changed, such as the same cache row returning with a stale value.
+4. Plan motion, camera and sound around the change. Aim for a visible change in the first two seconds and at least every 3–4 s. Leave a deliberate hold for a tight reveal or a hero number that needs reading. Use the [shot grammar](references/shot-grammar.md), [motion-design](../motion-design/SKILL.md) and [sound-design](../sound-design/SKILL.md) for options supported by the kit. Use [art direction](../art-direction/SKILL.md) when a beat needs a clearer device or composition.
+5. Read only the changes and intent. The mute pass should make the problem, mechanism and result apparent. Check continuity, legibility, original visual choices and whether each proposed library piece is necessary.
 
-Approved `videos/<nn>-<slug>/script.md`, `docs/visual-references/TECHNIQUES.md`, the hero
-(`src/remotion/hero/`), the reference frames for this topic, and
-`studio/library/CATALOG.md`: every component, recipe (stored animation) and icon the
-kit already has. Reuse first; a beat that the catalog can express needs no new code.
+## Output and Gate B
 
-## Composition rules (house style)
+Write `docs/videos/<nn>-<slug>/storyboard.md` with a stage sketch and the beat table. Follow it with the new library pieces, their teaching job, props or states, reuse potential, and any capability gaps with the smallest workable extension.
 
-- **Portrait first** (1080×1920). Recompose for 16:9 only if asked.
-- **One persistent stage.** Decide the stage layout once: where the app, services
-  and data live. Beats change state *on* that stage. Text cards are the exception:
-  at most 20% of runtime. Bring a group on stage when the story needs it, not for
-  the whole video.
-- **It must move** (docs/adr/0001-motion-camera-sound.md; a static, robotic video
-  was rejected). Plan per beat: a **camera** move (push in on what is spoken about,
-  pull back for "everything" moments), things that **travel** (`enter` with `from`,
-  `send`, `move`) over things that fade in place, an impact where it lands (`shake`),
-  and the **sound** cues (`sfx`). Vary pauses (`gapAfter`) by meaning.
-- **Visible change at least every 3–4 s**, and one in the first 2 s.
-- **Cause before effect.** A tap sends a request; the request arrives; the state
-  changes; the UI reflects it.
-- **The cued element is the one being spoken about.** If the narration says "the
-  cache", the thing that moves or lights up is the cache.
-- **Chapter headings** (handwritten, top of frame) when the video has sections.
-- Legible at phone size: labels ≥ 22 px at 1080 wide.
-- **Safe area:** keep key content out of the bottom ~25% and the right edge
-  (YouTube, Facebook and TikTok interfaces).
-- **No burned-in captions** (default off): use the full 1080x1920 frame for the stage;
-  the narration carries the words, handwriting carries short notes.
+| Beat ID | Phrase | Before → after | Intent | Camera | Sound | Technique source | Library piece | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| hook | Your profile page takes {900 milliseconds}. | Loading holds while counter climbs. | Show the delay | Push toward phone | Sparse ticks | Caching hero | phone, bigNumber | exists |
 
-## Pick techniques from all references equally
-
-For each beat, choose the technique that teaches it best from TECHNIQUES.md, whichever
-video it comes from, and credit it in the storyboard. Render it in house style; never
-copy the source's look.
-
-## Output: `docs/videos/<nn>-<slug>/storyboard.md`
-
-```markdown
-# Storyboard: <title>
-
-## Stage layout (portrait)
-<ASCII sketch of the persistent stage: positions of app, services, data, readouts>
-
-## Beats
-| # | Beat id | Phrase | Before → after (what changes) | Camera | Sound | Technique (source) | Library piece (component / recipe / icon) | Status |
-| 1 | hook | Your profile page takes {900 ms}. | counter 0 → 900, skeleton loading | push in on phone | tick per 100 ms | big number (hero) | bigNumber + phone | exists |
-
-## New library pieces needed
-| Piece (component / recipe / icon) | Why this video needs it | Props / states | Reused later by |
-
-## Capability gaps
-<anything the engine cannot do yet and the smallest extension that would fix it>
-```
-
-## Gate B
-
-Show the stage sketch, the beat table and the new-primitive list. Ask: "Approve this
-storyboard and these new primitives?" Then stop and record the result in `STATUS.md`.
-Keep the new-primitive list as short as the teaching allows; each one is permanent.
-
-## Supplemental specialist techniques
-
-Read [the imported storyboarding techniques](references/source-storyboarding/GUIDE.md) selectively for unique methods and supporting assets. This is reference material, not a second workflow; the canonical skill and project rules override conflicting formats, gates and defaults.
+Show the sketch, beat table and new-primitive list. Ask Emmanuel to approve the plan and those pieces, then stop and record the decision in `STATUS.md`.
