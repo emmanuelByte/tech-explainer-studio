@@ -1,6 +1,6 @@
 # 05 · Why Did My Deleted Note Come Back?
 
-Gate A draft · 18 December 2026 · 9:16 · 151 words · about 65 seconds including holds
+Gate A approved · 18 December 2026 · 9:16 · 151 words · about 65 seconds including holds
 
 **Takeaway** — Test what happens when a device returns after deletion history expires. The old list must stay gone and the new toast must survive.
 
