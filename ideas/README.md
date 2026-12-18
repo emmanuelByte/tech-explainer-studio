@@ -39,11 +39,11 @@ Copy this template; every field is optional except the title.
 
 ## Current idea shortlist and backlog (2026-12-18)
 
-These are candidates; market saturation and topic-specific sourcing still need verification. The first two are recommended for review, not yet picked for production.
+These are candidates; market saturation and topic-specific sourcing still need verification. Episode 05 is in script review. The expired-lock idea remains shortlisted.
 
 | Idea | Status |
 | --- | --- |
-| [Why Deleted Data Can Come Back From the Dead](deleted-data-comes-back.md) | shortlisted |
+| [Why Deleted Data Can Come Back From the Dead](deleted-data-comes-back.md) | picked for 05 |
 | [When Two Servers Both Think They're in Charge](expired-lock-two-owners.md) | shortlisted |
 | [Your AI Agent Passed Every Test. Your Product Still Breaks.](agent-tests-pass-product-breaks.md) | idea |
 | [Why a Failed Payment May Actually Be Successful](payment-timeout-duplicate-charge.md) | idea |
