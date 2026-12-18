@@ -1,0 +1,1329 @@
+{
+  "id": "04-nine-am-cache-expiration",
+  "title": "The Bug That Only Happens at 9 AM",
+  "brandFooter": "LayerFathom  ·  @layerfathom",
+  "outro": true,
+  "fps": 30,
+  "voice": {
+    "engine": "chatterbox",
+    "voice": "baseVoice",
+    "exaggeration": 0.7,
+    "cfg": 0.4
+  },
+  "beats": [
+    {
+      "id": "nine",
+      "say": "Every morning at nine, Orbit freezes.",
+      "key": "at nine",
+      "keyColor": "amber",
+      "gapAfter": 0.25
+    },
+    {
+      "id": "recovery",
+      "say": "By nine oh one, it’s working again. Nobody touched a thing.",
+      "key": "nine oh one",
+      "keyColor": "teal",
+      "gapAfter": 0.45
+    },
+    {
+      "id": "spike",
+      "say": "Orbit’s getting no extra traffic. But its database goes from two hundred queries a second to twenty thousand.",
+      "key": "twenty thousand",
+      "keyColor": "red",
+      "gapAfter": 0.45
+    },
+    {
+      "id": "rewind",
+      "say": "Rewind to nine yesterday morning. A job copied a million profiles into Redis, Orbit’s cache.",
+      "key": "yesterday morning",
+      "keyColor": "blue",
+      "gapAfter": 0.25
+    },
+    {
+      "id": "countdown",
+      "say": "Each copy got the same countdown. Twenty-four hours.",
+      "key": "Twenty-four hours",
+      "keyColor": "amber",
+      "gapAfter": 0.35
+    },
+    {
+      "id": "expire",
+      "say": "This morning, those timers ran out seconds apart.",
+      "key": "ran out",
+      "keyColor": "red",
+      "gapAfter": 0.3
+    },
+    {
+      "id": "miss",
+      "say": "Daniel taps a profile. Redis has no copy, so Orbit asks the database.",
+      "key": "no copy",
+      "keyColor": "red",
+      "gapAfter": 0.25
+    },
+    {
+      "id": "stampede",
+      "say": "Now multiply that by thousands of requests. That’s a cache stampede.",
+      "key": "cache stampede",
+      "keyColor": "red",
+      "gapAfter": 0.45
+    },
+    {
+      "id": "refill",
+      "say": "As answers come back, Orbit refills the cache. Daniel’s page loads again.",
+      "key": "refills the cache",
+      "keyColor": "teal",
+      "gapAfter": 0.3
+    },
+    {
+      "id": "alarm",
+      "say": "But every refill starts another twenty-four-hour timer. Orbit just set tomorrow’s alarm.",
+      "key": "tomorrow’s alarm",
+      "keyColor": "amber",
+      "gapAfter": 0.55
+    },
+    {
+      "id": "jitter",
+      "say": "The fix? Give each copy a random lifetime between twenty-three and twenty-five hours.",
+      "key": "random lifetime",
+      "keyColor": "teal",
+      "gapAfter": 0.3
+    },
+    {
+      "id": "spread",
+      "say": "Some copies can stay an hour longer, but now they expire over two hours.",
+      "key": "two hours",
+      "keyColor": "teal",
+      "gapAfter": 0.4
+    },
+    {
+      "id": "coalesce",
+      "say": "And if everyone asks for the same expired profile? Orbit sends one query and shares the answer.",
+      "key": "one query",
+      "keyColor": "teal",
+      "gapAfter": 0.45
+    },
+    {
+      "id": "handoff",
+      "say": "Next time a bug keeps a schedule, ask your agent, “Which keys were written together with the same lifetime?”",
+      "key": "same lifetime",
+      "keyColor": "amber",
+      "gapAfter": 0.4
+    },
+    {
+      "id": "close",
+      "say": "Like and follow for more.",
+      "key": "follow for more",
+      "keyColor": "blue",
+      "gapAfter": 0.25
+    }
+  ],
+  "actors": {
+    "clock": {
+      "use": "clock",
+      "at": [
+        250,
+        175
+      ],
+      "z": 3,
+      "props": {
+        "time": "09:00",
+        "day": "TODAY",
+        "tone": "amber",
+        "sub": ""
+      }
+    },
+    "qps": {
+      "use": "bigNumber",
+      "at": [
+        710,
+        195
+      ],
+      "z": 3,
+      "props": {
+        "value": 200,
+        "unit": "q/s",
+        "label": "PostgreSQL queries",
+        "color": "teal",
+        "size": 84,
+        "was": "was 200 q/s",
+        "wasOpacity": 0
+      }
+    },
+    "illustrative": {
+      "use": "pill",
+      "at": [
+        710,
+        315
+      ],
+      "scale": 0.72,
+      "z": 3,
+      "props": {
+        "text": "Illustrative",
+        "icon": "",
+        "tone": "amber",
+        "filled": false
+      }
+    },
+    "phone": {
+      "use": "phone",
+      "at": [
+        540,
+        620
+      ],
+      "scale": 0.68,
+      "z": 2,
+      "props": {
+        "app": "Orbit",
+        "name": "Daniel Okafor",
+        "handle": "@daniel.builds",
+        "initials": "DO",
+        "loaded": 0,
+        "notice": "",
+        "noticeTone": "red"
+      }
+    },
+    "incoming": {
+      "use": "meter",
+      "at": [
+        540,
+        480
+      ],
+      "props": {
+        "label": "Incoming traffic",
+        "value": 24,
+        "tone": "good",
+        "sub": "{subValue} req/s (level)",
+        "subValue": 200,
+        "subStep": 10
+      }
+    },
+    "app": {
+      "use": "server",
+      "at": [
+        540,
+        740
+      ],
+      "props": {
+        "label": "App server"
+      }
+    },
+    "cache": {
+      "use": "cache",
+      "at": [
+        280,
+        1020
+      ],
+      "props": {
+        "label": "Redis",
+        "title": "in memory",
+        "entry": "profile:42 ✓",
+        "stored": 0
+      }
+    },
+    "db": {
+      "use": "database",
+      "at": [
+        760,
+        1020
+      ],
+      "props": {
+        "label": "PostgreSQL"
+      }
+    },
+    "dbLoad": {
+      "use": "meter",
+      "at": [
+        760,
+        1215
+      ],
+      "props": {
+        "label": "DB load",
+        "value": 10,
+        "tone": "load",
+        "sub": "{subValue} q/s",
+        "subValue": 200,
+        "subStep": 100
+      }
+    },
+    "ttls": {
+      "use": "kvTable",
+      "at": [
+        280,
+        1265
+      ],
+      "scale": 0.88,
+      "props": {
+        "title": "Redis TTLs",
+        "columns": [
+          "key",
+          "ttl"
+        ],
+        "rows": [
+          [
+            "profile:41",
+            "24:00:00"
+          ],
+          [
+            "profile:42",
+            "24:00:00"
+          ],
+          [
+            "profile:43",
+            "24:00:00"
+          ]
+        ],
+        "lit": -1,
+        "litTone": "teal"
+      }
+    },
+    "curve": {
+      "use": "curveChart",
+      "at": [
+        690,
+        515
+      ],
+      "scale": 0.92,
+      "z": 2,
+      "props": {
+        "title": "Expiry spread",
+        "xLabels": [
+          "08:00",
+          "09:00",
+          "10:00"
+        ],
+        "primary": "spike",
+        "ghost": "spike",
+        "primaryColor": "red",
+        "ghostColor": "muted",
+        "peakLabel": "09:00 spike",
+        "progress": 0,
+        "blend": 1
+      }
+    },
+    "jitterPill": {
+      "use": "pill",
+      "at": [
+        740,
+        1245
+      ],
+      "scale": 0.88,
+      "props": {
+        "text": "TTL jitter",
+        "icon": "cache",
+        "tone": "teal",
+        "filled": false
+      }
+    },
+    "coalescePill": {
+      "use": "pill",
+      "at": [
+        540,
+        620
+      ],
+      "scale": 0.86,
+      "z": 3,
+      "props": {
+        "text": "Request coalescing",
+        "icon": "",
+        "tone": "teal",
+        "filled": true
+      }
+    },
+    "loopCard": {
+      "use": "card",
+      "at": [
+        540,
+        1275
+      ],
+      "z": 3,
+      "props": {
+        "title": "batch-warm.ts",
+        "lines": [
+          "for (const id of profiles) {",
+          "  await redis.set(id, data, { EX: 86400 })",
+          "}"
+        ],
+        "lit": 1,
+        "accent": "amber",
+        "width": 780
+      }
+    }
+  },
+  "links": {
+    "phoneApp": {
+      "from": "phone",
+      "to": "app",
+      "fromAt": [
+        0,
+        190
+      ],
+      "toAt": [
+        0,
+        -58
+      ]
+    },
+    "appCache": {
+      "from": "app",
+      "to": "cache",
+      "fromAt": [
+        -70,
+        58
+      ],
+      "toAt": [
+        30,
+        -103
+      ]
+    },
+    "appDb": {
+      "from": "app",
+      "to": "db",
+      "fromAt": [
+        70,
+        58
+      ],
+      "toAt": [
+        -20,
+        -116
+      ]
+    }
+  },
+  "timeline": [
+    {
+      "at": "nine",
+      "do": "enter",
+      "target": "clock",
+      "from": [
+        0,
+        -60
+      ]
+    },
+    {
+      "at": "nine",
+      "do": "enter",
+      "target": "phone",
+      "from": [
+        0,
+        80
+      ]
+    },
+    {
+      "at": "nine+0.3",
+      "do": "camera",
+      "zoom": 1.12,
+      "center": [
+        540,
+        520
+      ],
+      "over": 1.2
+    },
+    {
+      "at": "recovery",
+      "do": "set",
+      "target": "clock",
+      "props": {
+        "time": "09:01",
+        "tone": "teal"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "recovery",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "loaded": 1
+      },
+      "over": 0.5
+    },
+    {
+      "at": "recovery+0.4",
+      "do": "camera",
+      "zoom": 1,
+      "center": [
+        540,
+        760
+      ],
+      "over": 0.8
+    },
+    {
+      "at": "recovery+0.5",
+      "do": "move",
+      "target": "phone",
+      "to": [
+        240,
+        510
+      ],
+      "scale": 0.42,
+      "over": 0.7
+    },
+    {
+      "at": "recovery+0.7",
+      "do": "enter",
+      "target": "curve",
+      "from": [
+        80,
+        0
+      ]
+    },
+    {
+      "at": "recovery+0.9",
+      "do": "set",
+      "target": "curve",
+      "props": {
+        "progress": 1
+      },
+      "over": 1.2
+    },
+    {
+      "at": "spike",
+      "do": "exit",
+      "target": "curve",
+      "over": 0.3
+    },
+    {
+      "at": "spike",
+      "do": "enter",
+      "target": "incoming",
+      "from": [
+        -60,
+        0
+      ]
+    },
+    {
+      "at": "spike+0.2",
+      "do": "enter",
+      "target": "app",
+      "from": [
+        0,
+        40
+      ]
+    },
+    {
+      "at": "spike+0.3",
+      "do": "enter",
+      "target": "db",
+      "from": [
+        60,
+        40
+      ]
+    },
+    {
+      "at": "spike+0.3",
+      "do": "enter",
+      "target": "dbLoad",
+      "from": [
+        0,
+        30
+      ]
+    },
+    {
+      "at": "spike+0.4",
+      "do": "draw",
+      "link": "appDb",
+      "over": 0.5
+    },
+    {
+      "at": "spike+0.6",
+      "do": "enter",
+      "target": "qps",
+      "from": [
+        0,
+        -40
+      ]
+    },
+    {
+      "at": "spike+0.7",
+      "do": "enter",
+      "target": "illustrative",
+      "from": [
+        0,
+        -20
+      ]
+    },
+    {
+      "at": "spike+1.2",
+      "do": "set",
+      "target": "qps",
+      "props": {
+        "value": 20000,
+        "color": "red",
+        "wasOpacity": 1
+      },
+      "over": 2.2
+    },
+    {
+      "at": "spike+1.2",
+      "do": "set",
+      "target": "dbLoad",
+      "props": {
+        "value": 98,
+        "subValue": 20000
+      },
+      "over": 2.2
+    },
+    {
+      "at": "spike+1.2",
+      "do": "set",
+      "target": "db",
+      "props": {
+        "glow": "red"
+      },
+      "over": 0.6
+    },
+    {
+      "at": "spike+1.2",
+      "do": "highlight",
+      "link": "appDb",
+      "color": "red",
+      "until": "rewind"
+    },
+    {
+      "at": "spike+1.4",
+      "do": "stream",
+      "link": "appDb",
+      "label": "SELECT *",
+      "color": "red",
+      "every": 0.22,
+      "until": "rewind",
+      "over": 0.65
+    },
+    {
+      "at": "spike+1.5",
+      "do": "shake",
+      "target": "db",
+      "amount": 12,
+      "for": 0.4
+    },
+    {
+      "at": "spike+1.8",
+      "do": "camera",
+      "zoom": 1.15,
+      "center": [
+        660,
+        880
+      ],
+      "over": 1.2
+    },
+    {
+      "at": "rewind",
+      "do": "fx",
+      "kind": "rewind",
+      "for": 0.9
+    },
+    {
+      "at": "rewind",
+      "do": "exit",
+      "target": "incoming",
+      "over": 0.3
+    },
+    {
+      "at": "rewind",
+      "do": "exit",
+      "target": "qps",
+      "over": 0.3
+    },
+    {
+      "at": "rewind",
+      "do": "exit",
+      "target": "illustrative",
+      "over": 0.3
+    },
+    {
+      "at": "rewind+0.1",
+      "do": "camera",
+      "zoom": 1,
+      "center": [
+        540,
+        760
+      ],
+      "over": 0.8
+    },
+    {
+      "at": "rewind+0.2",
+      "do": "set",
+      "target": "clock",
+      "props": {
+        "time": "09:00",
+        "day": "YESTERDAY",
+        "tone": "blue"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "rewind+0.2",
+      "do": "set",
+      "target": "db",
+      "props": {
+        "glow": ""
+      },
+      "over": 0.4
+    },
+    {
+      "at": "rewind+0.2",
+      "do": "set",
+      "target": "dbLoad",
+      "props": {
+        "value": 12,
+        "subValue": 200
+      },
+      "over": 0.5
+    },
+    {
+      "at": "rewind+0.4",
+      "do": "enter",
+      "target": "cache",
+      "from": [
+        -60,
+        40
+      ]
+    },
+    {
+      "at": "rewind+0.5",
+      "do": "draw",
+      "link": "phoneApp",
+      "over": 0.4
+    },
+    {
+      "at": "rewind+0.5",
+      "do": "draw",
+      "link": "appCache",
+      "over": 0.4
+    },
+    {
+      "at": "rewind+1.0",
+      "do": "stream",
+      "link": "appCache",
+      "label": "SET profile",
+      "color": "blue",
+      "every": 0.28,
+      "until": "countdown",
+      "over": 0.6
+    },
+    {
+      "at": "rewind+1.8",
+      "do": "set",
+      "target": "cache",
+      "props": {
+        "stored": 1,
+        "glow": "teal"
+      },
+      "over": 0.5
+    },
+    {
+      "at": "rewind+1.9",
+      "do": "pulse",
+      "target": "cache",
+      "amount": 1.07,
+      "for": 0.35
+    },
+    {
+      "at": "countdown",
+      "do": "enter",
+      "target": "ttls",
+      "from": [
+        0,
+        50
+      ]
+    },
+    {
+      "at": "countdown+0.3",
+      "do": "camera",
+      "zoom": 1.18,
+      "center": [
+        360,
+        1120
+      ],
+      "over": 0.9
+    },
+    {
+      "at": "countdown+0.6",
+      "do": "set",
+      "target": "ttls",
+      "props": {
+        "lit": 1,
+        "litTone": "teal"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "countdown+1.0",
+      "do": "send",
+      "link": "phoneApp",
+      "label": "GET 42",
+      "color": "blue",
+      "over": 0.5
+    },
+    {
+      "at": "countdown+1.5",
+      "do": "send",
+      "link": "appCache",
+      "label": "GET 42",
+      "color": "blue",
+      "over": 0.45
+    },
+    {
+      "at": "countdown+1.95",
+      "do": "badge",
+      "target": "cache",
+      "text": "HIT",
+      "color": "teal",
+      "for": 1.1
+    },
+    {
+      "at": "expire",
+      "do": "camera",
+      "zoom": 1.14,
+      "center": [
+        400,
+        1080
+      ],
+      "over": 0.7
+    },
+    {
+      "at": "expire",
+      "do": "set",
+      "target": "clock",
+      "props": {
+        "time": "09:00",
+        "day": "TODAY",
+        "tone": "red"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "expire+0.3",
+      "do": "set",
+      "target": "ttls",
+      "props": {
+        "rows": [
+          [
+            "profile:41",
+            "00:00:00"
+          ],
+          [
+            "profile:42",
+            "00:00:00"
+          ],
+          [
+            "profile:43",
+            "00:00:00"
+          ]
+        ],
+        "lit": 1,
+        "litTone": "red",
+        "struck": [
+          0,
+          1,
+          2
+        ]
+      },
+      "over": 0.4
+    },
+    {
+      "at": "expire+0.5",
+      "do": "set",
+      "target": "cache",
+      "props": {
+        "stored": 0,
+        "glow": "red"
+      },
+      "over": 0.5
+    },
+    {
+      "at": "miss",
+      "do": "camera",
+      "zoom": 1,
+      "center": [
+        540,
+        760
+      ],
+      "over": 0.7
+    },
+    {
+      "at": "miss",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "loaded": 0
+      },
+      "over": 0.2
+    },
+    {
+      "at": "miss+0.2",
+      "do": "send",
+      "link": "phoneApp",
+      "label": "GET 42",
+      "color": "blue",
+      "over": 0.55
+    },
+    {
+      "at": "miss+0.75",
+      "do": "send",
+      "link": "appCache",
+      "label": "GET 42",
+      "color": "blue",
+      "over": 0.5
+    },
+    {
+      "at": "miss+1.25",
+      "do": "badge",
+      "target": "cache",
+      "text": "MISS",
+      "color": "red",
+      "for": 1.2
+    },
+    {
+      "at": "miss+1.45",
+      "do": "send",
+      "link": "appDb",
+      "label": "SELECT 42",
+      "color": "amber",
+      "over": 0.65
+    },
+    {
+      "at": "stampede",
+      "do": "set",
+      "target": "cache",
+      "props": {
+        "glow": ""
+      },
+      "over": 0.3
+    },
+    {
+      "at": "stampede+0.2",
+      "do": "stream",
+      "link": "phoneApp",
+      "label": "GET",
+      "color": "red",
+      "every": 0.22,
+      "until": "refill",
+      "over": 0.55
+    },
+    {
+      "at": "stampede+0.3",
+      "do": "stream",
+      "link": "appDb",
+      "label": "SELECT *",
+      "color": "red",
+      "every": 0.18,
+      "until": "refill",
+      "over": 0.6
+    },
+    {
+      "at": "stampede+0.4",
+      "do": "highlight",
+      "link": "appDb",
+      "color": "red",
+      "until": "refill"
+    },
+    {
+      "at": "stampede+0.4",
+      "do": "set",
+      "target": "db",
+      "props": {
+        "glow": "red"
+      },
+      "over": 0.4
+    },
+    {
+      "at": "stampede+0.4",
+      "do": "set",
+      "target": "dbLoad",
+      "props": {
+        "value": 100,
+        "subValue": 20000
+      },
+      "over": 1.4
+    },
+    {
+      "at": "stampede+0.8",
+      "do": "shake",
+      "target": "db",
+      "amount": 14,
+      "for": 0.45
+    },
+    {
+      "at": "stampede+1.4",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "notice": "Request timed out",
+        "noticeTone": "red"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "refill",
+      "do": "set",
+      "target": "db",
+      "props": {
+        "glow": ""
+      },
+      "over": 0.5
+    },
+    {
+      "at": "refill",
+      "do": "set",
+      "target": "dbLoad",
+      "props": {
+        "value": 16,
+        "subValue": 240
+      },
+      "over": 1
+    },
+    {
+      "at": "refill+0.2",
+      "do": "send",
+      "link": "appDb",
+      "label": "row: Daniel",
+      "color": "teal",
+      "reverse": true,
+      "over": 0.65
+    },
+    {
+      "at": "refill+0.85",
+      "do": "send",
+      "link": "appCache",
+      "label": "SET 42",
+      "color": "teal",
+      "over": 0.55
+    },
+    {
+      "at": "refill+1.4",
+      "do": "set",
+      "target": "cache",
+      "props": {
+        "stored": 1,
+        "glow": "teal"
+      },
+      "over": 0.4
+    },
+    {
+      "at": "refill+1.5",
+      "do": "set",
+      "target": "clock",
+      "props": {
+        "time": "09:01",
+        "day": "TODAY",
+        "tone": "teal"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "refill+1.7",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "notice": "",
+        "loaded": 1
+      },
+      "over": 0.4
+    },
+    {
+      "at": "refill+1.7",
+      "do": "badge",
+      "target": "cache",
+      "text": "HIT",
+      "color": "teal",
+      "for": 1
+    },
+    {
+      "at": "alarm",
+      "do": "camera",
+      "zoom": 1.18,
+      "center": [
+        350,
+        1140
+      ],
+      "over": 0.8
+    },
+    {
+      "at": "alarm+0.2",
+      "do": "set",
+      "target": "clock",
+      "props": {
+        "time": "09:00",
+        "day": "TOMORROW",
+        "tone": "amber"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "alarm+0.3",
+      "do": "set",
+      "target": "ttls",
+      "props": {
+        "rows": [
+          [
+            "profile:41",
+            "24:00:00"
+          ],
+          [
+            "profile:42",
+            "24:00:00"
+          ],
+          [
+            "profile:43",
+            "24:00:00"
+          ]
+        ],
+        "lit": 1,
+        "litTone": "amber",
+        "struck": []
+      },
+      "over": 0.4
+    },
+    {
+      "at": "alarm+0.5",
+      "do": "pulse",
+      "target": "ttls",
+      "amount": 1.06,
+      "for": 0.4
+    },
+    {
+      "at": "jitter",
+      "do": "camera",
+      "zoom": 1,
+      "center": [
+        540,
+        760
+      ],
+      "over": 0.8
+    },
+    {
+      "at": "jitter+0.2",
+      "do": "set",
+      "target": "clock",
+      "props": {
+        "time": "09:00",
+        "day": "JITTERED",
+        "tone": "teal"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "jitter+0.3",
+      "do": "set",
+      "target": "ttls",
+      "props": {
+        "rows": [
+          [
+            "profile:41",
+            "23:14:00"
+          ],
+          [
+            "profile:42",
+            "24:02:00"
+          ],
+          [
+            "profile:43",
+            "25:00:00"
+          ]
+        ],
+        "lit": 2,
+        "litTone": "teal"
+      },
+      "over": 0.5
+    },
+    {
+      "at": "jitter+0.5",
+      "do": "enter",
+      "target": "jitterPill",
+      "from": [
+        60,
+        0
+      ]
+    },
+    {
+      "at": "jitter+1.2",
+      "do": "badge",
+      "target": "ttls",
+      "text": "max 25 h",
+      "color": "amber",
+      "for": 1.8
+    },
+    {
+      "at": "spread",
+      "do": "exit",
+      "target": "jitterPill",
+      "over": 0.3
+    },
+    {
+      "at": "spread+0.2",
+      "do": "enter",
+      "target": "curve",
+      "from": [
+        60,
+        0
+      ]
+    },
+    {
+      "at": "spread+0.2",
+      "do": "set",
+      "target": "curve",
+      "props": {
+        "title": "Expiry spread",
+        "primary": "spread",
+        "ghost": "spike",
+        "primaryColor": "teal",
+        "ghostColor": "red",
+        "peakLabel": "2h window",
+        "progress": 1,
+        "blend": 0
+      },
+      "over": 0.1
+    },
+    {
+      "at": "spread+0.5",
+      "do": "set",
+      "target": "curve",
+      "props": {
+        "blend": 1
+      },
+      "over": 1.4
+    },
+    {
+      "at": "spread+1.8",
+      "do": "send",
+      "link": "appCache",
+      "label": "GET 42",
+      "color": "blue",
+      "over": 0.5
+    },
+    {
+      "at": "spread+2.3",
+      "do": "badge",
+      "target": "cache",
+      "text": "HIT",
+      "color": "teal",
+      "for": 1.1
+    },
+    {
+      "at": "coalesce",
+      "do": "exit",
+      "target": "curve",
+      "over": 0.3
+    },
+    {
+      "at": "coalesce",
+      "do": "exit",
+      "target": "ttls",
+      "over": 0.3
+    },
+    {
+      "at": "coalesce+0.2",
+      "do": "enter",
+      "target": "coalescePill",
+      "from": [
+        0,
+        -30
+      ]
+    },
+    {
+      "at": "coalesce+0.3",
+      "do": "set",
+      "target": "cache",
+      "props": {
+        "stored": 0,
+        "glow": ""
+      },
+      "over": 0.3
+    },
+    {
+      "at": "coalesce+0.4",
+      "do": "camera",
+      "zoom": 1.12,
+      "center": [
+        540,
+        820
+      ],
+      "over": 0.9
+    },
+    {
+      "at": "coalesce+0.5",
+      "do": "send",
+      "link": "phoneApp",
+      "label": "GET 42 ×5",
+      "color": "blue",
+      "over": 0.6
+    },
+    {
+      "at": "coalesce+1.2",
+      "do": "send",
+      "link": "appDb",
+      "label": "1 query: 42",
+      "color": "teal",
+      "over": 0.65
+    },
+    {
+      "at": "coalesce+1.9",
+      "do": "send",
+      "link": "appDb",
+      "label": "row: Daniel",
+      "color": "teal",
+      "reverse": true,
+      "over": 0.6
+    },
+    {
+      "at": "coalesce+2.5",
+      "do": "send",
+      "link": "phoneApp",
+      "label": "shared ✓",
+      "color": "teal",
+      "reverse": true,
+      "over": 0.55
+    },
+    {
+      "at": "coalesce+3.05",
+      "do": "set",
+      "target": "phone",
+      "props": {
+        "loaded": 1
+      },
+      "over": 0.4
+    },
+    {
+      "at": "handoff",
+      "do": "exit",
+      "target": "coalescePill",
+      "over": 0.3
+    },
+    {
+      "at": "handoff",
+      "do": "camera",
+      "zoom": 1,
+      "center": [
+        540,
+        760
+      ],
+      "over": 0.7
+    },
+    {
+      "at": "handoff",
+      "do": "set",
+      "target": "clock",
+      "props": {
+        "time": "09:00",
+        "day": "CHECK",
+        "tone": "amber"
+      },
+      "over": 0.3
+    },
+    {
+      "at": "handoff+0.2",
+      "do": "enter",
+      "target": "loopCard",
+      "from": [
+        0,
+        60
+      ]
+    },
+    {
+      "at": "handoff+0.8",
+      "do": "pulse",
+      "target": "loopCard",
+      "amount": 1.04,
+      "for": 0.35
+    }
+  ]
+}

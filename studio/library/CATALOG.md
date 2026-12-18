@@ -164,6 +164,24 @@ Box 520×80 px at scale 1 (centred on `at`).
 | `accent` | colour role | `"blue"` |
 | `width` | px | `520` |
 
+### curveChart
+
+Compact time-series curve with an optional ghost comparison trace behind it. Use for traffic spikes, cache-expiry spread (TTL jitter), and before/after load curves.
+
+Box 460×210 px at scale 1 (centred on `at`).
+
+| prop | meaning | default |
+| --- | --- | --- |
+| `title` | chart header | `"DB queries / s"` |
+| `xLabels` | array of 3 axis labels, e.g. ["08:00", "09:00", "10:00"] | `["08:00","09:00","10:00"]` |
+| `primary` | preset "spike" \| "spread" \| "flat", or number[] (0..1) | `"spike"` |
+| `ghost` | optional comparison preset or number[] drawn dashed behind primary | `""` |
+| `primaryColor` | colour role | `"red"` |
+| `ghostColor` | colour role | `"muted"` |
+| `peakLabel` | optional callout near the peak, e.g. "20,000 q/s" | `""` |
+| `progress` | 0..1 draw-in of primary curve (tweens) | `1` |
+| `blend` | 0..1 morph from ghost shape to primary shape (tweens) | `1` |
+
 ### panel
 
 A named service (API, auth server, gateway, worker) with a status pill and a checklist that ticks as it works: validation steps, handshake steps, pipeline stages. `checked` tweens to tick rows in order; `failed` marks one row ✗.
@@ -287,6 +305,19 @@ Box 190×200 px at scale 1 (centred on `at`).
 | `weekday` | e.g. FRIDAY | `"FRIDAY"` |
 | `tint` | header colour role | `"red"` |
 | `note` | small line under the page ("" hides it) | `""` |
+
+### clock
+
+Wall clock badge with analog dial, digital time (e.g. 09:00) and day label (YESTERDAY, TODAY, TOMORROW). Use to anchor time-of-day incidents and day jumps.
+
+Box 290×112 px at scale 1 (centred on `at`).
+
+| prop | meaning | default |
+| --- | --- | --- |
+| `time` | HH:MM text, e.g. "09:00" | `"09:00"` |
+| `day` | day label, e.g. "TODAY", "YESTERDAY", "TOMORROW" | `"TODAY"` |
+| `tone` | colour role (amber, red, teal, blue) | `"amber"` |
+| `sub` | optional small note under the time | `""` |
 
 ### stickyNote
 

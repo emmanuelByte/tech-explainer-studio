@@ -165,6 +165,9 @@ export const VideoComposition = ({ spec, narration, dir }: VideoProps) => {
       {spec.brand ? (
         <div style={{ position: 'absolute', top: 56, left: 0, right: 0, textAlign: 'center', color: T.muted, fontSize: 26, letterSpacing: 1, opacity: 0.8 }}>{spec.brand}</div>
       ) : null}
+      {spec.brandFooter ? (
+        <div style={{ position: 'absolute', bottom: 26, left: 0, right: 0, textAlign: 'center', color: T.muted, fontSize: 22, fontWeight: 600, letterSpacing: 1.5, opacity: 0.55 }}>{spec.brandFooter}</div>
+      ) : null}
 
       <AbsoluteFill style={{ transformOrigin: '0 0', transform: `translate(${width / 2 - cam.cx * cam.zoom}px, ${height / 2 - cam.cy * cam.zoom}px) scale(${cam.zoom})` }}>
       <svg width={width} height={height} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>

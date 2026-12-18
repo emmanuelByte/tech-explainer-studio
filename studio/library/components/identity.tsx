@@ -231,3 +231,78 @@ export const pill: ComponentDef = {
     )
   },
 }
+
+const parseClockAngles = (timeStr: string): { hourDeg: number; minDeg: number } => {
+  const m = timeStr.match(/(\d{1,2}):(\d{2})/)
+  const hh = m ? Number(m[1]) % 12 : 9
+  const mm = m ? Number(m[2]) % 60 : 0
+  return { hourDeg: hh * 30 + mm * 0.5, minDeg: mm * 6 }
+}
+
+export const clock: ComponentDef = {
+  name: 'clock',
+  description: 'Wall clock badge with analog dial, digital time (e.g. 09:00) and day label (YESTERDAY, TODAY, TOMORROW). Use to anchor time-of-day incidents and day jumps.',
+  props: {
+    time: 'HH:MM text, e.g. "09:00"',
+    day: 'day label, e.g. "TODAY", "YESTERDAY", "TOMORROW"',
+    tone: 'colour role (amber, red, teal, blue)',
+    sub: 'optional small note under the time',
+  },
+  defaults: { time: '09:00', day: 'TODAY', tone: 'amber', sub: '' },
+  box: (p) => ({ w: 290, h: p.sub ? 132 : 112 }),
+  render: (p) => {
+    const accent = color(str(p.tone, 'amber'))
+    const timeStr = str(p.time, '09:00')
+    const { hourDeg, minDeg } = parseClockAngles(timeStr)
+    const h = p.sub ? 132 : 112
+    return (
+      <div
+        style={{
+          width: 290,
+          height: h,
+          borderRadius: 20,
+          background: T.panel,
+          border: `2px solid ${accent}88`,
+          boxShadow: `0 0 28px ${accent}26`,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 16,
+          padding: '0 20px',
+          boxSizing: 'border-box',
+          fontFamily: T.fonts.sans,
+        }}
+      >
+        <svg width={64} height={64} viewBox="0 0 64 64" style={{ flexShrink: 0 }}>
+          <circle cx={32} cy={32} r={28} fill={mix(T.bg0, accent, 0.12)} stroke={accent} strokeWidth={3} />
+          {[0, 90, 180, 270].map((deg) => (
+            <line
+              key={deg}
+              x1={32}
+              y1={7}
+              x2={32}
+              y2={12}
+              stroke={T.muted}
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              transform={`rotate(${deg} 32 32)`}
+            />
+          ))}
+          <line x1={32} y1={32} x2={32} y2={17} stroke={T.text} strokeWidth={3.5} strokeLinecap="round" transform={`rotate(${hourDeg} 32 32)`} />
+          <line x1={32} y1={32} x2={32} y2={11} stroke={accent} strokeWidth={2.5} strokeLinecap="round" transform={`rotate(${minDeg} 32 32)`} />
+          <circle cx={32} cy={32} r={3.5} fill={accent} />
+        </svg>
+        <div style={{ minWidth: 0 }}>
+          {p.day ? (
+            <div style={{ color: accent, fontSize: 20, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', lineHeight: 1.1 }}>
+              {str(p.day)}
+            </div>
+          ) : null}
+          <div style={{ color: T.text, fontFamily: T.fonts.mono, fontSize: 40, fontWeight: 700, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' }}>
+            {timeStr}
+          </div>
+          {p.sub ? <div style={{ color: T.muted, fontSize: 20, lineHeight: 1.15, marginTop: 2 }}>{str(p.sub)}</div> : null}
+        </div>
+      </div>
+    )
+  },
+}

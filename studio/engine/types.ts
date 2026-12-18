@@ -27,6 +27,8 @@ export interface VideoSpec {
   tail?: number
   /** Small line at the top (channel + topic). Not used: no brand line on screen. */
   brand?: string
+  /** Optional tiny brand mark pinned at the far bottom of the frame. */
+  brandFooter?: string
   /**
    * The LayerFathom closing card, appended after the last beat (and `tail`). Silent.
    * `true` for the default; or set the closing `line` (default: the tagline), the
